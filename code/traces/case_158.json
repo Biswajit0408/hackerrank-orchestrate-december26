@@ -1,0 +1,181 @@
+{
+  "case_id": "case_158",
+  "total_latency_ms": 11.54,
+  "events": [
+    {
+      "agent": "StrategyAgent",
+      "tool": "parse_request_to_spec",
+      "args": {
+        "case_id": "case_158",
+        "as_of": "2026-06-17"
+      },
+      "result_summary": {
+        "objective": "net_value",
+        "min_outcomes": 0
+      },
+      "model": "local-evidence-fallback",
+      "latency_ms": 0.27
+    },
+    {
+      "agent": "DataIntelligenceAgent",
+      "tool": "run_data_intelligence",
+      "args": {
+        "campaign_id": "campaign_26",
+        "as_of": "2026-06-17"
+      },
+      "result_summary": {
+        "scopes": 1,
+        "deliveries": 2,
+        "evidence_count": 8
+      },
+      "model": null,
+      "latency_ms": 2.36
+    },
+    {
+      "agent": "CreativeVisionAgent",
+      "tool": "run_creative_vision",
+      "args": {
+        "ads": [
+          "ad_123",
+          "ad_124"
+        ]
+      },
+      "result_summary": {
+        "recommendations": 0
+      },
+      "model": null,
+      "latency_ms": 8.3
+    },
+    {
+      "agent": "BudgetOptimizerAgent",
+      "tool": "run_budget_optimization",
+      "args": {
+        "revision": 0
+      },
+      "result_summary": {
+        "allocations": 1,
+        "unallocated": 0.0
+      },
+      "model": null,
+      "latency_ms": 0.14
+    },
+    {
+      "agent": "PerformanceScientistAgent",
+      "tool": "run_experiment_analysis",
+      "args": {
+        "deliveries": 2
+      },
+      "result_summary": {
+        "comparisons": 0
+      },
+      "model": null,
+      "latency_ms": 0.37
+    }
+  ],
+  "auditor_verdicts": [
+    {
+      "revision": 0,
+      "passed": true,
+      "issues": []
+    }
+  ],
+  "errors": [],
+  "final_output": {
+    "case_id": "case_158",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_1387"
+        },
+        "allocation_usd": 155.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_1387"
+        },
+        "spend_usd": 996.93,
+        "qualifying_outcomes": 220,
+        "primary": {
+          "name": "net_value",
+          "value": 593.0,
+          "unit": "USD",
+          "status": "projected"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 5.13,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_1387"
+        },
+        "spend_usd": 996.93,
+        "qualifying_outcomes": 176,
+        "primary": {
+          "name": "net_value",
+          "value": 520.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 4.17,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "campaign_briefs/bose.md",
+        "detail": "Campaign brief for campaign_26 (Bose · Sell the Bose Coastal Collection before it sells out)."
+      },
+      {
+        "source_id": "scope_1387",
+        "detail": "New York (Audio shoppers checking whether the Coastal finish can ship locally) is eligible with max_spend_usd=155.0."
+      },
+      {
+        "source_id": "delivery_2383",
+        "detail": "ad_123 in New York spent $996.93 on 2026-05-31."
+      },
+      {
+        "source_id": "outcome-report_5002",
+        "detail": "ad_123 (New York): 220 confirmed retained_eligible_coastal_collection_order."
+      },
+      {
+        "source_id": "secondary-report_2394",
+        "detail": "ad_123 (New York): coastal_collection_return_rate=5.13% (44/858)."
+      },
+      {
+        "source_id": "delivery_2384",
+        "detail": "ad_124 in New York spent $996.93 on 2026-05-31."
+      },
+      {
+        "source_id": "outcome-report_5004",
+        "detail": "ad_124 (New York): 176 confirmed retained_eligible_coastal_collection_order."
+      },
+      {
+        "source_id": "secondary-report_2395",
+        "detail": "ad_124 (New York): coastal_collection_return_rate=4.17% (30/720)."
+      }
+    ],
+    "rationale": "Fund ad_123 in New York (scope_1387) for $155 ($4.53/outcome, coastal_collection_return_rate=5.13%). Decision would change if pending cohorts settle with coastal_collection_return_rate <= 8.0% and stronger net_value than current funded options."
+  }
+}

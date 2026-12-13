@@ -1,0 +1,243 @@
+{
+  "case_id": "case_434",
+  "total_latency_ms": 5.84,
+  "events": [
+    {
+      "agent": "StrategyAgent",
+      "tool": "parse_request_to_spec",
+      "args": {
+        "case_id": "case_434",
+        "as_of": "2026-09-18"
+      },
+      "result_summary": {
+        "objective": "cost_per_outcome",
+        "min_outcomes": 0
+      },
+      "model": "local-evidence-fallback",
+      "latency_ms": 0.19
+    },
+    {
+      "agent": "DataIntelligenceAgent",
+      "tool": "run_data_intelligence",
+      "args": {
+        "campaign_id": "campaign_14",
+        "as_of": "2026-09-18"
+      },
+      "result_summary": {
+        "scopes": 4,
+        "deliveries": 4,
+        "evidence_count": 17
+      },
+      "model": null,
+      "latency_ms": 4.65
+    },
+    {
+      "agent": "CreativeVisionAgent",
+      "tool": "run_creative_vision",
+      "args": {
+        "ads": [
+          "ad_63",
+          "ad_64"
+        ]
+      },
+      "result_summary": {
+        "recommendations": 0
+      },
+      "model": null,
+      "latency_ms": 0.34
+    },
+    {
+      "agent": "BudgetOptimizerAgent",
+      "tool": "run_budget_optimization",
+      "args": {
+        "revision": 0
+      },
+      "result_summary": {
+        "allocations": 1,
+        "unallocated": 0.0
+      },
+      "model": null,
+      "latency_ms": 0.12
+    },
+    {
+      "agent": "PerformanceScientistAgent",
+      "tool": "run_experiment_analysis",
+      "args": {
+        "deliveries": 4
+      },
+      "result_summary": {
+        "comparisons": 0
+      },
+      "model": null,
+      "latency_ms": 0.4
+    }
+  ],
+  "auditor_verdicts": [
+    {
+      "revision": 0,
+      "passed": true,
+      "issues": []
+    }
+  ],
+  "errors": [],
+  "final_output": {
+    "case_id": "case_434",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_64",
+        "scope": {
+          "scope_id": "scope_918"
+        },
+        "allocation_usd": 140.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_63",
+        "scope": {
+          "scope_id": "scope_915"
+        },
+        "spend_usd": 1107.47,
+        "qualifying_outcomes": 221,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.01,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "value": 2.67,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 5.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_63",
+        "scope": {
+          "scope_id": "scope_916"
+        },
+        "spend_usd": 1107.47,
+        "qualifying_outcomes": 117,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.47,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "value": 2.38,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 5.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_64",
+        "scope": {
+          "scope_id": "scope_917"
+        },
+        "spend_usd": 1107.47,
+        "qualifying_outcomes": 156,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.1,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "value": 3.07,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 5.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_64",
+        "scope": {
+          "scope_id": "scope_918"
+        },
+        "spend_usd": 1107.47,
+        "qualifying_outcomes": 195,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.68,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "value": 2.63,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 5.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "campaign_briefs/draftkings.md",
+        "detail": "Campaign brief for campaign_14 (DraftKings · Get football fans through their first app session)."
+      },
+      {
+        "source_id": "scope_915",
+        "detail": "designated area A (Eligible first-time app users following football) is ineligible with no scope cap."
+      },
+      {
+        "source_id": "scope_916",
+        "detail": "designated area A (Eligible first-time app users following football) is eligible with max_spend_usd=140.0."
+      },
+      {
+        "source_id": "scope_917",
+        "detail": "designated area B (Eligible first-time app users following football) is ineligible with no scope cap."
+      },
+      {
+        "source_id": "scope_918",
+        "detail": "designated area B (Eligible first-time app users following football) is eligible with max_spend_usd=140.0."
+      },
+      {
+        "source_id": "delivery_1716",
+        "detail": "ad_63 in designated area A spent $1107.47 on 2026-09-06."
+      },
+      {
+        "source_id": "outcome-report_3607",
+        "detail": "ad_63 (designated area A): 221 confirmed eligible_attributed_first_app_open."
+      },
+      {
+        "source_id": "secondary-report_1785",
+        "detail": "ad_63 (designated area A): install_eligibility_rejection_rate=2.67% (28/1050)."
+      },
+      {
+        "source_id": "delivery_1717",
+        "detail": "ad_63 in designated area A spent $1107.47 on 2026-09-06."
+      },
+      {
+        "source_id": "outcome-report_3609",
+        "detail": "ad_63 (designated area A): 117 confirmed eligible_attributed_first_app_open."
+      },
+      {
+        "source_id": "secondary-report_1786",
+        "detail": "ad_63 (designated area A): install_eligibility_rejection_rate=2.38% (13/546)."
+      },
+      {
+        "source_id": "delivery_1718",
+        "detail": "ad_64 in designated area B spent $1107.47 on 2026-09-06."
+      }
+    ],
+    "rationale": "Fund ad_64 in designated area B (scope_918) for $140 ($5.68/outcome, install_eligibility_rejection_rate=2.63%). Excluded ad_63 (designated area A): Scope is marked ineligible (eligible=0). Decision would change if pending cohorts settle with install_eligibility_rejection_rate <= 5.0% and stronger cost_per_outcome than current funded options."
+  }
+}

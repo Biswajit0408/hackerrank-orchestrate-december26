@@ -1,0 +1,315 @@
+{
+  "case_id": "case_289",
+  "total_latency_ms": 15.9,
+  "events": [
+    {
+      "agent": "StrategyAgent",
+      "tool": "parse_request_to_spec",
+      "args": {
+        "case_id": "case_289",
+        "as_of": "2026-10-09"
+      },
+      "result_summary": {
+        "objective": "cost_per_outcome",
+        "min_outcomes": 0
+      },
+      "model": "local-evidence-fallback",
+      "latency_ms": 0.16
+    },
+    {
+      "agent": "DataIntelligenceAgent",
+      "tool": "run_data_intelligence",
+      "args": {
+        "campaign_id": "campaign_29",
+        "as_of": "2026-10-09"
+      },
+      "result_summary": {
+        "scopes": 3,
+        "deliveries": 6,
+        "evidence_count": 22
+      },
+      "model": null,
+      "latency_ms": 3.58
+    },
+    {
+      "agent": "CreativeVisionAgent",
+      "tool": "run_creative_vision",
+      "args": {
+        "ads": [
+          "ad_135",
+          "ad_136"
+        ]
+      },
+      "result_summary": {
+        "recommendations": 0
+      },
+      "model": null,
+      "latency_ms": 11.31
+    },
+    {
+      "agent": "BudgetOptimizerAgent",
+      "tool": "run_budget_optimization",
+      "args": {
+        "revision": 0
+      },
+      "result_summary": {
+        "allocations": 1,
+        "unallocated": 0.0
+      },
+      "model": null,
+      "latency_ms": 0.17
+    },
+    {
+      "agent": "PerformanceScientistAgent",
+      "tool": "run_experiment_analysis",
+      "args": {
+        "deliveries": 6
+      },
+      "result_summary": {
+        "comparisons": 1
+      },
+      "model": null,
+      "latency_ms": 0.5
+    }
+  ],
+  "auditor_verdicts": [
+    {
+      "revision": 0,
+      "passed": true,
+      "issues": []
+    }
+  ],
+  "errors": [],
+  "final_output": {
+    "case_id": "case_289",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_136",
+        "scope": {
+          "scope_id": "scope_822"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_135",
+        "scope": {
+          "scope_id": "scope_821"
+        },
+        "spend_usd": 298.44,
+        "qualifying_outcomes": 80,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.73,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 10.34,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_136",
+        "scope": {
+          "scope_id": "scope_821"
+        },
+        "spend_usd": 298.44,
+        "qualifying_outcomes": 48,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.22,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 9.52,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_135",
+        "scope": {
+          "scope_id": "scope_822"
+        },
+        "spend_usd": 298.44,
+        "qualifying_outcomes": 44,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.78,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 9.84,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_136",
+        "scope": {
+          "scope_id": "scope_822"
+        },
+        "spend_usd": 298.44,
+        "qualifying_outcomes": 96,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.11,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 9.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_135",
+        "scope": {
+          "scope_id": "scope_823"
+        },
+        "spend_usd": 795.84,
+        "qualifying_outcomes": 92,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.65,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 9.46,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_136",
+        "scope": {
+          "scope_id": "scope_823"
+        },
+        "spend_usd": 563.72,
+        "qualifying_outcomes": 128,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.4,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 8.33,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "current rollout creative",
+          "proposed single-edit variant"
+        ],
+        "varied": [
+          "single isolated creative element"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "offer",
+          "CTA",
+          "destination",
+          "audience_language (en-US)"
+        ],
+        "finding": null,
+        "decision_rule": "Switch if the variant improves cost_per_outcome over control while keeping first_exercise_test_failure_rate <= 12.0% after both arms settle.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "campaign_briefs/cursor.md",
+        "detail": "Campaign brief for campaign_29 (Cursor · Get developers to review their first Cursor agent change)."
+      },
+      {
+        "source_id": "scope_821",
+        "detail": "Northeast (Developers who cloned the starter repo and opened setup) is eligible with max_spend_usd=0.0."
+      },
+      {
+        "source_id": "scope_822",
+        "detail": "Northeast (Developers who cloned the starter repo and opened setup) is eligible with max_spend_usd=125.0."
+      },
+      {
+        "source_id": "scope_823",
+        "detail": "West Coast (Developers who cloned the starter repo and opened setup) is ineligible with no scope cap."
+      },
+      {
+        "source_id": "delivery_1576",
+        "detail": "ad_135 in Northeast spent $298.44 on 2026-03-29."
+      },
+      {
+        "source_id": "outcome-report_3317",
+        "detail": "ad_135 (Northeast): 80 confirmed first_submitted_review_of_passing_agent_change."
+      },
+      {
+        "source_id": "secondary-report_1645",
+        "detail": "ad_135 (Northeast): first_exercise_test_failure_rate=10.34% (12/116)."
+      },
+      {
+        "source_id": "delivery_1577",
+        "detail": "ad_136 in Northeast spent $298.44 on 2026-03-29."
+      },
+      {
+        "source_id": "outcome-report_3319",
+        "detail": "ad_136 (Northeast): 48 confirmed first_submitted_review_of_passing_agent_change."
+      },
+      {
+        "source_id": "secondary-report_1646",
+        "detail": "ad_136 (Northeast): first_exercise_test_failure_rate=9.52% (32/336)."
+      },
+      {
+        "source_id": "delivery_1578",
+        "detail": "ad_135 in Northeast spent $298.44 on 2026-03-29."
+      },
+      {
+        "source_id": "outcome-report_3321",
+        "detail": "ad_135 (Northeast): 44 confirmed first_submitted_review_of_passing_agent_change."
+      }
+    ],
+    "rationale": "Fund ad_136 in Northeast (scope_822) for $125 ($3.11/outcome, first_exercise_test_failure_rate=9.41%). Excluded ad_135 (Northeast): Scope max_spend_usd is 0. Decision would change if pending cohorts settle with first_exercise_test_failure_rate <= 12.0% and stronger cost_per_outcome than current funded options."
+  }
+}

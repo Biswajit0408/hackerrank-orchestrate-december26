@@ -1,0 +1,289 @@
+{
+  "case_id": "case_340",
+  "total_latency_ms": 19.37,
+  "events": [
+    {
+      "agent": "StrategyAgent",
+      "tool": "parse_request_to_spec",
+      "args": {
+        "case_id": "case_340",
+        "as_of": "2026-02-07"
+      },
+      "result_summary": {
+        "objective": "cost_per_outcome",
+        "min_outcomes": 0
+      },
+      "model": "local-evidence-fallback",
+      "latency_ms": 0.2
+    },
+    {
+      "agent": "DataIntelligenceAgent",
+      "tool": "run_data_intelligence",
+      "args": {
+        "campaign_id": "campaign_24",
+        "as_of": "2026-02-07"
+      },
+      "result_summary": {
+        "scopes": 3,
+        "deliveries": 6,
+        "evidence_count": 22
+      },
+      "model": null,
+      "latency_ms": 6.77
+    },
+    {
+      "agent": "CreativeVisionAgent",
+      "tool": "run_creative_vision",
+      "args": {
+        "ads": [
+          "ad_113",
+          "ad_114"
+        ]
+      },
+      "result_summary": {
+        "recommendations": 0
+      },
+      "model": null,
+      "latency_ms": 11.53
+    },
+    {
+      "agent": "BudgetOptimizerAgent",
+      "tool": "run_budget_optimization",
+      "args": {
+        "revision": 0
+      },
+      "result_summary": {
+        "allocations": 1,
+        "unallocated": 0.0
+      },
+      "model": null,
+      "latency_ms": 0.22
+    },
+    {
+      "agent": "PerformanceScientistAgent",
+      "tool": "run_experiment_analysis",
+      "args": {
+        "deliveries": 6
+      },
+      "result_summary": {
+        "comparisons": 0
+      },
+      "model": null,
+      "latency_ms": 0.5
+    }
+  ],
+  "auditor_verdicts": [
+    {
+      "revision": 0,
+      "passed": true,
+      "issues": []
+    }
+  ],
+  "errors": [],
+  "final_output": {
+    "case_id": "case_340",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_113",
+        "scope": {
+          "scope_id": "scope_854"
+        },
+        "allocation_usd": 145.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_113",
+        "scope": {
+          "scope_id": "scope_854"
+        },
+        "spend_usd": 902.96,
+        "qualifying_outcomes": 152,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.94,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 6.45,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_114",
+        "scope": {
+          "scope_id": "scope_854"
+        },
+        "spend_usd": 902.96,
+        "qualifying_outcomes": 88,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.26,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 7.62,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_113",
+        "scope": {
+          "scope_id": "scope_855"
+        },
+        "spend_usd": 902.96,
+        "qualifying_outcomes": 80,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 11.29,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 7.87,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_114",
+        "scope": {
+          "scope_id": "scope_855"
+        },
+        "spend_usd": 902.96,
+        "qualifying_outcomes": 184,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.91,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 6.67,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_113",
+        "scope": {
+          "scope_id": "scope_856"
+        },
+        "spend_usd": 2407.84,
+        "qualifying_outcomes": 176,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 13.68,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 8.22,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_114",
+        "scope": {
+          "scope_id": "scope_856"
+        },
+        "spend_usd": 1705.52,
+        "qualifying_outcomes": 248,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.88,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 5.88,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "campaign_briefs/lovable.md",
+        "detail": "Campaign brief for campaign_24 (Lovable · Get first-time builders to publish a working project)."
+      },
+      {
+        "source_id": "scope_854",
+        "detail": "Northeast (First-time Lovable users checking whether their starter project works) is eligible with max_spend_usd=145.0."
+      },
+      {
+        "source_id": "scope_855",
+        "detail": "Northeast (First-time Lovable users checking whether their starter project works) is eligible with max_spend_usd=0.0."
+      },
+      {
+        "source_id": "scope_856",
+        "detail": "West Coast (First-time Lovable users checking whether their starter project works) is ineligible with no scope cap."
+      },
+      {
+        "source_id": "delivery_1621",
+        "detail": "ad_113 in Northeast spent $902.96 on 2025-11-26."
+      },
+      {
+        "source_id": "outcome-report_3410",
+        "detail": "ad_113 (Northeast): 152 confirmed verified_first_published_working_project."
+      },
+      {
+        "source_id": "secondary-report_1690",
+        "detail": "ad_113 (Northeast): post_publish_verification_failure_rate=6.45% (32/496)."
+      },
+      {
+        "source_id": "delivery_1622",
+        "detail": "ad_114 in Northeast spent $902.96 on 2025-11-26."
+      },
+      {
+        "source_id": "outcome-report_3412",
+        "detail": "ad_114 (Northeast): 88 confirmed verified_first_published_working_project."
+      },
+      {
+        "source_id": "secondary-report_1691",
+        "detail": "ad_114 (Northeast): post_publish_verification_failure_rate=7.62% (64/840)."
+      },
+      {
+        "source_id": "delivery_1623",
+        "detail": "ad_113 in Northeast spent $902.96 on 2025-11-26."
+      },
+      {
+        "source_id": "outcome-report_3414",
+        "detail": "ad_113 (Northeast): 80 confirmed verified_first_published_working_project."
+      }
+    ],
+    "rationale": "Fund ad_113 in Northeast (scope_854) for $145 ($5.94/outcome, post_publish_verification_failure_rate=6.45%). Excluded ad_113 (Northeast): Scope max_spend_usd is 0. Decision would change if pending cohorts settle with post_publish_verification_failure_rate <= 10.0% and stronger cost_per_outcome than current funded options."
+  }
+}

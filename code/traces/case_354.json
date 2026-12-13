@@ -1,0 +1,251 @@
+{
+  "case_id": "case_354",
+  "total_latency_ms": 7.5,
+  "events": [
+    {
+      "agent": "StrategyAgent",
+      "tool": "parse_request_to_spec",
+      "args": {
+        "case_id": "case_354",
+        "as_of": "2026-01-17"
+      },
+      "result_summary": {
+        "objective": "cost_per_outcome",
+        "min_outcomes": 0
+      },
+      "model": "local-evidence-fallback",
+      "latency_ms": 0.17
+    },
+    {
+      "agent": "DataIntelligenceAgent",
+      "tool": "run_data_intelligence",
+      "args": {
+        "campaign_id": "campaign_12",
+        "as_of": "2026-01-17"
+      },
+      "result_summary": {
+        "scopes": 3,
+        "deliveries": 4,
+        "evidence_count": 14
+      },
+      "model": null,
+      "latency_ms": 5.91
+    },
+    {
+      "agent": "CreativeVisionAgent",
+      "tool": "run_creative_vision",
+      "args": {
+        "ads": [
+          "ad_54",
+          "ad_55"
+        ]
+      },
+      "result_summary": {
+        "recommendations": 1
+      },
+      "model": null,
+      "latency_ms": 0.63
+    },
+    {
+      "agent": "BudgetOptimizerAgent",
+      "tool": "run_budget_optimization",
+      "args": {
+        "revision": 0
+      },
+      "result_summary": {
+        "allocations": 1,
+        "unallocated": 0.0
+      },
+      "model": null,
+      "latency_ms": 0.17
+    },
+    {
+      "agent": "PerformanceScientistAgent",
+      "tool": "run_experiment_analysis",
+      "args": {
+        "deliveries": 4
+      },
+      "result_summary": {
+        "comparisons": 0
+      },
+      "model": null,
+      "latency_ms": 0.45
+    }
+  ],
+  "auditor_verdicts": [
+    {
+      "revision": 0,
+      "passed": true,
+      "issues": []
+    }
+  ],
+  "errors": [],
+  "final_output": {
+    "case_id": "case_354",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_1252"
+        },
+        "allocation_usd": 130.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_1253"
+        },
+        "spend_usd": 464.52,
+        "qualifying_outcomes": 120,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.87,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 17.89,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_1251"
+        },
+        "spend_usd": 372.48,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "unavailable"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": null,
+          "unit": "percent",
+          "status": "unavailable",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": null
+        }
+      },
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_1252"
+        },
+        "spend_usd": 394.4,
+        "qualifying_outcomes": 80,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.93,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 18.42,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_1252"
+        },
+        "spend_usd": 394.4,
+        "qualifying_outcomes": 64,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.16,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 15.69,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_54",
+        "element": "opening hook and value proposition",
+        "proposed_change": "Test adapting the peer creative cue from Ramp (ad_54: \"Need to know which teams own your AI spend? See how Ramp Token Spend Management helps finance trace costs to the people and projects behind \") for this campaign's audience.",
+        "reference": "ad_54 (Ramp)",
+        "reason": "Inspired by reference extract delivery_2199."
+      }
+    ],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "campaign_briefs/ramp.md",
+        "detail": "Campaign brief for campaign_12 (Ramp · Get finance teams to attend a Ramp AI-spend demo)."
+      },
+      {
+        "source_id": "scope_1251",
+        "detail": "Northeast (Operations teams reviewing bills from supported AI providers) is ineligible with no scope cap."
+      },
+      {
+        "source_id": "scope_1252",
+        "detail": "Northeast (Operations teams reviewing bills from supported AI providers) is eligible with max_spend_usd=130.0."
+      },
+      {
+        "source_id": "scope_1253",
+        "detail": "West Coast (Operations teams reviewing bills from supported AI providers) is ineligible with no scope cap."
+      },
+      {
+        "source_id": "delivery_2198",
+        "detail": "ad_55 in West Coast spent $464.52 on 2025-12-09."
+      },
+      {
+        "source_id": "outcome-report_4618",
+        "detail": "ad_55 (West Coast): 120 confirmed attended_qualified_token_spend_demo."
+      },
+      {
+        "source_id": "secondary-report_2232",
+        "detail": "ad_55 (West Coast): qualified_demo_no_show_rate=17.89% (34/190)."
+      },
+      {
+        "source_id": "delivery_2199",
+        "detail": "ad_54 in Northeast spent $372.48 on 2025-12-16."
+      },
+      {
+        "source_id": "delivery_2196",
+        "detail": "ad_54 in Northeast spent $394.40 on 2026-01-06."
+      },
+      {
+        "source_id": "outcome-report_4614",
+        "detail": "ad_54 (Northeast): 80 confirmed attended_qualified_token_spend_demo."
+      },
+      {
+        "source_id": "secondary-report_2230",
+        "detail": "ad_54 (Northeast): qualified_demo_no_show_rate=18.42% (28/152)."
+      },
+      {
+        "source_id": "delivery_2197",
+        "detail": "ad_55 in Northeast spent $394.40 on 2026-01-06."
+      }
+    ],
+    "rationale": "Fund ad_54 in Northeast (scope_1252) for $130 ($4.93/outcome, qualified_demo_no_show_rate=18.42%). Excluded ad_55 (West Coast): Scope is marked ineligible (eligible=0). Decision would change if pending cohorts settle with qualified_demo_no_show_rate <= 20.0% and stronger cost_per_outcome than current funded options."
+  }
+}

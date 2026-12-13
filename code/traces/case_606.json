@@ -1,0 +1,251 @@
+{
+  "case_id": "case_606",
+  "total_latency_ms": 20.12,
+  "events": [
+    {
+      "agent": "StrategyAgent",
+      "tool": "parse_request_to_spec",
+      "args": {
+        "case_id": "case_606",
+        "as_of": "2026-12-20"
+      },
+      "result_summary": {
+        "objective": "net_value",
+        "min_outcomes": 0
+      },
+      "model": "local-evidence-fallback",
+      "latency_ms": 0.14
+    },
+    {
+      "agent": "DataIntelligenceAgent",
+      "tool": "run_data_intelligence",
+      "args": {
+        "campaign_id": "campaign_11",
+        "as_of": "2026-12-20"
+      },
+      "result_summary": {
+        "scopes": 3,
+        "deliveries": 4,
+        "evidence_count": 14
+      },
+      "model": null,
+      "latency_ms": 3.68
+    },
+    {
+      "agent": "CreativeVisionAgent",
+      "tool": "run_creative_vision",
+      "args": {
+        "ads": [
+          "ad_50",
+          "ad_51"
+        ]
+      },
+      "result_summary": {
+        "recommendations": 1
+      },
+      "model": null,
+      "latency_ms": 15.71
+    },
+    {
+      "agent": "BudgetOptimizerAgent",
+      "tool": "run_budget_optimization",
+      "args": {
+        "revision": 0
+      },
+      "result_summary": {
+        "allocations": 1,
+        "unallocated": 0.0
+      },
+      "model": null,
+      "latency_ms": 0.13
+    },
+    {
+      "agent": "PerformanceScientistAgent",
+      "tool": "run_experiment_analysis",
+      "args": {
+        "deliveries": 4
+      },
+      "result_summary": {
+        "comparisons": 0
+      },
+      "model": null,
+      "latency_ms": 0.35
+    }
+  ],
+  "auditor_verdicts": [
+    {
+      "revision": 0,
+      "passed": true,
+      "issues": []
+    }
+  ],
+  "errors": [],
+  "final_output": {
+    "case_id": "case_606",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_1364"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_51",
+        "scope": {
+          "scope_id": "scope_1365"
+        },
+        "spend_usd": 1555.2,
+        "qualifying_outcomes": 280,
+        "primary": {
+          "name": "net_value",
+          "value": 447.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 5.51,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_1363"
+        },
+        "spend_usd": 1247.2,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "net_value",
+          "value": null,
+          "unit": "USD",
+          "status": "unavailable"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": null,
+          "unit": "percent",
+          "status": "unavailable",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": null
+        }
+      },
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_1364"
+        },
+        "spend_usd": 1320.5,
+        "qualifying_outcomes": 180,
+        "primary": {
+          "name": "net_value",
+          "value": 317.0,
+          "unit": "USD",
+          "status": "projected"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 4.44,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_51",
+        "scope": {
+          "scope_id": "scope_1364"
+        },
+        "spend_usd": 1320.5,
+        "qualifying_outcomes": 140,
+        "primary": {
+          "name": "net_value",
+          "value": 213.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 6.52,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_50",
+        "element": "opening hook and value proposition",
+        "proposed_change": "Test adapting the peer creative cue from Barnes & Noble (ad_50: \"Shopping for a Calico Critters fan? Take a closer look at the Cozy Cottage playset and check delivery before you order.\") for this campaign's audience.",
+        "reference": "ad_50 (Barnes & Noble)",
+        "reason": "Inspired by reference extract delivery_2352."
+      }
+    ],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "campaign_briefs/barnes-and-noble.md",
+        "detail": "Campaign brief for campaign_11 (Barnes & Noble · Sell Calico Critters playsets through Barnes & Noble)."
+      },
+      {
+        "source_id": "scope_1363",
+        "detail": "Northeast (Playset shoppers checking delivery before the holiday) is ineligible with no scope cap."
+      },
+      {
+        "source_id": "scope_1364",
+        "detail": "Northeast (Playset shoppers checking delivery before the holiday) is eligible with max_spend_usd=125.0."
+      },
+      {
+        "source_id": "scope_1365",
+        "detail": "Midwest (Playset shoppers checking delivery before the holiday) is ineligible with no scope cap."
+      },
+      {
+        "source_id": "delivery_2351",
+        "detail": "ad_51 in Midwest spent $1555.20 on 2026-11-11."
+      },
+      {
+        "source_id": "outcome-report_4937",
+        "detail": "ad_51 (Midwest): 280 confirmed retained_eligible_playset_order."
+      },
+      {
+        "source_id": "secondary-report_2364",
+        "detail": "ad_51 (Midwest): late_gift_delivery_rate=5.51% (49/889)."
+      },
+      {
+        "source_id": "delivery_2352",
+        "detail": "ad_50 in Northeast spent $1247.20 on 2026-11-18."
+      },
+      {
+        "source_id": "delivery_2349",
+        "detail": "ad_50 in Northeast spent $1320.50 on 2026-12-09."
+      },
+      {
+        "source_id": "outcome-report_4933",
+        "detail": "ad_50 (Northeast): 180 confirmed retained_eligible_playset_order."
+      },
+      {
+        "source_id": "secondary-report_2362",
+        "detail": "ad_50 (Northeast): late_gift_delivery_rate=4.44% (12/270)."
+      },
+      {
+        "source_id": "delivery_2350",
+        "detail": "ad_51 in Northeast spent $1320.50 on 2026-12-09."
+      }
+    ],
+    "rationale": "Fund ad_50 in Northeast (scope_1364) for $125 ($7.34/outcome, late_gift_delivery_rate=4.44%). Excluded ad_51 (Midwest): Scope is marked ineligible (eligible=0). Decision would change if pending cohorts settle with late_gift_delivery_rate <= 8.0% and stronger net_value than current funded options."
+  }
+}

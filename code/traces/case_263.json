@@ -1,0 +1,228 @@
+{
+  "case_id": "case_263",
+  "total_latency_ms": 3.96,
+  "events": [
+    {
+      "agent": "StrategyAgent",
+      "tool": "parse_request_to_spec",
+      "args": {
+        "case_id": "case_263",
+        "as_of": "2026-04-07"
+      },
+      "result_summary": {
+        "objective": "cost_per_outcome",
+        "min_outcomes": 0
+      },
+      "model": "local-evidence-fallback",
+      "latency_ms": 0.18
+    },
+    {
+      "agent": "DataIntelligenceAgent",
+      "tool": "run_data_intelligence",
+      "args": {
+        "campaign_id": "campaign_13",
+        "as_of": "2026-04-07"
+      },
+      "result_summary": {
+        "scopes": 2,
+        "deliveries": 3,
+        "evidence_count": 13
+      },
+      "model": null,
+      "latency_ms": 2.83
+    },
+    {
+      "agent": "CreativeVisionAgent",
+      "tool": "run_creative_vision",
+      "args": {
+        "ads": [
+          "ad_58",
+          "ad_61"
+        ]
+      },
+      "result_summary": {
+        "recommendations": 1
+      },
+      "model": null,
+      "latency_ms": 0.32
+    },
+    {
+      "agent": "BudgetOptimizerAgent",
+      "tool": "run_budget_optimization",
+      "args": {
+        "revision": 0
+      },
+      "result_summary": {
+        "allocations": 1,
+        "unallocated": 68.0
+      },
+      "model": null,
+      "latency_ms": 0.11
+    },
+    {
+      "agent": "PerformanceScientistAgent",
+      "tool": "run_experiment_analysis",
+      "args": {
+        "deliveries": 3
+      },
+      "result_summary": {
+        "comparisons": 0
+      },
+      "model": null,
+      "latency_ms": 0.4
+    }
+  ],
+  "auditor_verdicts": [
+    {
+      "revision": 0,
+      "passed": true,
+      "issues": []
+    }
+  ],
+  "errors": [],
+  "final_output": {
+    "case_id": "case_263",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_61",
+        "scope": {
+          "scope_id": "scope_459"
+        },
+        "allocation_usd": 67.0
+      }
+    ],
+    "unallocated_budget_usd": 68.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_58",
+        "scope": {
+          "scope_id": "scope_460"
+        },
+        "spend_usd": 132.56,
+        "qualifying_outcomes": 8,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 16.57,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 8.77,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_58",
+        "scope": {
+          "scope_id": "scope_459"
+        },
+        "spend_usd": 265.16,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 10.32,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_61",
+        "scope": {
+          "scope_id": "scope_459"
+        },
+        "spend_usd": 314.84,
+        "qualifying_outcomes": 44,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.16,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 10.11,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_58",
+        "element": "creative copy and primary visual",
+        "proposed_change": "Keep the core offer and CTA ('Schedule a test post') visible in the opening frame; test a clearer eligibility/qualification cue before the click.",
+        "reference": "ad_58",
+        "reason": "Grounded in local asset metadata and delivery performance."
+      }
+    ],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "campaign_briefs/fanout.md",
+        "detail": "Campaign brief for campaign_13 (Fanout · Publish the first cross-post)."
+      },
+      {
+        "source_id": "scope_459",
+        "detail": "US Eastern (Small teams with a launch post saved in their workspace) is eligible with no scope cap."
+      },
+      {
+        "source_id": "scope_460",
+        "detail": "US Pacific (Small teams with a launch post saved in their workspace) is ineligible with no scope cap."
+      },
+      {
+        "source_id": "delivery_1015",
+        "detail": "ad_58 in US Pacific spent $132.56 on 2026-03-16."
+      },
+      {
+        "source_id": "outcome-report_2093",
+        "detail": "ad_58 (US Pacific): 8 confirmed first_confirmed_two_channel_cross_post."
+      },
+      {
+        "source_id": "secondary-report_1084",
+        "detail": "ad_58 (US Pacific): two_channel_publication_failure_rate=8.77% (20/228)."
+      },
+      {
+        "source_id": "delivery_1013",
+        "detail": "ad_58 in US Eastern spent $265.16 on 2026-03-25."
+      },
+      {
+        "source_id": "outcome-report_2090",
+        "detail": "ad_58 (US Eastern): outcome first_confirmed_two_channel_cross_post is pending as of 2026-04-07."
+      },
+      {
+        "source_id": "secondary-report_1082",
+        "detail": "ad_58 (US Eastern): two_channel_publication_failure_rate=10.32% (26/252)."
+      },
+      {
+        "source_id": "delivery_1014",
+        "detail": "ad_61 in US Eastern spent $314.84 on 2026-03-25."
+      },
+      {
+        "source_id": "outcome-report_2089",
+        "detail": "ad_61 (US Eastern): 44 confirmed first_confirmed_two_channel_cross_post."
+      },
+      {
+        "source_id": "secondary-report_1083",
+        "detail": "ad_61 (US Eastern): two_channel_publication_failure_rate=10.11% (36/356)."
+      }
+    ],
+    "rationale": "Fund ad_61 in US Eastern (scope_459) for $67 ($7.16/outcome, two_channel_publication_failure_rate=10.11%). Leave $68 unallocated due to scope/ad caps or pending/ineligible options. Excluded ad_58 (US Pacific): Scope is marked ineligible (eligible=0). Decision would change if pending cohorts settle with two_channel_publication_failure_rate <= 12.0% and stronger cost_per_outcome than current funded options."
+  }
+}

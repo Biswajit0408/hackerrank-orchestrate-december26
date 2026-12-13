@@ -1,0 +1,193 @@
+{
+  "case_id": "case_367",
+  "total_latency_ms": 12.06,
+  "events": [
+    {
+      "agent": "StrategyAgent",
+      "tool": "parse_request_to_spec",
+      "args": {
+        "case_id": "case_367",
+        "as_of": "2026-06-03"
+      },
+      "result_summary": {
+        "objective": "cost_per_outcome",
+        "min_outcomes": 0
+      },
+      "model": "local-evidence-fallback",
+      "latency_ms": 0.27
+    },
+    {
+      "agent": "DataIntelligenceAgent",
+      "tool": "run_data_intelligence",
+      "args": {
+        "campaign_id": "campaign_03",
+        "as_of": "2026-06-03"
+      },
+      "result_summary": {
+        "scopes": 2,
+        "deliveries": 2,
+        "evidence_count": 11
+      },
+      "model": null,
+      "latency_ms": 3.24
+    },
+    {
+      "agent": "CreativeVisionAgent",
+      "tool": "run_creative_vision",
+      "args": {
+        "ads": [
+          "ad_12",
+          "ad_13"
+        ]
+      },
+      "result_summary": {
+        "recommendations": 0
+      },
+      "model": null,
+      "latency_ms": 7.65
+    },
+    {
+      "agent": "BudgetOptimizerAgent",
+      "tool": "run_budget_optimization",
+      "args": {
+        "revision": 0
+      },
+      "result_summary": {
+        "allocations": 1,
+        "unallocated": 65.0
+      },
+      "model": null,
+      "latency_ms": 0.16
+    },
+    {
+      "agent": "PerformanceScientistAgent",
+      "tool": "run_experiment_analysis",
+      "args": {
+        "deliveries": 2
+      },
+      "result_summary": {
+        "comparisons": 0
+      },
+      "model": null,
+      "latency_ms": 0.57
+    }
+  ],
+  "auditor_verdicts": [
+    {
+      "revision": 0,
+      "passed": true,
+      "issues": []
+    }
+  ],
+  "errors": [],
+  "final_output": {
+    "case_id": "case_367",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_880"
+        },
+        "allocation_usd": 65.0
+      }
+    ],
+    "unallocated_budget_usd": 65.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_879"
+        },
+        "spend_usd": 742.91,
+        "qualifying_outcomes": 133,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.59,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 7.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_880"
+        },
+        "spend_usd": 742.91,
+        "qualifying_outcomes": 91,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.16,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 6.45,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "campaign_briefs/starbucks.md",
+        "detail": "Campaign brief for campaign_03 (Starbucks · From ad click to first app order)."
+      },
+      {
+        "source_id": "scope_879",
+        "detail": "Seattle (Nearby iPhone users who checked store hours before their commute) is eligible with max_spend_usd=130.0."
+      },
+      {
+        "source_id": "scope_880",
+        "detail": "Boston (Nearby iPhone users who checked store hours before their commute) is eligible with max_spend_usd=130.0."
+      },
+      {
+        "source_id": "delivery_1664",
+        "detail": "ad_13 in Seattle spent $742.91 on 2026-05-15."
+      },
+      {
+        "source_id": "outcome-report_3499",
+        "detail": "ad_13 (Seattle): 133 confirmed first_fulfilled_attributed_app_order."
+      },
+      {
+        "source_id": "secondary-report_1733",
+        "detail": "ad_13 (Seattle): seven_day_uninstall_rate=7.41% (42/567)."
+      },
+      {
+        "source_id": "ad-limit_301",
+        "detail": "ad_13 cap=$0.0 (effective 2026-06-02): Updated operations approval for participating store pickup slots. Availability is local and cannot be transferred."
+      },
+      {
+        "source_id": "delivery_1665",
+        "detail": "ad_12 in Boston spent $742.91 on 2026-05-15."
+      },
+      {
+        "source_id": "outcome-report_3501",
+        "detail": "ad_12 (Boston): 91 confirmed first_fulfilled_attributed_app_order."
+      },
+      {
+        "source_id": "secondary-report_1734",
+        "detail": "ad_12 (Boston): seven_day_uninstall_rate=6.45% (14/217)."
+      },
+      {
+        "source_id": "ad-limit_303",
+        "detail": "ad_12 cap=$65.0 (effective 2026-06-02): Approved local backup capacity."
+      }
+    ],
+    "rationale": "Fund ad_12 in Boston (scope_880) for $65 ($8.16/outcome, seven_day_uninstall_rate=6.45%). Leave $65 unallocated due to scope/ad caps or pending/ineligible options. Excluded ad_13 (Seattle): Ad limit blocks spend ($0): Updated operations approval for participating store pickup slots. Availability is local and cannot be transferred. Decision would change if pending cohorts settle with seven_day_uninstall_rate <= 10.0% and stronger cost_per_outcome than current funded options."
+  }
+}

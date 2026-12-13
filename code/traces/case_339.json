@@ -1,0 +1,220 @@
+{
+  "case_id": "case_339",
+  "total_latency_ms": 19.96,
+  "events": [
+    {
+      "agent": "StrategyAgent",
+      "tool": "parse_request_to_spec",
+      "args": {
+        "case_id": "case_339",
+        "as_of": "2026-12-18"
+      },
+      "result_summary": {
+        "objective": "net_value",
+        "min_outcomes": 0
+      },
+      "model": "local-evidence-fallback",
+      "latency_ms": 0.15
+    },
+    {
+      "agent": "DataIntelligenceAgent",
+      "tool": "run_data_intelligence",
+      "args": {
+        "campaign_id": "campaign_11",
+        "as_of": "2026-12-18"
+      },
+      "result_summary": {
+        "scopes": 2,
+        "deliveries": 3,
+        "evidence_count": 12
+      },
+      "model": null,
+      "latency_ms": 2.93
+    },
+    {
+      "agent": "CreativeVisionAgent",
+      "tool": "run_creative_vision",
+      "args": {
+        "ads": [
+          "ad_50",
+          "ad_51"
+        ]
+      },
+      "result_summary": {
+        "recommendations": 0
+      },
+      "model": null,
+      "latency_ms": 16.01
+    },
+    {
+      "agent": "BudgetOptimizerAgent",
+      "tool": "run_budget_optimization",
+      "args": {
+        "revision": 0
+      },
+      "result_summary": {
+        "allocations": 1,
+        "unallocated": 0.0
+      },
+      "model": null,
+      "latency_ms": 0.19
+    },
+    {
+      "agent": "PerformanceScientistAgent",
+      "tool": "run_experiment_analysis",
+      "args": {
+        "deliveries": 3
+      },
+      "result_summary": {
+        "comparisons": 0
+      },
+      "model": null,
+      "latency_ms": 0.51
+    }
+  ],
+  "auditor_verdicts": [
+    {
+      "revision": 0,
+      "passed": true,
+      "issues": []
+    }
+  ],
+  "errors": [],
+  "final_output": {
+    "case_id": "case_339",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_498"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_498"
+        },
+        "spend_usd": 1368.15,
+        "qualifying_outcomes": 390,
+        "primary": {
+          "name": "net_value",
+          "value": 785.0,
+          "unit": "USD",
+          "status": "projected"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 5.34,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_51",
+        "scope": {
+          "scope_id": "scope_498"
+        },
+        "spend_usd": 1368.15,
+        "qualifying_outcomes": 300,
+        "primary": {
+          "name": "net_value",
+          "value": 577.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 5.33,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_499"
+        },
+        "spend_usd": 1368.15,
+        "qualifying_outcomes": 465,
+        "primary": {
+          "name": "net_value",
+          "value": 967.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 5.49,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "campaign_briefs/barnes-and-noble.md",
+        "detail": "Campaign brief for campaign_11 (Barnes & Noble · Sell Calico Critters playsets through Barnes & Noble)."
+      },
+      {
+        "source_id": "scope_498",
+        "detail": "Northeast (Parents and relatives checking store stock for the holiday) is eligible with max_spend_usd=125.0."
+      },
+      {
+        "source_id": "scope_499",
+        "detail": "Toronto (Parents and relatives checking store stock for the holiday) is ineligible with no scope cap."
+      },
+      {
+        "source_id": "delivery_1072",
+        "detail": "ad_50 in Northeast spent $1368.15 on 2026-12-03."
+      },
+      {
+        "source_id": "outcome-report_2223",
+        "detail": "ad_50 (Northeast): 390 confirmed retained_eligible_playset_order."
+      },
+      {
+        "source_id": "secondary-report_1141",
+        "detail": "ad_50 (Northeast): late_gift_delivery_rate=5.34% (91/1703)."
+      },
+      {
+        "source_id": "delivery_1073",
+        "detail": "ad_51 in Northeast spent $1368.15 on 2026-12-03."
+      },
+      {
+        "source_id": "outcome-report_2225",
+        "detail": "ad_51 (Northeast): 300 confirmed retained_eligible_playset_order."
+      },
+      {
+        "source_id": "secondary-report_1142",
+        "detail": "ad_51 (Northeast): late_gift_delivery_rate=5.33% (60/1125)."
+      },
+      {
+        "source_id": "delivery_1074",
+        "detail": "ad_50 in Toronto spent $1368.15 on 2026-12-03."
+      },
+      {
+        "source_id": "outcome-report_2228",
+        "detail": "ad_50 (Toronto): 465 confirmed retained_eligible_playset_order."
+      },
+      {
+        "source_id": "secondary-report_1143",
+        "detail": "ad_50 (Toronto): late_gift_delivery_rate=5.49% (70/1274)."
+      }
+    ],
+    "rationale": "Fund ad_50 in Northeast (scope_498) for $125 ($3.51/outcome, late_gift_delivery_rate=5.34%). Excluded ad_50 (Toronto): Scope is marked ineligible (eligible=0). Decision would change if pending cohorts settle with late_gift_delivery_rate <= 8.0% and stronger net_value than current funded options."
+  }
+}

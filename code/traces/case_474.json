@@ -1,0 +1,275 @@
+{
+  "case_id": "case_474",
+  "total_latency_ms": 10.18,
+  "events": [
+    {
+      "agent": "StrategyAgent",
+      "tool": "parse_request_to_spec",
+      "args": {
+        "case_id": "case_474",
+        "as_of": "2026-06-20"
+      },
+      "result_summary": {
+        "objective": "net_value",
+        "min_outcomes": 0
+      },
+      "model": "local-evidence-fallback",
+      "latency_ms": 0.12
+    },
+    {
+      "agent": "DataIntelligenceAgent",
+      "tool": "run_data_intelligence",
+      "args": {
+        "campaign_id": "campaign_26",
+        "as_of": "2026-06-20"
+      },
+      "result_summary": {
+        "scopes": 2,
+        "deliveries": 3,
+        "evidence_count": 12
+      },
+      "model": null,
+      "latency_ms": 2.5
+    },
+    {
+      "agent": "CreativeVisionAgent",
+      "tool": "run_creative_vision",
+      "args": {
+        "ads": [
+          "ad_123",
+          "ad_124",
+          "ad_182"
+        ]
+      },
+      "result_summary": {
+        "recommendations": 1
+      },
+      "model": null,
+      "latency_ms": 5.69
+    },
+    {
+      "agent": "BudgetOptimizerAgent",
+      "tool": "run_budget_optimization",
+      "args": {
+        "revision": 0
+      },
+      "result_summary": {
+        "allocations": 1,
+        "unallocated": 0.0
+      },
+      "model": null,
+      "latency_ms": 0.13
+    },
+    {
+      "agent": "PerformanceScientistAgent",
+      "tool": "run_experiment_analysis",
+      "args": {
+        "deliveries": 3
+      },
+      "result_summary": {
+        "comparisons": 2
+      },
+      "model": null,
+      "latency_ms": 1.57
+    }
+  ],
+  "auditor_verdicts": [
+    {
+      "revision": 0,
+      "passed": true,
+      "issues": []
+    }
+  ],
+  "errors": [],
+  "final_output": {
+    "case_id": "case_474",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_182",
+        "scope": {
+          "scope_id": "scope_231"
+        },
+        "allocation_usd": 155.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_231"
+        },
+        "spend_usd": 642.32,
+        "qualifying_outcomes": 104,
+        "primary": {
+          "name": "net_value",
+          "value": 895.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 6.61,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_182",
+        "scope": {
+          "scope_id": "scope_231"
+        },
+        "spend_usd": 642.32,
+        "qualifying_outcomes": 176,
+        "primary": {
+          "name": "net_value",
+          "value": 1609.0,
+          "unit": "USD",
+          "status": "projected"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 7.53,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_232"
+        },
+        "spend_usd": 546.0,
+        "qualifying_outcomes": 216,
+        "primary": {
+          "name": "net_value",
+          "value": 2407.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 7.23,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_123",
+        "element": "creative copy and primary visual",
+        "proposed_change": "Keep the core offer and CTA ('Shop Now') visible in the opening frame; test a clearer eligibility/qualification cue before the click.",
+        "reference": "ad_123",
+        "reason": "Grounded in local asset metadata and delivery performance."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_474",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "This is the Bose treatment in New York. Added an opening line to the existing ad copy. The caption opens with “Check availability for the Coastal Collection open earbuds first.” Th"
+        ],
+        "held_fixed": [
+          "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The Bose control ran on Insta"
+        ],
+        "finding": "arm_01 (ad_123, delivery_681): 104 outcomes, $6.18/outcome, coastal_collection_return_rate=6.61% (PASS) | arm_02 (ad_182, delivery_682): 176 outcomes, $3.65/outcome, coastal_collection_return_rate=7.53% (PASS)",
+        "decision_rule": null,
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "current rollout creative",
+          "proposed single-edit variant"
+        ],
+        "varied": [
+          "single isolated creative element"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "offer",
+          "CTA",
+          "destination",
+          "audience_language (en-US)"
+        ],
+        "finding": null,
+        "decision_rule": "Switch if the variant improves net_value over control while keeping coastal_collection_return_rate <= 8.0% after both arms settle.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "campaign_briefs/bose.md",
+        "detail": "Campaign brief for campaign_26 (Bose · Sell the Bose Coastal Collection before it sells out)."
+      },
+      {
+        "source_id": "scope_231",
+        "detail": "New York (Shoppers looking for Bose Coastal Collection stock) is eligible with max_spend_usd=155.0."
+      },
+      {
+        "source_id": "scope_232",
+        "detail": "Massachusetts (Shoppers looking for Bose Coastal Collection stock) is ineligible with no scope cap."
+      },
+      {
+        "source_id": "delivery_681",
+        "detail": "ad_123 in New York spent $642.32 on 2026-06-03."
+      },
+      {
+        "source_id": "outcome-report_1418",
+        "detail": "ad_123 (New York): 104 confirmed retained_eligible_coastal_collection_order."
+      },
+      {
+        "source_id": "secondary-report_777",
+        "detail": "ad_123 (New York): coastal_collection_return_rate=6.61% (40/605)."
+      },
+      {
+        "source_id": "delivery_682",
+        "detail": "ad_182 in New York spent $642.32 on 2026-06-03."
+      },
+      {
+        "source_id": "outcome-report_1420",
+        "detail": "ad_182 (New York): 176 confirmed retained_eligible_coastal_collection_order."
+      },
+      {
+        "source_id": "secondary-report_778",
+        "detail": "ad_182 (New York): coastal_collection_return_rate=7.53% (56/744)."
+      },
+      {
+        "source_id": "delivery_683",
+        "detail": "ad_124 in Massachusetts spent $546.00 on 2026-06-03."
+      },
+      {
+        "source_id": "outcome-report_1422",
+        "detail": "ad_124 (Massachusetts): 216 confirmed retained_eligible_coastal_collection_order."
+      },
+      {
+        "source_id": "secondary-report_779",
+        "detail": "ad_124 (Massachusetts): coastal_collection_return_rate=7.23% (48/664)."
+      }
+    ],
+    "rationale": "Fund ad_182 in New York (scope_231) for $155 ($3.65/outcome, coastal_collection_return_rate=7.53%). Excluded ad_124 (Massachusetts): Scope is marked ineligible (eligible=0). Decision would change if pending cohorts settle with coastal_collection_return_rate <= 8.0% and stronger net_value than current funded options."
+  }
+}

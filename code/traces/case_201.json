@@ -1,0 +1,261 @@
+{
+  "case_id": "case_201",
+  "total_latency_ms": 19.06,
+  "events": [
+    {
+      "agent": "StrategyAgent",
+      "tool": "parse_request_to_spec",
+      "args": {
+        "case_id": "case_201",
+        "as_of": "2026-03-25"
+      },
+      "result_summary": {
+        "objective": "cost_per_outcome",
+        "min_outcomes": 0
+      },
+      "model": "local-evidence-fallback",
+      "latency_ms": 0.29
+    },
+    {
+      "agent": "DataIntelligenceAgent",
+      "tool": "run_data_intelligence",
+      "args": {
+        "campaign_id": "campaign_09",
+        "as_of": "2026-03-25"
+      },
+      "result_summary": {
+        "scopes": 2,
+        "deliveries": 3,
+        "evidence_count": 14
+      },
+      "model": null,
+      "latency_ms": 3.48
+    },
+    {
+      "agent": "CreativeVisionAgent",
+      "tool": "run_creative_vision",
+      "args": {
+        "ads": [
+          "ad_41",
+          "ad_42"
+        ]
+      },
+      "result_summary": {
+        "recommendations": 1
+      },
+      "model": null,
+      "latency_ms": 14.49
+    },
+    {
+      "agent": "BudgetOptimizerAgent",
+      "tool": "run_budget_optimization",
+      "args": {
+        "revision": 0
+      },
+      "result_summary": {
+        "allocations": 2,
+        "unallocated": 45.0
+      },
+      "model": null,
+      "latency_ms": 0.12
+    },
+    {
+      "agent": "PerformanceScientistAgent",
+      "tool": "run_experiment_analysis",
+      "args": {
+        "deliveries": 3
+      },
+      "result_summary": {
+        "comparisons": 1
+      },
+      "model": null,
+      "latency_ms": 0.49
+    }
+  ],
+  "auditor_verdicts": [
+    {
+      "revision": 0,
+      "passed": true,
+      "issues": []
+    }
+  ],
+  "errors": [],
+  "final_output": {
+    "case_id": "case_201",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_760"
+        },
+        "allocation_usd": 80.0
+      },
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_761"
+        },
+        "allocation_usd": 35.0
+      }
+    ],
+    "unallocated_budget_usd": 45.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_760"
+        },
+        "spend_usd": 1242.56,
+        "qualifying_outcomes": 224,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.55,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 7.06,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_760"
+        },
+        "spend_usd": 1242.56,
+        "qualifying_outcomes": 128,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.71,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 6.25,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_761"
+        },
+        "spend_usd": 1320.16,
+        "qualifying_outcomes": 80,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 16.5,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 7.25,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_41",
+        "element": "creative copy and primary visual",
+        "proposed_change": "Keep the core offer and CTA ('Learn More') visible in the opening frame; test a clearer eligibility/qualification cue before the click.",
+        "reference": "ad_41",
+        "reason": "Grounded in local asset metadata and delivery performance."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "current rollout creative",
+          "proposed single-edit variant"
+        ],
+        "varied": [
+          "single isolated creative element"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "offer",
+          "CTA",
+          "destination",
+          "audience_language (en-US)"
+        ],
+        "finding": null,
+        "decision_rule": "Switch if the variant improves cost_per_outcome over control while keeping eligible_fold8_return_rate <= 10.0% after both arms settle.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "campaign_briefs/samsung.md",
+        "detail": "Campaign brief for campaign_09 (Samsung · Make the Galaxy switch feel easier)."
+      },
+      {
+        "source_id": "scope_760",
+        "detail": "California (Fold8 shoppers who opened the Smart Switch guide) is eligible with max_spend_usd=80.0."
+      },
+      {
+        "source_id": "scope_761",
+        "detail": "Texas (Fold8 shoppers who opened the Smart Switch guide) is eligible with max_spend_usd=35.0."
+      },
+      {
+        "source_id": "delivery_1476",
+        "detail": "ad_41 in California spent $1242.56 on 2026-03-11."
+      },
+      {
+        "source_id": "outcome-report_3105",
+        "detail": "ad_41 (California): 224 confirmed retained_eligible_fold8_switcher_order."
+      },
+      {
+        "source_id": "secondary-report_1545",
+        "detail": "ad_41 (California): eligible_fold8_return_rate=7.06% (84/1190)."
+      },
+      {
+        "source_id": "ad-limit_208",
+        "detail": "ad_41 cap=$80.0 (effective 2026-03-24): Placement approval for this variant and segment."
+      },
+      {
+        "source_id": "delivery_1477",
+        "detail": "ad_42 in California spent $1242.56 on 2026-03-11."
+      },
+      {
+        "source_id": "outcome-report_3107",
+        "detail": "ad_42 (California): 128 confirmed retained_eligible_fold8_switcher_order."
+      },
+      {
+        "source_id": "secondary-report_1546",
+        "detail": "ad_42 (California): eligible_fold8_return_rate=6.25% (64/1024)."
+      },
+      {
+        "source_id": "ad-limit_209",
+        "detail": "ad_42 cap=$80.0 (effective 2026-03-24): Placement approval for this variant and segment."
+      },
+      {
+        "source_id": "delivery_1478",
+        "detail": "ad_42 in Texas spent $1320.16 on 2026-03-11."
+      }
+    ],
+    "rationale": "Fund ad_41 in California (scope_760) for $80 ($5.55/outcome, eligible_fold8_return_rate=7.06%); Fund ad_42 in Texas (scope_761) for $35 ($16.50/outcome, eligible_fold8_return_rate=7.25%). Leave $45 unallocated due to scope/ad caps or pending/ineligible options. Decision would change if pending cohorts settle with eligible_fold8_return_rate <= 10.0% and stronger cost_per_outcome than current funded options."
+  }
+}

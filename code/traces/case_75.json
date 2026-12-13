@@ -1,0 +1,221 @@
+{
+  "case_id": "case_75",
+  "total_latency_ms": 3.32,
+  "events": [
+    {
+      "agent": "StrategyAgent",
+      "tool": "parse_request_to_spec",
+      "args": {
+        "case_id": "case_75",
+        "as_of": "2026-01-15"
+      },
+      "result_summary": {
+        "objective": "cost_per_outcome",
+        "min_outcomes": 0
+      },
+      "model": "local-evidence-fallback",
+      "latency_ms": 0.19
+    },
+    {
+      "agent": "DataIntelligenceAgent",
+      "tool": "run_data_intelligence",
+      "args": {
+        "campaign_id": "campaign_12",
+        "as_of": "2026-01-15"
+      },
+      "result_summary": {
+        "scopes": 2,
+        "deliveries": 3,
+        "evidence_count": 14
+      },
+      "model": null,
+      "latency_ms": 2.4
+    },
+    {
+      "agent": "CreativeVisionAgent",
+      "tool": "run_creative_vision",
+      "args": {
+        "ads": [
+          "ad_161",
+          "ad_54",
+          "ad_55"
+        ]
+      },
+      "result_summary": {
+        "recommendations": 0
+      },
+      "model": null,
+      "latency_ms": 0.31
+    },
+    {
+      "agent": "BudgetOptimizerAgent",
+      "tool": "run_budget_optimization",
+      "args": {
+        "revision": 0
+      },
+      "result_summary": {
+        "allocations": 1,
+        "unallocated": 0.0
+      },
+      "model": null,
+      "latency_ms": 0.09
+    },
+    {
+      "agent": "PerformanceScientistAgent",
+      "tool": "run_experiment_analysis",
+      "args": {
+        "deliveries": 3
+      },
+      "result_summary": {
+        "comparisons": 0
+      },
+      "model": null,
+      "latency_ms": 0.22
+    }
+  ],
+  "auditor_verdicts": [
+    {
+      "revision": 0,
+      "passed": true,
+      "issues": []
+    }
+  ],
+  "errors": [],
+  "final_output": {
+    "case_id": "case_75",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_1102"
+        },
+        "allocation_usd": 130.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_161",
+        "scope": {
+          "scope_id": "scope_1103"
+        },
+        "spend_usd": 543.25,
+        "qualifying_outcomes": 70,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.76,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 17.35,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_1102"
+        },
+        "spend_usd": 503.2,
+        "qualifying_outcomes": 40,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 12.58,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 17.74,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_1102"
+        },
+        "spend_usd": 503.2,
+        "qualifying_outcomes": 40,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 12.58,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 16.98,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "campaign_briefs/ramp.md",
+        "detail": "Campaign brief for campaign_12 (Ramp · Get finance teams to attend a Ramp AI-spend demo)."
+      },
+      {
+        "source_id": "scope_1102",
+        "detail": "Northeast (Finance teams looking for a demo before their next spend review) is eligible with max_spend_usd=130.0."
+      },
+      {
+        "source_id": "scope_1103",
+        "detail": "West Coast (Finance teams looking for a demo before their next spend review) is ineligible with no scope cap."
+      },
+      {
+        "source_id": "delivery_1991",
+        "detail": "ad_161 in West Coast spent $543.25 on 2025-07-03."
+      },
+      {
+        "source_id": "outcome-report_4184",
+        "detail": "ad_161 (West Coast): 70 confirmed attended_qualified_token_spend_demo."
+      },
+      {
+        "source_id": "secondary-report_2055",
+        "detail": "ad_161 (West Coast): qualified_demo_no_show_rate=17.35% (34/196)."
+      },
+      {
+        "source_id": "delivery_1989",
+        "detail": "ad_54 in Northeast spent $503.20 on 2025-07-17."
+      },
+      {
+        "source_id": "outcome-report_4180",
+        "detail": "ad_54 (Northeast): 40 confirmed attended_qualified_token_spend_demo."
+      },
+      {
+        "source_id": "secondary-report_2053",
+        "detail": "ad_54 (Northeast): qualified_demo_no_show_rate=17.74% (22/124)."
+      },
+      {
+        "source_id": "ad-limit_638",
+        "detail": "ad_54 cap=$130.0 (effective 2026-01-14): This awareness placement is for cost ownership. Artwork must show a team, project or key-level ownership breakdown. Keep the low-commitment Learn More action."
+      },
+      {
+        "source_id": "delivery_1990",
+        "detail": "ad_55 in Northeast spent $503.20 on 2025-07-17."
+      },
+      {
+        "source_id": "outcome-report_4182",
+        "detail": "ad_55 (Northeast): 40 confirmed attended_qualified_token_spend_demo."
+      }
+    ],
+    "rationale": "Fund ad_54 in Northeast (scope_1102) for $130 ($12.58/outcome, qualified_demo_no_show_rate=17.74%). Excluded ad_161 (West Coast): Scope is marked ineligible (eligible=0). Decision would change if pending cohorts settle with qualified_demo_no_show_rate <= 20.0% and stronger cost_per_outcome than current funded options."
+  }
+}

@@ -1,0 +1,289 @@
+{
+  "case_id": "case_215",
+  "total_latency_ms": 25.26,
+  "events": [
+    {
+      "agent": "StrategyAgent",
+      "tool": "parse_request_to_spec",
+      "args": {
+        "case_id": "case_215",
+        "as_of": "2026-07-04"
+      },
+      "result_summary": {
+        "objective": "cost_per_outcome",
+        "min_outcomes": 0
+      },
+      "model": "local-evidence-fallback",
+      "latency_ms": 0.19
+    },
+    {
+      "agent": "DataIntelligenceAgent",
+      "tool": "run_data_intelligence",
+      "args": {
+        "campaign_id": "campaign_18",
+        "as_of": "2026-07-04"
+      },
+      "result_summary": {
+        "scopes": 3,
+        "deliveries": 6,
+        "evidence_count": 22
+      },
+      "model": null,
+      "latency_ms": 4.99
+    },
+    {
+      "agent": "CreativeVisionAgent",
+      "tool": "run_creative_vision",
+      "args": {
+        "ads": [
+          "ad_81",
+          "ad_82"
+        ]
+      },
+      "result_summary": {
+        "recommendations": 0
+      },
+      "model": null,
+      "latency_ms": 18.5
+    },
+    {
+      "agent": "BudgetOptimizerAgent",
+      "tool": "run_budget_optimization",
+      "args": {
+        "revision": 0
+      },
+      "result_summary": {
+        "allocations": 1,
+        "unallocated": 0.0
+      },
+      "model": null,
+      "latency_ms": 0.31
+    },
+    {
+      "agent": "PerformanceScientistAgent",
+      "tool": "run_experiment_analysis",
+      "args": {
+        "deliveries": 6
+      },
+      "result_summary": {
+        "comparisons": 0
+      },
+      "model": null,
+      "latency_ms": 0.84
+    }
+  ],
+  "auditor_verdicts": [
+    {
+      "revision": 0,
+      "passed": true,
+      "issues": []
+    }
+  ],
+  "errors": [],
+  "final_output": {
+    "case_id": "case_215",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_82",
+        "scope": {
+          "scope_id": "scope_781"
+        },
+        "allocation_usd": 160.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_81",
+        "scope": {
+          "scope_id": "scope_780"
+        },
+        "spend_usd": 479.75,
+        "qualifying_outcomes": 95,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.05,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 7.27,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_82",
+        "scope": {
+          "scope_id": "scope_780"
+        },
+        "spend_usd": 479.75,
+        "qualifying_outcomes": 55,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.72,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 7.94,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_81",
+        "scope": {
+          "scope_id": "scope_781"
+        },
+        "spend_usd": 479.75,
+        "qualifying_outcomes": 50,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.6,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 7.32,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_82",
+        "scope": {
+          "scope_id": "scope_781"
+        },
+        "spend_usd": 479.75,
+        "qualifying_outcomes": 115,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.17,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 7.55,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_81",
+        "scope": {
+          "scope_id": "scope_782"
+        },
+        "spend_usd": 1279.4,
+        "qualifying_outcomes": 110,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 11.63,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 7.74,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_82",
+        "scope": {
+          "scope_id": "scope_782"
+        },
+        "spend_usd": 906.2,
+        "qualifying_outcomes": 155,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.85,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 7.75,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "campaign_briefs/amazon.md",
+        "detail": "Campaign brief for campaign_18 (Amazon · Win the first Amazon Grocery basket)."
+      },
+      {
+        "source_id": "scope_780",
+        "detail": "Atlanta (Shoppers checking available slots for a first grocery order) is ineligible with no scope cap."
+      },
+      {
+        "source_id": "scope_781",
+        "detail": "Atlanta (Shoppers checking available slots for a first grocery order) is eligible with max_spend_usd=160.0."
+      },
+      {
+        "source_id": "scope_782",
+        "detail": "Chicago (Shoppers checking available slots for a first grocery order) is ineligible with no scope cap."
+      },
+      {
+        "source_id": "delivery_1511",
+        "detail": "ad_81 in Atlanta spent $479.75 on 2026-06-18."
+      },
+      {
+        "source_id": "outcome-report_3178",
+        "detail": "ad_81 (Atlanta): 95 confirmed fulfilled_eligible_first_grocery_order."
+      },
+      {
+        "source_id": "secondary-report_1580",
+        "detail": "ad_81 (Atlanta): substitution_rate=7.27% (40/550)."
+      },
+      {
+        "source_id": "delivery_1512",
+        "detail": "ad_82 in Atlanta spent $479.75 on 2026-06-18."
+      },
+      {
+        "source_id": "outcome-report_3180",
+        "detail": "ad_82 (Atlanta): 55 confirmed fulfilled_eligible_first_grocery_order."
+      },
+      {
+        "source_id": "secondary-report_1581",
+        "detail": "ad_82 (Atlanta): substitution_rate=7.94% (45/567)."
+      },
+      {
+        "source_id": "delivery_1513",
+        "detail": "ad_81 in Atlanta spent $479.75 on 2026-06-18."
+      },
+      {
+        "source_id": "outcome-report_3182",
+        "detail": "ad_81 (Atlanta): 50 confirmed fulfilled_eligible_first_grocery_order."
+      }
+    ],
+    "rationale": "Fund ad_82 in Atlanta (scope_781) for $160 ($4.17/outcome, substitution_rate=7.55%). Excluded ad_81 (Atlanta): Scope is marked ineligible (eligible=0). Decision would change if pending cohorts settle with substitution_rate <= 10.0% and stronger cost_per_outcome than current funded options."
+  }
+}

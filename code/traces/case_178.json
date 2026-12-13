@@ -1,0 +1,289 @@
+{
+  "case_id": "case_178",
+  "total_latency_ms": 4.45,
+  "events": [
+    {
+      "agent": "StrategyAgent",
+      "tool": "parse_request_to_spec",
+      "args": {
+        "case_id": "case_178",
+        "as_of": "2026-08-22"
+      },
+      "result_summary": {
+        "objective": "cost_per_outcome",
+        "min_outcomes": 0
+      },
+      "model": "local-evidence-fallback",
+      "latency_ms": 0.15
+    },
+    {
+      "agent": "DataIntelligenceAgent",
+      "tool": "run_data_intelligence",
+      "args": {
+        "campaign_id": "campaign_10",
+        "as_of": "2026-08-22"
+      },
+      "result_summary": {
+        "scopes": 3,
+        "deliveries": 6,
+        "evidence_count": 22
+      },
+      "model": null,
+      "latency_ms": 3.5
+    },
+    {
+      "agent": "CreativeVisionAgent",
+      "tool": "run_creative_vision",
+      "args": {
+        "ads": [
+          "ad_46",
+          "ad_47"
+        ]
+      },
+      "result_summary": {
+        "recommendations": 0
+      },
+      "model": null,
+      "latency_ms": 0.32
+    },
+    {
+      "agent": "BudgetOptimizerAgent",
+      "tool": "run_budget_optimization",
+      "args": {
+        "revision": 0
+      },
+      "result_summary": {
+        "allocations": 1,
+        "unallocated": 0.0
+      },
+      "model": null,
+      "latency_ms": 0.13
+    },
+    {
+      "agent": "PerformanceScientistAgent",
+      "tool": "run_experiment_analysis",
+      "args": {
+        "deliveries": 6
+      },
+      "result_summary": {
+        "comparisons": 0
+      },
+      "model": null,
+      "latency_ms": 0.24
+    }
+  ],
+  "auditor_verdicts": [
+    {
+      "revision": 0,
+      "passed": true,
+      "issues": []
+    }
+  ],
+  "errors": [],
+  "final_output": {
+    "case_id": "case_178",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_46",
+        "scope": {
+          "scope_id": "scope_744"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_46",
+        "scope": {
+          "scope_id": "scope_744"
+        },
+        "spend_usd": 320.44,
+        "qualifying_outcomes": 68,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.71,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 4.76,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_47",
+        "scope": {
+          "scope_id": "scope_744"
+        },
+        "spend_usd": 320.44,
+        "qualifying_outcomes": 36,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.9,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 6.25,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_46",
+        "scope": {
+          "scope_id": "scope_745"
+        },
+        "spend_usd": 320.44,
+        "qualifying_outcomes": 32,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.01,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 5.63,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_47",
+        "scope": {
+          "scope_id": "scope_745"
+        },
+        "spend_usd": 320.44,
+        "qualifying_outcomes": 84,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.81,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 6.29,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_46",
+        "scope": {
+          "scope_id": "scope_746"
+        },
+        "spend_usd": 854.48,
+        "qualifying_outcomes": 80,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.68,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 6.98,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_47",
+        "scope": {
+          "scope_id": "scope_746"
+        },
+        "spend_usd": 605.24,
+        "qualifying_outcomes": 116,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.22,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 5.56,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "campaign_briefs/nvidia.md",
+        "detail": "Campaign brief for campaign_10 (NVIDIA · Get infrastructure teams to download the AI factory guide)."
+      },
+      {
+        "source_id": "scope_744",
+        "detail": "Northeast (Infrastructure teams pricing their first DGX deployment) is eligible with max_spend_usd=120.0."
+      },
+      {
+        "source_id": "scope_745",
+        "detail": "Northeast (Infrastructure teams pricing their first DGX deployment) is eligible with max_spend_usd=0.0."
+      },
+      {
+        "source_id": "scope_746",
+        "detail": "West Coast (Infrastructure teams pricing their first DGX deployment) is ineligible with no scope cap."
+      },
+      {
+        "source_id": "delivery_1452",
+        "detail": "ad_46 in Northeast spent $320.44 on 2026-06-26."
+      },
+      {
+        "source_id": "outcome-report_3055",
+        "detail": "ad_46 (Northeast): 68 confirmed unique_confirmed_ai_factory_guide_download."
+      },
+      {
+        "source_id": "secondary-report_1521",
+        "detail": "ad_46 (Northeast): failed_guide_delivery_rate=4.76% (12/252)."
+      },
+      {
+        "source_id": "delivery_1453",
+        "detail": "ad_47 in Northeast spent $320.44 on 2026-06-26."
+      },
+      {
+        "source_id": "outcome-report_3057",
+        "detail": "ad_47 (Northeast): 36 confirmed unique_confirmed_ai_factory_guide_download."
+      },
+      {
+        "source_id": "secondary-report_1522",
+        "detail": "ad_47 (Northeast): failed_guide_delivery_rate=6.25% (12/192)."
+      },
+      {
+        "source_id": "delivery_1454",
+        "detail": "ad_46 in Northeast spent $320.44 on 2026-06-26."
+      },
+      {
+        "source_id": "outcome-report_3059",
+        "detail": "ad_46 (Northeast): 32 confirmed unique_confirmed_ai_factory_guide_download."
+      }
+    ],
+    "rationale": "Fund ad_46 in Northeast (scope_744) for $120 ($4.71/outcome, failed_guide_delivery_rate=4.76%). Excluded ad_46 (Northeast): Scope max_spend_usd is 0. Decision would change if pending cohorts settle with failed_guide_delivery_rate <= 8.0% and stronger cost_per_outcome than current funded options."
+  }
+}

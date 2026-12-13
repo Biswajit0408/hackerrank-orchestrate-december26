@@ -1,0 +1,266 @@
+{
+  "case_id": "case_596",
+  "total_latency_ms": 24.98,
+  "events": [
+    {
+      "agent": "StrategyAgent",
+      "tool": "parse_request_to_spec",
+      "args": {
+        "case_id": "case_596",
+        "as_of": "2026-03-27"
+      },
+      "result_summary": {
+        "objective": "cost_per_outcome",
+        "min_outcomes": 0
+      },
+      "model": "local-evidence-fallback",
+      "latency_ms": 0.18
+    },
+    {
+      "agent": "DataIntelligenceAgent",
+      "tool": "run_data_intelligence",
+      "args": {
+        "campaign_id": "campaign_09",
+        "as_of": "2026-03-27"
+      },
+      "result_summary": {
+        "scopes": 3,
+        "deliveries": 4,
+        "evidence_count": 16
+      },
+      "model": null,
+      "latency_ms": 2.95
+    },
+    {
+      "agent": "CreativeVisionAgent",
+      "tool": "run_creative_vision",
+      "args": {
+        "ads": [
+          "ad_156",
+          "ad_41",
+          "ad_42"
+        ]
+      },
+      "result_summary": {
+        "recommendations": 0
+      },
+      "model": null,
+      "latency_ms": 19.74
+    },
+    {
+      "agent": "BudgetOptimizerAgent",
+      "tool": "run_budget_optimization",
+      "args": {
+        "revision": 0
+      },
+      "result_summary": {
+        "allocations": 1,
+        "unallocated": 0.0
+      },
+      "model": null,
+      "latency_ms": 0.17
+    },
+    {
+      "agent": "PerformanceScientistAgent",
+      "tool": "run_experiment_analysis",
+      "args": {
+        "deliveries": 4
+      },
+      "result_summary": {
+        "comparisons": 1
+      },
+      "model": null,
+      "latency_ms": 1.82
+    }
+  ],
+  "auditor_verdicts": [
+    {
+      "revision": 0,
+      "passed": true,
+      "issues": []
+    }
+  ],
+  "errors": [],
+  "final_output": {
+    "case_id": "case_596",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_162"
+        },
+        "allocation_usd": 160.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_162"
+        },
+        "spend_usd": 582.48,
+        "qualifying_outcomes": 80,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.28,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 8.7,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_156",
+        "scope": {
+          "scope_id": "scope_162"
+        },
+        "spend_usd": 349.44,
+        "qualifying_outcomes": 40,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.74,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_156",
+        "scope": {
+          "scope_id": "scope_164"
+        },
+        "spend_usd": 233.04,
+        "qualifying_outcomes": 128,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 1.82,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 9.52,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_163"
+        },
+        "spend_usd": 495.12,
+        "qualifying_outcomes": 208,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.38,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 8.6,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_596",
+        "arms": [
+          "arm_01",
+          "arm_02",
+          "arm_02"
+        ],
+        "varied": [
+          "The caption adds “See what happens to your group chats when you switch to the Fold8.” before the original first sentence."
+        ],
+        "held_fixed": [
+          "Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates."
+        ],
+        "finding": "arm_01 (ad_41, delivery_577): 80 outcomes, $7.28/outcome, eligible_fold8_return_rate=8.7% (PASS) | arm_02 (ad_156, delivery_578): 40 outcomes, $8.74/outcome, eligible_fold8_return_rate=8.0% (PASS) | arm_02 (ad_156, delivery_579): 128 outcomes, $1.82/outcome, eligible_fold8_return_rate=9.52% (PASS)",
+        "decision_rule": null,
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "campaign_briefs/samsung.md",
+        "detail": "Campaign brief for campaign_09 (Samsung · Make the Galaxy switch feel easier)."
+      },
+      {
+        "source_id": "scope_162",
+        "detail": "California (People switching to Fold8 who want to keep their chats) is eligible with max_spend_usd=160.0."
+      },
+      {
+        "source_id": "scope_163",
+        "detail": "Texas (People switching to Fold8 who want to keep their chats) is ineligible with no scope cap."
+      },
+      {
+        "source_id": "scope_164",
+        "detail": "California (Open prospecting outside the assigned eligibility cohort) is ineligible with no scope cap."
+      },
+      {
+        "source_id": "delivery_577",
+        "detail": "ad_41 in California spent $582.48 on 2026-03-06."
+      },
+      {
+        "source_id": "outcome-report_1210",
+        "detail": "ad_41 (California): 80 confirmed retained_eligible_fold8_switcher_order."
+      },
+      {
+        "source_id": "secondary-report_668",
+        "detail": "ad_41 (California): eligible_fold8_return_rate=8.7% (48/552)."
+      },
+      {
+        "source_id": "delivery_578",
+        "detail": "ad_156 in California spent $349.44 on 2026-03-06."
+      },
+      {
+        "source_id": "outcome-report_1212",
+        "detail": "ad_156 (California): 40 confirmed retained_eligible_fold8_switcher_order."
+      },
+      {
+        "source_id": "secondary-report_669",
+        "detail": "ad_156 (California): eligible_fold8_return_rate=8.0% (48/600)."
+      },
+      {
+        "source_id": "delivery_579",
+        "detail": "ad_156 in California spent $233.04 on 2026-03-06."
+      },
+      {
+        "source_id": "outcome-report_1214",
+        "detail": "ad_156 (California): 128 confirmed retained_eligible_fold8_switcher_order."
+      }
+    ],
+    "rationale": "Fund ad_41 in California (scope_162) for $160 ($7.28/outcome, eligible_fold8_return_rate=8.7%). Excluded ad_156 (California): Scope is marked ineligible (eligible=0). Decision would change if pending cohorts settle with eligible_fold8_return_rate <= 10.0% and stronger cost_per_outcome than current funded options."
+  }
+}

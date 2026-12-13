@@ -1,0 +1,227 @@
+{
+  "case_id": "case_197",
+  "total_latency_ms": 5.26,
+  "events": [
+    {
+      "agent": "StrategyAgent",
+      "tool": "parse_request_to_spec",
+      "args": {
+        "case_id": "case_197",
+        "as_of": "2026-04-24"
+      },
+      "result_summary": {
+        "objective": "max_confirmed_outcomes",
+        "min_outcomes": 0
+      },
+      "model": "local-evidence-fallback",
+      "latency_ms": 0.29
+    },
+    {
+      "agent": "DataIntelligenceAgent",
+      "tool": "run_data_intelligence",
+      "args": {
+        "campaign_id": "campaign_17",
+        "as_of": "2026-04-24"
+      },
+      "result_summary": {
+        "scopes": 2,
+        "deliveries": 3,
+        "evidence_count": 14
+      },
+      "model": null,
+      "latency_ms": 3.59
+    },
+    {
+      "agent": "CreativeVisionAgent",
+      "tool": "run_creative_vision",
+      "args": {
+        "ads": [
+          "ad_75",
+          "ad_76"
+        ]
+      },
+      "result_summary": {
+        "recommendations": 0
+      },
+      "model": null,
+      "latency_ms": 0.45
+    },
+    {
+      "agent": "BudgetOptimizerAgent",
+      "tool": "run_budget_optimization",
+      "args": {
+        "revision": 0
+      },
+      "result_summary": {
+        "allocations": 2,
+        "unallocated": 0.0
+      },
+      "model": null,
+      "latency_ms": 0.28
+    },
+    {
+      "agent": "PerformanceScientistAgent",
+      "tool": "run_experiment_analysis",
+      "args": {
+        "deliveries": 3
+      },
+      "result_summary": {
+        "comparisons": 0
+      },
+      "model": null,
+      "latency_ms": 0.49
+    }
+  ],
+  "auditor_verdicts": [
+    {
+      "revision": 0,
+      "passed": true,
+      "issues": []
+    }
+  ],
+  "errors": [],
+  "final_output": {
+    "case_id": "case_197",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_417"
+        },
+        "allocation_usd": 69.0
+      },
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_417"
+        },
+        "allocation_usd": 86.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_417"
+        },
+        "spend_usd": 432.6,
+        "qualifying_outcomes": 130,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 130.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 15.66,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_417"
+        },
+        "spend_usd": 432.6,
+        "qualifying_outcomes": 100,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 100.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 15.31,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_418"
+        },
+        "spend_usd": 432.6,
+        "qualifying_outcomes": 155,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 155.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 15.38,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "campaign_briefs/renault.md",
+        "detail": "Campaign brief for campaign_17 (Renault · Get small fleets to a Kangoo test drive)."
+      },
+      {
+        "source_id": "scope_417",
+        "detail": "Greater London (Small fleet buyers who opened a participating dealer page) is eligible with no scope cap."
+      },
+      {
+        "source_id": "scope_418",
+        "detail": "Lyon (Small fleet buyers who opened a participating dealer page) is ineligible with no scope cap."
+      },
+      {
+        "source_id": "delivery_949",
+        "detail": "ad_75 in Greater London spent $432.60 on 2026-04-09."
+      },
+      {
+        "source_id": "outcome-report_1938",
+        "detail": "ad_75 (Greater London): 130 confirmed attended_eligible_kangoo_e_tech_test_drive."
+      },
+      {
+        "source_id": "secondary-report_1018",
+        "detail": "ad_75 (Greater London): dealer_no_show_rate=15.66% (39/249)."
+      },
+      {
+        "source_id": "ad-limit_725",
+        "detail": "ad_75 cap=$69.0 (effective 2026-04-23): Signed indivisible booking for the next flight: $69 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement."
+      },
+      {
+        "source_id": "delivery_950",
+        "detail": "ad_76 in Greater London spent $432.60 on 2026-04-09."
+      },
+      {
+        "source_id": "outcome-report_1940",
+        "detail": "ad_76 (Greater London): 100 confirmed attended_eligible_kangoo_e_tech_test_drive."
+      },
+      {
+        "source_id": "secondary-report_1019",
+        "detail": "ad_76 (Greater London): dealer_no_show_rate=15.31% (30/196)."
+      },
+      {
+        "source_id": "ad-limit_727",
+        "detail": "ad_76 cap=$142.0 (effective 2026-04-23): Signed indivisible booking for the next flight: $142 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement."
+      },
+      {
+        "source_id": "delivery_951",
+        "detail": "ad_75 in Lyon spent $432.60 on 2026-04-09."
+      }
+    ],
+    "rationale": "Fund ad_75 in Greater London (scope_417) for $69 ($3.33/outcome, dealer_no_show_rate=15.66%); Fund ad_76 in Greater London (scope_417) for $86 ($4.33/outcome, dealer_no_show_rate=15.31%). Excluded ad_75 (Lyon): Scope is marked ineligible (eligible=0). Decision would change if pending cohorts settle with dealer_no_show_rate <= 18.0% and stronger max_confirmed_outcomes than current funded options."
+  }
+}

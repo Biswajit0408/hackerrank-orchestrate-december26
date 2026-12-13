@@ -1,0 +1,193 @@
+{
+  "case_id": "case_115",
+  "total_latency_ms": 2.98,
+  "events": [
+    {
+      "agent": "StrategyAgent",
+      "tool": "parse_request_to_spec",
+      "args": {
+        "case_id": "case_115",
+        "as_of": "2026-12-17"
+      },
+      "result_summary": {
+        "objective": "max_confirmed_outcomes",
+        "min_outcomes": 0
+      },
+      "model": "local-evidence-fallback",
+      "latency_ms": 0.17
+    },
+    {
+      "agent": "DataIntelligenceAgent",
+      "tool": "run_data_intelligence",
+      "args": {
+        "campaign_id": "campaign_02",
+        "as_of": "2026-12-17"
+      },
+      "result_summary": {
+        "scopes": 2,
+        "deliveries": 2,
+        "evidence_count": 11
+      },
+      "model": null,
+      "latency_ms": 2.06
+    },
+    {
+      "agent": "CreativeVisionAgent",
+      "tool": "run_creative_vision",
+      "args": {
+        "ads": [
+          "ad_09",
+          "ad_11"
+        ]
+      },
+      "result_summary": {
+        "recommendations": 0
+      },
+      "model": null,
+      "latency_ms": 0.27
+    },
+    {
+      "agent": "BudgetOptimizerAgent",
+      "tool": "run_budget_optimization",
+      "args": {
+        "revision": 0
+      },
+      "result_summary": {
+        "allocations": 1,
+        "unallocated": 0.0
+      },
+      "model": null,
+      "latency_ms": 0.09
+    },
+    {
+      "agent": "PerformanceScientistAgent",
+      "tool": "run_experiment_analysis",
+      "args": {
+        "deliveries": 2
+      },
+      "result_summary": {
+        "comparisons": 0
+      },
+      "model": null,
+      "latency_ms": 0.28
+    }
+  ],
+  "auditor_verdicts": [
+    {
+      "revision": 0,
+      "passed": true,
+      "issues": []
+    }
+  ],
+  "errors": [],
+  "final_output": {
+    "case_id": "case_115",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_704"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_704"
+        },
+        "spend_usd": 801.44,
+        "qualifying_outcomes": 128,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 128.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 1.96,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_705"
+        },
+        "spend_usd": 801.44,
+        "qualifying_outcomes": 80,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 80.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 2.53,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "campaign_briefs/target.md",
+        "detail": "Campaign brief for campaign_02 (Target · Sell more Apple gifts)."
+      },
+      {
+        "source_id": "scope_704",
+        "detail": "Twin Cities (Gift buyers checking local pickup dates for Apple products) is eligible with no scope cap."
+      },
+      {
+        "source_id": "scope_705",
+        "detail": "Chicago (Gift buyers checking local pickup dates for Apple products) is eligible with no scope cap."
+      },
+      {
+        "source_id": "delivery_1391",
+        "detail": "ad_09 in Twin Cities spent $801.44 on 2026-12-04."
+      },
+      {
+        "source_id": "outcome-report_2930",
+        "detail": "ad_09 (Twin Cities): 128 confirmed net_fulfilled_featured_apple_unit."
+      },
+      {
+        "source_id": "secondary-report_1460",
+        "detail": "ad_09 (Twin Cities): late_gift_fulfillment_rate=1.96% (8/408)."
+      },
+      {
+        "source_id": "ad-limit_155",
+        "detail": "ad_09 cap=$125.0 (effective 2026-12-16): Updated operations approval for eligible SKU units with a holiday pickup promise. Availability is local and cannot be transferred."
+      },
+      {
+        "source_id": "delivery_1392",
+        "detail": "ad_11 in Chicago spent $801.44 on 2026-12-04."
+      },
+      {
+        "source_id": "outcome-report_2932",
+        "detail": "ad_11 (Chicago): 80 confirmed net_fulfilled_featured_apple_unit."
+      },
+      {
+        "source_id": "secondary-report_1461",
+        "detail": "ad_11 (Chicago): late_gift_fulfillment_rate=2.53% (14/553)."
+      },
+      {
+        "source_id": "ad-limit_157",
+        "detail": "ad_11 cap=$62.0 (effective 2026-12-16): Approved local backup capacity."
+      }
+    ],
+    "rationale": "Fund ad_09 in Twin Cities (scope_704) for $125 ($6.26/outcome, late_gift_fulfillment_rate=1.96%). Decision would change if pending cohorts settle with late_gift_fulfillment_rate <= 6.0% and stronger max_confirmed_outcomes than current funded options."
+  }
+}

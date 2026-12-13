@@ -1,0 +1,228 @@
+{
+  "case_id": "case_358",
+  "total_latency_ms": 20.75,
+  "events": [
+    {
+      "agent": "StrategyAgent",
+      "tool": "parse_request_to_spec",
+      "args": {
+        "case_id": "case_358",
+        "as_of": "2026-11-13"
+      },
+      "result_summary": {
+        "objective": "cost_per_outcome",
+        "min_outcomes": 0
+      },
+      "model": "local-evidence-fallback",
+      "latency_ms": 0.37
+    },
+    {
+      "agent": "DataIntelligenceAgent",
+      "tool": "run_data_intelligence",
+      "args": {
+        "campaign_id": "campaign_30",
+        "as_of": "2026-11-13"
+      },
+      "result_summary": {
+        "scopes": 2,
+        "deliveries": 3,
+        "evidence_count": 12
+      },
+      "model": null,
+      "latency_ms": 3.64
+    },
+    {
+      "agent": "CreativeVisionAgent",
+      "tool": "run_creative_vision",
+      "args": {
+        "ads": [
+          "ad_139",
+          "ad_140"
+        ]
+      },
+      "result_summary": {
+        "recommendations": 1
+      },
+      "model": null,
+      "latency_ms": 15.61
+    },
+    {
+      "agent": "BudgetOptimizerAgent",
+      "tool": "run_budget_optimization",
+      "args": {
+        "revision": 0
+      },
+      "result_summary": {
+        "allocations": 1,
+        "unallocated": 0.0
+      },
+      "model": null,
+      "latency_ms": 0.19
+    },
+    {
+      "agent": "PerformanceScientistAgent",
+      "tool": "run_experiment_analysis",
+      "args": {
+        "deliveries": 3
+      },
+      "result_summary": {
+        "comparisons": 0
+      },
+      "model": null,
+      "latency_ms": 0.67
+    }
+  ],
+  "auditor_verdicts": [
+    {
+      "revision": 0,
+      "passed": true,
+      "issues": []
+    }
+  ],
+  "errors": [],
+  "final_output": {
+    "case_id": "case_358",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_140",
+        "scope": {
+          "scope_id": "scope_509"
+        },
+        "allocation_usd": 130.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_139",
+        "scope": {
+          "scope_id": "scope_509"
+        },
+        "spend_usd": 496.0,
+        "qualifying_outcomes": 120,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.13,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "correct_practice_org_share_of_workflow_starts",
+          "value": 78.16,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": ">=",
+          "limit": 82.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_140",
+        "scope": {
+          "scope_id": "scope_509"
+        },
+        "spend_usd": 496.0,
+        "qualifying_outcomes": 90,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.51,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "correct_practice_org_share_of_workflow_starts",
+          "value": 84.44,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": ">=",
+          "limit": 82.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_139",
+        "scope": {
+          "scope_id": "scope_510"
+        },
+        "spend_usd": 496.0,
+        "qualifying_outcomes": 145,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.42,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "correct_practice_org_share_of_workflow_starts",
+          "value": 9.85,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": ">=",
+          "limit": 82.0,
+          "meets_limit": false
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_139",
+        "element": "creative copy and primary visual",
+        "proposed_change": "Keep the core offer and CTA ('Download') visible in the opening frame; test a clearer eligibility/qualification cue before the click.",
+        "reference": "ad_139",
+        "reason": "Grounded in local asset metadata and delivery performance."
+      }
+    ],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "campaign_briefs/github.md",
+        "detail": "Campaign brief for campaign_30 (GitHub · Get more teams to complete a first GitHub Copilot app workflow)."
+      },
+      {
+        "source_id": "scope_509",
+        "detail": "Northeast (Maintainers trying the assigned workflow in a practice organization) is eligible with max_spend_usd=130.0."
+      },
+      {
+        "source_id": "scope_510",
+        "detail": "Warsaw (Maintainers trying the assigned workflow in a practice organization) is ineligible with no scope cap."
+      },
+      {
+        "source_id": "delivery_1089",
+        "detail": "ad_139 in Northeast spent $496.00 on 2026-10-29."
+      },
+      {
+        "source_id": "outcome-report_2263",
+        "detail": "ad_139 (Northeast): 120 confirmed first_verified_assigned_workflow_after_install."
+      },
+      {
+        "source_id": "secondary-report_2520",
+        "detail": "ad_139 (Northeast): correct_practice_org_share_of_workflow_starts=78.16% (68/87)."
+      },
+      {
+        "source_id": "delivery_1090",
+        "detail": "ad_140 in Northeast spent $496.00 on 2026-10-29."
+      },
+      {
+        "source_id": "outcome-report_2265",
+        "detail": "ad_140 (Northeast): 90 confirmed first_verified_assigned_workflow_after_install."
+      },
+      {
+        "source_id": "secondary-report_2521",
+        "detail": "ad_140 (Northeast): correct_practice_org_share_of_workflow_starts=84.44% (76/90)."
+      },
+      {
+        "source_id": "delivery_1091",
+        "detail": "ad_139 in Warsaw spent $496.00 on 2026-10-29."
+      },
+      {
+        "source_id": "outcome-report_2268",
+        "detail": "ad_139 (Warsaw): 145 confirmed first_verified_assigned_workflow_after_install."
+      },
+      {
+        "source_id": "secondary-report_1160",
+        "detail": "ad_139 (Warsaw): correct_practice_org_share_of_workflow_starts=9.85% (65/660)."
+      }
+    ],
+    "rationale": "Fund ad_140 in Northeast (scope_509) for $130 ($5.51/outcome, correct_practice_org_share_of_workflow_starts=84.44%). Excluded ad_139 (Northeast): Secondary metric correct_practice_org_share_of_workflow_starts=78.16% violates >= 82.0%. Decision would change if pending cohorts settle with correct_practice_org_share_of_workflow_starts >= 82.0% and stronger cost_per_outcome than current funded options."
+  }
+}

@@ -1,0 +1,275 @@
+{
+  "case_id": "case_192",
+  "total_latency_ms": 26.86,
+  "events": [
+    {
+      "agent": "StrategyAgent",
+      "tool": "parse_request_to_spec",
+      "args": {
+        "case_id": "case_192",
+        "as_of": "2026-07-16"
+      },
+      "result_summary": {
+        "objective": "cost_per_outcome",
+        "min_outcomes": 0
+      },
+      "model": "local-evidence-fallback",
+      "latency_ms": 0.22
+    },
+    {
+      "agent": "DataIntelligenceAgent",
+      "tool": "run_data_intelligence",
+      "args": {
+        "campaign_id": "campaign_25",
+        "as_of": "2026-07-16"
+      },
+      "result_summary": {
+        "scopes": 2,
+        "deliveries": 3,
+        "evidence_count": 14
+      },
+      "model": null,
+      "latency_ms": 2.48
+    },
+    {
+      "agent": "CreativeVisionAgent",
+      "tool": "run_creative_vision",
+      "args": {
+        "ads": [
+          "ad_181",
+          "ad_200",
+          "ad_201"
+        ]
+      },
+      "result_summary": {
+        "recommendations": 1
+      },
+      "model": null,
+      "latency_ms": 21.76
+    },
+    {
+      "agent": "BudgetOptimizerAgent",
+      "tool": "run_budget_optimization",
+      "args": {
+        "revision": 0
+      },
+      "result_summary": {
+        "allocations": 1,
+        "unallocated": 0.0
+      },
+      "model": null,
+      "latency_ms": 0.11
+    },
+    {
+      "agent": "PerformanceScientistAgent",
+      "tool": "run_experiment_analysis",
+      "args": {
+        "deliveries": 3
+      },
+      "result_summary": {
+        "comparisons": 2
+      },
+      "model": null,
+      "latency_ms": 2.18
+    }
+  ],
+  "auditor_verdicts": [
+    {
+      "revision": 0,
+      "passed": true,
+      "issues": []
+    }
+  ],
+  "errors": [],
+  "final_output": {
+    "case_id": "case_192",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_201",
+        "scope": {
+          "scope_id": "scope_1161"
+        },
+        "allocation_usd": 150.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_181",
+        "scope": {
+          "scope_id": "scope_1162"
+        },
+        "spend_usd": 512.52,
+        "qualifying_outcomes": 108,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.75,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 7.08,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_200",
+        "scope": {
+          "scope_id": "scope_1161"
+        },
+        "spend_usd": 685.71,
+        "qualifying_outcomes": 51,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 13.45,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 6.67,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_201",
+        "scope": {
+          "scope_id": "scope_1161"
+        },
+        "spend_usd": 685.71,
+        "qualifying_outcomes": 69,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.94,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 6.35,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_200",
+        "element": "video opening",
+        "proposed_change": "Move the high-engagement segment (00:01–00:03, 82 CTA clicks) to the opening hook (00:00–00:03).",
+        "reference": "00:01–00:03",
+        "reason": "Segment 00:01–00:03 generated 82 CTA clicks vs 49 in the opening 00:00–00:01."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_192",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "The planned comparison changed the presentation. Use the ad catalog and the delivery playback window to verify the treatment."
+        ],
+        "held_fixed": [
+          "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed."
+        ],
+        "finding": "arm_01 (ad_201, delivery_2073): 69 outcomes, $9.94/outcome, eligible_soundgear_clips_return_rate=6.35% (PASS) | arm_02 (ad_200, delivery_2072): 51 outcomes, $13.45/outcome, eligible_soundgear_clips_return_rate=6.67% (PASS)",
+        "decision_rule": null,
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "current rollout creative",
+          "proposed single-edit variant"
+        ],
+        "varied": [
+          "single isolated creative element"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "offer",
+          "CTA",
+          "destination",
+          "audience_language (en-US)"
+        ],
+        "finding": null,
+        "decision_rule": "Switch if the variant improves cost_per_outcome over control while keeping eligible_soundgear_clips_return_rate <= 10.0% after both arms settle.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "campaign_briefs/jbl.md",
+        "detail": "Campaign brief for campaign_25 (JBL · Sell Soundgear Clips for everyday plans)."
+      },
+      {
+        "source_id": "scope_1161",
+        "detail": "California (Shoppers comparing open-ear earbuds for calls) is eligible with max_spend_usd=150.0."
+      },
+      {
+        "source_id": "scope_1162",
+        "detail": "Florida (Shoppers comparing open-ear earbuds for calls) is ineligible with no scope cap."
+      },
+      {
+        "source_id": "delivery_2074",
+        "detail": "ad_181 in Florida spent $512.52 on 2026-06-09."
+      },
+      {
+        "source_id": "outcome-report_4358",
+        "detail": "ad_181 (Florida): 108 confirmed retained_eligible_soundgear_clips_order."
+      },
+      {
+        "source_id": "secondary-report_2127",
+        "detail": "ad_181 (Florida): eligible_soundgear_clips_return_rate=7.08% (48/678)."
+      },
+      {
+        "source_id": "delivery_2072",
+        "detail": "ad_200 in California spent $685.71 on 2026-06-23."
+      },
+      {
+        "source_id": "outcome-report_5236",
+        "detail": "ad_200 (California): 51 confirmed retained_eligible_soundgear_clips_order."
+      },
+      {
+        "source_id": "secondary-report_2125",
+        "detail": "ad_200 (California): eligible_soundgear_clips_return_rate=6.67% (20/300)."
+      },
+      {
+        "source_id": "ad-limit_825",
+        "detail": "ad_200 cap=$150.0 (effective 2026-07-15): Signed trafficking handoff for both trial variants in this placement. The fit placement requires a side-on view that makes the position of the blue open-ear clip visible while the wearer is moving. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement."
+      },
+      {
+        "source_id": "delivery_2073",
+        "detail": "ad_201 in California spent $685.71 on 2026-06-23."
+      },
+      {
+        "source_id": "outcome-report_5237",
+        "detail": "ad_201 (California): 69 confirmed retained_eligible_soundgear_clips_order."
+      }
+    ],
+    "rationale": "Fund ad_201 in California (scope_1161) for $150 ($9.94/outcome, eligible_soundgear_clips_return_rate=6.35%). Excluded ad_181 (Florida): Scope is marked ineligible (eligible=0). Decision would change if pending cohorts settle with eligible_soundgear_clips_return_rate <= 10.0% and stronger cost_per_outcome than current funded options."
+  }
+}

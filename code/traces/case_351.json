@@ -1,0 +1,289 @@
+{
+  "case_id": "case_351",
+  "total_latency_ms": 4.49,
+  "events": [
+    {
+      "agent": "StrategyAgent",
+      "tool": "parse_request_to_spec",
+      "args": {
+        "case_id": "case_351",
+        "as_of": "2026-11-07"
+      },
+      "result_summary": {
+        "objective": "cost_per_outcome",
+        "min_outcomes": 0
+      },
+      "model": "local-evidence-fallback",
+      "latency_ms": 0.16
+    },
+    {
+      "agent": "DataIntelligenceAgent",
+      "tool": "run_data_intelligence",
+      "args": {
+        "campaign_id": "campaign_08",
+        "as_of": "2026-11-07"
+      },
+      "result_summary": {
+        "scopes": 3,
+        "deliveries": 6,
+        "evidence_count": 22
+      },
+      "model": null,
+      "latency_ms": 3.44
+    },
+    {
+      "agent": "CreativeVisionAgent",
+      "tool": "run_creative_vision",
+      "args": {
+        "ads": [
+          "ad_37",
+          "ad_38"
+        ]
+      },
+      "result_summary": {
+        "recommendations": 0
+      },
+      "model": null,
+      "latency_ms": 0.31
+    },
+    {
+      "agent": "BudgetOptimizerAgent",
+      "tool": "run_budget_optimization",
+      "args": {
+        "revision": 0
+      },
+      "result_summary": {
+        "allocations": 1,
+        "unallocated": 0.0
+      },
+      "model": null,
+      "latency_ms": 0.13
+    },
+    {
+      "agent": "PerformanceScientistAgent",
+      "tool": "run_experiment_analysis",
+      "args": {
+        "deliveries": 6
+      },
+      "result_summary": {
+        "comparisons": 0
+      },
+      "model": null,
+      "latency_ms": 0.32
+    }
+  ],
+  "auditor_verdicts": [
+    {
+      "revision": 0,
+      "passed": true,
+      "issues": []
+    }
+  ],
+  "errors": [],
+  "final_output": {
+    "case_id": "case_351",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_38",
+        "scope": {
+          "scope_id": "scope_865"
+        },
+        "allocation_usd": 155.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_37",
+        "scope": {
+          "scope_id": "scope_864"
+        },
+        "spend_usd": 743.3,
+        "qualifying_outcomes": 150,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.96,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_estimate_rate",
+          "value": 5.67,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_38",
+        "scope": {
+          "scope_id": "scope_864"
+        },
+        "spend_usd": 743.3,
+        "qualifying_outcomes": 70,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.62,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_estimate_rate",
+          "value": 5.13,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_37",
+        "scope": {
+          "scope_id": "scope_865"
+        },
+        "spend_usd": 743.3,
+        "qualifying_outcomes": 60,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 12.39,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_estimate_rate",
+          "value": 5.3,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_38",
+        "scope": {
+          "scope_id": "scope_865"
+        },
+        "spend_usd": 743.3,
+        "qualifying_outcomes": 190,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.91,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_estimate_rate",
+          "value": 6.06,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_37",
+        "scope": {
+          "scope_id": "scope_866"
+        },
+        "spend_usd": 1982.2,
+        "qualifying_outcomes": 180,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 11.01,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_estimate_rate",
+          "value": 3.7,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_38",
+        "scope": {
+          "scope_id": "scope_866"
+        },
+        "spend_usd": 1404.1,
+        "qualifying_outcomes": 270,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.2,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_estimate_rate",
+          "value": 5.95,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "campaign_briefs/apple.md",
+        "detail": "Campaign brief for campaign_08 (Apple · Get more shoppers to price a phone trade-in)."
+      },
+      {
+        "source_id": "scope_864",
+        "detail": "California (iPhone shoppers who opened a trade-in quote) is ineligible with no scope cap."
+      },
+      {
+        "source_id": "scope_865",
+        "detail": "California (iPhone shoppers who opened a trade-in quote) is eligible with max_spend_usd=155.0."
+      },
+      {
+        "source_id": "scope_866",
+        "detail": "New York (iPhone shoppers who opened a trade-in quote) is ineligible with no scope cap."
+      },
+      {
+        "source_id": "delivery_1639",
+        "detail": "ad_37 in California spent $743.30 on 2026-10-19."
+      },
+      {
+        "source_id": "outcome-report_3448",
+        "detail": "ad_37 (California): 150 confirmed first_completed_eligible_trade_in_estimate."
+      },
+      {
+        "source_id": "secondary-report_1708",
+        "detail": "ad_37 (California): invalid_estimate_rate=5.67% (40/705)."
+      },
+      {
+        "source_id": "delivery_1640",
+        "detail": "ad_38 in California spent $743.30 on 2026-10-19."
+      },
+      {
+        "source_id": "outcome-report_3450",
+        "detail": "ad_38 (California): 70 confirmed first_completed_eligible_trade_in_estimate."
+      },
+      {
+        "source_id": "secondary-report_1709",
+        "detail": "ad_38 (California): invalid_estimate_rate=5.13% (40/780)."
+      },
+      {
+        "source_id": "delivery_1641",
+        "detail": "ad_37 in California spent $743.30 on 2026-10-19."
+      },
+      {
+        "source_id": "outcome-report_3452",
+        "detail": "ad_37 (California): 60 confirmed first_completed_eligible_trade_in_estimate."
+      }
+    ],
+    "rationale": "Fund ad_38 in California (scope_865) for $155 ($3.91/outcome, invalid_estimate_rate=6.06%). Excluded ad_37 (California): Scope is marked ineligible (eligible=0). Decision would change if pending cohorts settle with invalid_estimate_rate <= 8.0% and stronger cost_per_outcome than current funded options."
+  }
+}

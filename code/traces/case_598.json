@@ -1,0 +1,253 @@
+{
+  "case_id": "case_598",
+  "total_latency_ms": 3.67,
+  "events": [
+    {
+      "agent": "StrategyAgent",
+      "tool": "parse_request_to_spec",
+      "args": {
+        "case_id": "case_598",
+        "as_of": "2026-05-13"
+      },
+      "result_summary": {
+        "objective": "cost_per_outcome",
+        "min_outcomes": 0
+      },
+      "model": "local-evidence-fallback",
+      "latency_ms": 0.28
+    },
+    {
+      "agent": "DataIntelligenceAgent",
+      "tool": "run_data_intelligence",
+      "args": {
+        "campaign_id": "campaign_07",
+        "as_of": "2026-05-13"
+      },
+      "result_summary": {
+        "scopes": 2,
+        "deliveries": 3,
+        "evidence_count": 13
+      },
+      "model": null,
+      "latency_ms": 2.45
+    },
+    {
+      "agent": "CreativeVisionAgent",
+      "tool": "run_creative_vision",
+      "args": {
+        "ads": [
+          "ad_33",
+          "ad_34"
+        ]
+      },
+      "result_summary": {
+        "recommendations": 0
+      },
+      "model": null,
+      "latency_ms": 0.33
+    },
+    {
+      "agent": "BudgetOptimizerAgent",
+      "tool": "run_budget_optimization",
+      "args": {
+        "revision": 0
+      },
+      "result_summary": {
+        "allocations": 2,
+        "unallocated": 65.0
+      },
+      "model": null,
+      "latency_ms": 0.24
+    },
+    {
+      "agent": "PerformanceScientistAgent",
+      "tool": "run_experiment_analysis",
+      "args": {
+        "deliveries": 3
+      },
+      "result_summary": {
+        "comparisons": 1
+      },
+      "model": null,
+      "latency_ms": 0.27
+    }
+  ],
+  "auditor_verdicts": [
+    {
+      "revision": 0,
+      "passed": true,
+      "issues": []
+    }
+  ],
+  "errors": [],
+  "final_output": {
+    "case_id": "case_598",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_303"
+        },
+        "allocation_usd": 60.0
+      },
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_304"
+        },
+        "allocation_usd": 82.0
+      }
+    ],
+    "unallocated_budget_usd": 65.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_303"
+        },
+        "spend_usd": 100.0,
+        "qualifying_outcomes": 20,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 6.38,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_304"
+        },
+        "spend_usd": 100.0,
+        "qualifying_outcomes": 14,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.14,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 6.82,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_303"
+        },
+        "spend_usd": 100.0,
+        "qualifying_outcomes": 27,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.7,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 12.73,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": false
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "current rollout creative",
+          "proposed single-edit variant"
+        ],
+        "varied": [
+          "single isolated creative element"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "offer",
+          "CTA",
+          "destination",
+          "audience_language (en-IN)"
+        ],
+        "finding": null,
+        "decision_rule": "Switch if the variant improves cost_per_outcome over control while keeping eligible_case_return_rate <= 10.0% after both arms settle.",
+        "estimated_cost_usd": 56.0,
+        "available_for_test_usd": 65.0,
+        "fits_budget": true,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "campaign_briefs/dailyobjects.md",
+        "detail": "Campaign brief for campaign_07 (DailyObjects · Sell the Stack Leatherette case)."
+      },
+      {
+        "source_id": "scope_303",
+        "detail": "Mumbai (shoppers with compatible iPhones) is eligible with max_spend_usd=106.0."
+      },
+      {
+        "source_id": "scope_304",
+        "detail": "Delhi NCR (shoppers with compatible iPhones) is eligible with max_spend_usd=82.0."
+      },
+      {
+        "source_id": "delivery_774",
+        "detail": "ad_33 in Mumbai spent $100.00 on 2026-05-02."
+      },
+      {
+        "source_id": "outcome-report_1547",
+        "detail": "ad_33 (Mumbai): 20 confirmed retained_eligible_stack_case_order."
+      },
+      {
+        "source_id": "secondary-report_843",
+        "detail": "ad_33 (Mumbai): eligible_case_return_rate=6.38% (3/47)."
+      },
+      {
+        "source_id": "ad-limit_34",
+        "detail": "ad_33 cap=$60.0 (effective 2026-05-12): Signed placement clearance for the current rollout."
+      },
+      {
+        "source_id": "delivery_775",
+        "detail": "ad_34 in Delhi NCR spent $100.00 on 2026-05-02."
+      },
+      {
+        "source_id": "outcome-report_1549",
+        "detail": "ad_34 (Delhi NCR): 14 confirmed retained_eligible_stack_case_order."
+      },
+      {
+        "source_id": "secondary-report_844",
+        "detail": "ad_34 (Delhi NCR): eligible_case_return_rate=6.82% (3/44)."
+      },
+      {
+        "source_id": "delivery_776",
+        "detail": "ad_34 in Mumbai spent $100.00 on 2026-05-02."
+      },
+      {
+        "source_id": "outcome-report_1551",
+        "detail": "ad_34 (Mumbai): 27 confirmed retained_eligible_stack_case_order."
+      }
+    ],
+    "rationale": "Fund ad_33 in Mumbai (scope_303) for $60 ($5.00/outcome, eligible_case_return_rate=6.38%); Fund ad_34 in Delhi NCR (scope_304) for $82 ($7.14/outcome, eligible_case_return_rate=6.82%). Leave $65 unallocated due to scope/ad caps or pending/ineligible options. Excluded ad_34 (Mumbai): Secondary metric eligible_case_return_rate=12.73% violates <= 10.0%. Decision would change if pending cohorts settle with eligible_case_return_rate <= 10.0% and stronger cost_per_outcome than current funded options."
+  }
+}

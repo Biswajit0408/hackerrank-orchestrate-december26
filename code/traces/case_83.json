@@ -1,0 +1,228 @@
+{
+  "case_id": "case_83",
+  "total_latency_ms": 5.26,
+  "events": [
+    {
+      "agent": "StrategyAgent",
+      "tool": "parse_request_to_spec",
+      "args": {
+        "case_id": "case_83",
+        "as_of": "2026-04-22"
+      },
+      "result_summary": {
+        "objective": "cost_per_outcome",
+        "min_outcomes": 0
+      },
+      "model": "local-evidence-fallback",
+      "latency_ms": 0.23
+    },
+    {
+      "agent": "DataIntelligenceAgent",
+      "tool": "run_data_intelligence",
+      "args": {
+        "campaign_id": "campaign_17",
+        "as_of": "2026-04-22"
+      },
+      "result_summary": {
+        "scopes": 2,
+        "deliveries": 3,
+        "evidence_count": 13
+      },
+      "model": null,
+      "latency_ms": 3.31
+    },
+    {
+      "agent": "CreativeVisionAgent",
+      "tool": "run_creative_vision",
+      "args": {
+        "ads": [
+          "ad_75",
+          "ad_76"
+        ]
+      },
+      "result_summary": {
+        "recommendations": 1
+      },
+      "model": null,
+      "latency_ms": 1.27
+    },
+    {
+      "agent": "BudgetOptimizerAgent",
+      "tool": "run_budget_optimization",
+      "args": {
+        "revision": 0
+      },
+      "result_summary": {
+        "allocations": 1,
+        "unallocated": 78.0
+      },
+      "model": null,
+      "latency_ms": 0.09
+    },
+    {
+      "agent": "PerformanceScientistAgent",
+      "tool": "run_experiment_analysis",
+      "args": {
+        "deliveries": 3
+      },
+      "result_summary": {
+        "comparisons": 0
+      },
+      "model": null,
+      "latency_ms": 0.24
+    }
+  ],
+  "auditor_verdicts": [
+    {
+      "revision": 0,
+      "passed": true,
+      "issues": []
+    }
+  ],
+  "errors": [],
+  "final_output": {
+    "case_id": "case_83",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_356"
+        },
+        "allocation_usd": 77.0
+      }
+    ],
+    "unallocated_budget_usd": 78.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_357"
+        },
+        "spend_usd": 321.96,
+        "qualifying_outcomes": 12,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 26.83,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 16.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_356"
+        },
+        "spend_usd": 643.86,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 15.57,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_356"
+        },
+        "spend_usd": 764.64,
+        "qualifying_outcomes": 66,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 11.59,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 15.93,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_75",
+        "element": "creative copy and primary visual",
+        "proposed_change": "Keep the core offer and CTA ('Learn More') visible in the opening frame; test a clearer eligibility/qualification cue before the click.",
+        "reference": "ad_75",
+        "reason": "Grounded in local asset metadata and delivery performance."
+      }
+    ],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "campaign_briefs/renault.md",
+        "detail": "Campaign brief for campaign_17 (Renault · Get small fleets to a Kangoo test drive)."
+      },
+      {
+        "source_id": "scope_356",
+        "detail": "Greater London (Local tradespeople browsing electric vans for their next lease) is eligible with max_spend_usd=155.0."
+      },
+      {
+        "source_id": "scope_357",
+        "detail": "West Midlands (Local tradespeople browsing electric vans for their next lease) is ineligible with no scope cap."
+      },
+      {
+        "source_id": "delivery_857",
+        "detail": "ad_75 in West Midlands spent $321.96 on 2026-03-31."
+      },
+      {
+        "source_id": "outcome-report_1727",
+        "detail": "ad_75 (West Midlands): 12 confirmed attended_eligible_kangoo_e_tech_test_drive."
+      },
+      {
+        "source_id": "secondary-report_926",
+        "detail": "ad_75 (West Midlands): dealer_no_show_rate=16.0% (20/125)."
+      },
+      {
+        "source_id": "delivery_855",
+        "detail": "ad_75 in Greater London spent $643.86 on 2026-04-09."
+      },
+      {
+        "source_id": "outcome-report_1724",
+        "detail": "ad_75 (Greater London): outcome attended_eligible_kangoo_e_tech_test_drive is pending as of 2026-04-22."
+      },
+      {
+        "source_id": "secondary-report_924",
+        "detail": "ad_75 (Greater London): dealer_no_show_rate=15.57% (19/122)."
+      },
+      {
+        "source_id": "delivery_856",
+        "detail": "ad_76 in Greater London spent $764.64 on 2026-04-09."
+      },
+      {
+        "source_id": "outcome-report_1723",
+        "detail": "ad_76 (Greater London): 66 confirmed attended_eligible_kangoo_e_tech_test_drive."
+      },
+      {
+        "source_id": "secondary-report_925",
+        "detail": "ad_76 (Greater London): dealer_no_show_rate=15.93% (72/452)."
+      }
+    ],
+    "rationale": "Fund ad_76 in Greater London (scope_356) for $77 ($11.59/outcome, dealer_no_show_rate=15.93%). Leave $78 unallocated due to scope/ad caps or pending/ineligible options. Excluded ad_75 (West Midlands): Scope is marked ineligible (eligible=0). Decision would change if pending cohorts settle with dealer_no_show_rate <= 18.0% and stronger cost_per_outcome than current funded options."
+  }
+}

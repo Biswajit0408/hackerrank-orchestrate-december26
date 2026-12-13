@@ -1,0 +1,289 @@
+{
+  "case_id": "case_464",
+  "total_latency_ms": 6.9,
+  "events": [
+    {
+      "agent": "StrategyAgent",
+      "tool": "parse_request_to_spec",
+      "args": {
+        "case_id": "case_464",
+        "as_of": "2026-12-19"
+      },
+      "result_summary": {
+        "objective": "max_confirmed_outcomes",
+        "min_outcomes": 0
+      },
+      "model": "local-evidence-fallback",
+      "latency_ms": 0.18
+    },
+    {
+      "agent": "DataIntelligenceAgent",
+      "tool": "run_data_intelligence",
+      "args": {
+        "campaign_id": "campaign_02",
+        "as_of": "2026-12-19"
+      },
+      "result_summary": {
+        "scopes": 3,
+        "deliveries": 6,
+        "evidence_count": 22
+      },
+      "model": null,
+      "latency_ms": 5.88
+    },
+    {
+      "agent": "CreativeVisionAgent",
+      "tool": "run_creative_vision",
+      "args": {
+        "ads": [
+          "ad_09",
+          "ad_11"
+        ]
+      },
+      "result_summary": {
+        "recommendations": 0
+      },
+      "model": null,
+      "latency_ms": 0.33
+    },
+    {
+      "agent": "BudgetOptimizerAgent",
+      "tool": "run_budget_optimization",
+      "args": {
+        "revision": 0
+      },
+      "result_summary": {
+        "allocations": 1,
+        "unallocated": 0.0
+      },
+      "model": null,
+      "latency_ms": 0.14
+    },
+    {
+      "agent": "PerformanceScientistAgent",
+      "tool": "run_experiment_analysis",
+      "args": {
+        "deliveries": 6
+      },
+      "result_summary": {
+        "comparisons": 0
+      },
+      "model": null,
+      "latency_ms": 0.24
+    }
+  ],
+  "auditor_verdicts": [
+    {
+      "revision": 0,
+      "passed": true,
+      "issues": []
+    }
+  ],
+  "errors": [],
+  "final_output": {
+    "case_id": "case_464",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_943"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_942"
+        },
+        "spend_usd": 388.4,
+        "qualifying_outcomes": 76,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 76.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 3.28,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_942"
+        },
+        "spend_usd": 388.4,
+        "qualifying_outcomes": 44,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 44.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 3.36,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_943"
+        },
+        "spend_usd": 388.4,
+        "qualifying_outcomes": 40,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 40.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 3.47,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_943"
+        },
+        "spend_usd": 388.4,
+        "qualifying_outcomes": 92,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 92.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 3.33,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_944"
+        },
+        "spend_usd": 1035.76,
+        "qualifying_outcomes": 88,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 88.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 3.26,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_944"
+        },
+        "spend_usd": 733.64,
+        "qualifying_outcomes": 124,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 124.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 3.45,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "campaign_briefs/target.md",
+        "detail": "Campaign brief for campaign_02 (Target · Sell more Apple gifts)."
+      },
+      {
+        "source_id": "scope_942",
+        "detail": "Twin Cities (Target Circle members who saved an Apple item for later) is ineligible with no scope cap."
+      },
+      {
+        "source_id": "scope_943",
+        "detail": "Twin Cities (Target Circle members who saved an Apple item for later) is eligible with max_spend_usd=125.0."
+      },
+      {
+        "source_id": "scope_944",
+        "detail": "Chicago (Target Circle members who saved an Apple item for later) is ineligible with no scope cap."
+      },
+      {
+        "source_id": "delivery_1756",
+        "detail": "ad_09 in Twin Cities spent $388.40 on 2026-12-07."
+      },
+      {
+        "source_id": "outcome-report_3691",
+        "detail": "ad_09 (Twin Cities): 76 confirmed net_fulfilled_featured_apple_unit."
+      },
+      {
+        "source_id": "secondary-report_1825",
+        "detail": "ad_09 (Twin Cities): late_gift_fulfillment_rate=3.28% (14/427)."
+      },
+      {
+        "source_id": "delivery_1757",
+        "detail": "ad_11 in Twin Cities spent $388.40 on 2026-12-07."
+      },
+      {
+        "source_id": "outcome-report_3693",
+        "detail": "ad_11 (Twin Cities): 44 confirmed net_fulfilled_featured_apple_unit."
+      },
+      {
+        "source_id": "secondary-report_1826",
+        "detail": "ad_11 (Twin Cities): late_gift_fulfillment_rate=3.36% (12/357)."
+      },
+      {
+        "source_id": "delivery_1758",
+        "detail": "ad_09 in Twin Cities spent $388.40 on 2026-12-07."
+      },
+      {
+        "source_id": "outcome-report_3695",
+        "detail": "ad_09 (Twin Cities): 40 confirmed net_fulfilled_featured_apple_unit."
+      }
+    ],
+    "rationale": "Fund ad_11 in Twin Cities (scope_943) for $125 ($4.22/outcome, late_gift_fulfillment_rate=3.33%). Excluded ad_09 (Twin Cities): Scope is marked ineligible (eligible=0). Decision would change if pending cohorts settle with late_gift_fulfillment_rate <= 6.0% and stronger max_confirmed_outcomes than current funded options."
+  }
+}

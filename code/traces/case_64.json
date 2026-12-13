@@ -1,0 +1,229 @@
+{
+  "case_id": "case_64",
+  "total_latency_ms": 3.91,
+  "events": [
+    {
+      "agent": "StrategyAgent",
+      "tool": "parse_request_to_spec",
+      "args": {
+        "case_id": "case_64",
+        "as_of": "2026-08-27"
+      },
+      "result_summary": {
+        "objective": "cost_per_outcome",
+        "min_outcomes": 0
+      },
+      "model": "local-evidence-fallback",
+      "latency_ms": 0.29
+    },
+    {
+      "agent": "DataIntelligenceAgent",
+      "tool": "run_data_intelligence",
+      "args": {
+        "campaign_id": "campaign_28",
+        "as_of": "2026-08-27"
+      },
+      "result_summary": {
+        "scopes": 2,
+        "deliveries": 3,
+        "evidence_count": 12
+      },
+      "model": null,
+      "latency_ms": 2.84
+    },
+    {
+      "agent": "CreativeVisionAgent",
+      "tool": "run_creative_vision",
+      "args": {
+        "ads": [
+          "ad_131",
+          "ad_132",
+          "ad_134"
+        ]
+      },
+      "result_summary": {
+        "recommendations": 1
+      },
+      "model": null,
+      "latency_ms": 0.33
+    },
+    {
+      "agent": "BudgetOptimizerAgent",
+      "tool": "run_budget_optimization",
+      "args": {
+        "revision": 0
+      },
+      "result_summary": {
+        "allocations": 1,
+        "unallocated": 0.0
+      },
+      "model": null,
+      "latency_ms": 0.09
+    },
+    {
+      "agent": "PerformanceScientistAgent",
+      "tool": "run_experiment_analysis",
+      "args": {
+        "deliveries": 3
+      },
+      "result_summary": {
+        "comparisons": 0
+      },
+      "model": null,
+      "latency_ms": 0.26
+    }
+  ],
+  "auditor_verdicts": [
+    {
+      "revision": 0,
+      "passed": true,
+      "issues": []
+    }
+  ],
+  "errors": [],
+  "final_output": {
+    "case_id": "case_64",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_1089"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_134",
+        "scope": {
+          "scope_id": "scope_1090"
+        },
+        "spend_usd": 358.24,
+        "qualifying_outcomes": 60,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.97,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 7.75,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_1089"
+        },
+        "spend_usd": 294.12,
+        "qualifying_outcomes": 36,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.17,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 7.84,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_132",
+        "scope": {
+          "scope_id": "scope_1089"
+        },
+        "spend_usd": 294.12,
+        "qualifying_outcomes": 36,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.17,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 6.35,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_131",
+        "element": "headline and visual cue",
+        "proposed_change": "Retain the approved 'views-without-conversions creative and copy' framing and CTA across refreshes.",
+        "reference": "views-without-conversions creative and copy",
+        "reason": "Required by placement approval terms."
+      }
+    ],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "campaign_briefs/linkedin.md",
+        "detail": "Campaign brief for campaign_28 (LinkedIn · Get B2B marketers to launch their first LinkedIn ad)."
+      },
+      {
+        "source_id": "scope_1089",
+        "detail": "Texas (Marketing leads who have yet to publish their first sandbox ad) is eligible with max_spend_usd=120.0."
+      },
+      {
+        "source_id": "scope_1090",
+        "detail": "New York (Marketing leads who have yet to publish their first sandbox ad) is ineligible with no scope cap."
+      },
+      {
+        "source_id": "delivery_1973",
+        "detail": "ad_134 in New York spent $358.24 on 2025-11-03."
+      },
+      {
+        "source_id": "outcome-report_4146",
+        "detail": "ad_134 (New York): 60 confirmed verified_first_sandbox_campaign_published."
+      },
+      {
+        "source_id": "secondary-report_2040",
+        "detail": "ad_134 (New York): first_sandbox_publish_failure_rate=7.75% (44/568)."
+      },
+      {
+        "source_id": "delivery_1971",
+        "detail": "ad_131 in Texas spent $294.12 on 2025-11-17."
+      },
+      {
+        "source_id": "outcome-report_4142",
+        "detail": "ad_131 (Texas): 36 confirmed verified_first_sandbox_campaign_published."
+      },
+      {
+        "source_id": "secondary-report_2038",
+        "detail": "ad_131 (Texas): first_sandbox_publish_failure_rate=7.84% (16/204)."
+      },
+      {
+        "source_id": "delivery_1972",
+        "detail": "ad_132 in Texas spent $294.12 on 2025-11-17."
+      },
+      {
+        "source_id": "outcome-report_4144",
+        "detail": "ad_132 (Texas): 36 confirmed verified_first_sandbox_campaign_published."
+      },
+      {
+        "source_id": "secondary-report_2039",
+        "detail": "ad_132 (Texas): first_sandbox_publish_failure_rate=6.35% (16/252)."
+      }
+    ],
+    "rationale": "Fund ad_131 in Texas (scope_1089) for $120 ($8.17/outcome, first_sandbox_publish_failure_rate=7.84%). Excluded ad_134 (New York): Scope is marked ineligible (eligible=0). Decision would change if pending cohorts settle with first_sandbox_publish_failure_rate <= 10.0% and stronger cost_per_outcome than current funded options."
+  }
+}

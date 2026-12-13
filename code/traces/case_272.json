@@ -1,0 +1,220 @@
+{
+  "case_id": "case_272",
+  "total_latency_ms": 5.59,
+  "events": [
+    {
+      "agent": "StrategyAgent",
+      "tool": "parse_request_to_spec",
+      "args": {
+        "case_id": "case_272",
+        "as_of": "2026-12-18"
+      },
+      "result_summary": {
+        "objective": "max_confirmed_outcomes",
+        "min_outcomes": 0
+      },
+      "model": "local-evidence-fallback",
+      "latency_ms": 0.18
+    },
+    {
+      "agent": "DataIntelligenceAgent",
+      "tool": "run_data_intelligence",
+      "args": {
+        "campaign_id": "campaign_02",
+        "as_of": "2026-12-18"
+      },
+      "result_summary": {
+        "scopes": 2,
+        "deliveries": 3,
+        "evidence_count": 12
+      },
+      "model": null,
+      "latency_ms": 4.61
+    },
+    {
+      "agent": "CreativeVisionAgent",
+      "tool": "run_creative_vision",
+      "args": {
+        "ads": [
+          "ad_09",
+          "ad_11"
+        ]
+      },
+      "result_summary": {
+        "recommendations": 0
+      },
+      "model": null,
+      "latency_ms": 0.34
+    },
+    {
+      "agent": "BudgetOptimizerAgent",
+      "tool": "run_budget_optimization",
+      "args": {
+        "revision": 0
+      },
+      "result_summary": {
+        "allocations": 1,
+        "unallocated": 0.0
+      },
+      "model": null,
+      "latency_ms": 0.11
+    },
+    {
+      "agent": "PerformanceScientistAgent",
+      "tool": "run_experiment_analysis",
+      "args": {
+        "deliveries": 3
+      },
+      "result_summary": {
+        "comparisons": 0
+      },
+      "model": null,
+      "latency_ms": 0.25
+    }
+  ],
+  "auditor_verdicts": [
+    {
+      "revision": 0,
+      "passed": true,
+      "issues": []
+    }
+  ],
+  "errors": [],
+  "final_output": {
+    "case_id": "case_272",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_463"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_463"
+        },
+        "spend_usd": 1718.73,
+        "qualifying_outcomes": 143,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 143.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 3.85,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_463"
+        },
+        "spend_usd": 1718.73,
+        "qualifying_outcomes": 195,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 195.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 4.17,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_464"
+        },
+        "spend_usd": 1718.73,
+        "qualifying_outcomes": 338,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 338.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 3.79,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "campaign_briefs/target.md",
+        "detail": "Campaign brief for campaign_02 (Target · Sell more Apple gifts)."
+      },
+      {
+        "source_id": "scope_463",
+        "detail": "Twin Cities (Gift shoppers checking stock for same-day Apple pickup) is eligible with max_spend_usd=125.0."
+      },
+      {
+        "source_id": "scope_464",
+        "detail": "Monterrey (Gift shoppers checking stock for same-day Apple pickup) is ineligible with no scope cap."
+      },
+      {
+        "source_id": "delivery_1019",
+        "detail": "ad_09 in Twin Cities spent $1718.73 on 2026-12-04."
+      },
+      {
+        "source_id": "outcome-report_2105",
+        "detail": "ad_09 (Twin Cities): 143 confirmed net_fulfilled_featured_apple_unit."
+      },
+      {
+        "source_id": "secondary-report_1088",
+        "detail": "ad_09 (Twin Cities): late_gift_fulfillment_rate=3.85% (24/624)."
+      },
+      {
+        "source_id": "delivery_1020",
+        "detail": "ad_11 in Twin Cities spent $1718.73 on 2026-12-04."
+      },
+      {
+        "source_id": "outcome-report_2104",
+        "detail": "ad_11 (Twin Cities): 195 confirmed net_fulfilled_featured_apple_unit."
+      },
+      {
+        "source_id": "secondary-report_1089",
+        "detail": "ad_11 (Twin Cities): late_gift_fulfillment_rate=4.17% (39/936)."
+      },
+      {
+        "source_id": "delivery_1021",
+        "detail": "ad_09 in Monterrey spent $1718.73 on 2026-12-04."
+      },
+      {
+        "source_id": "outcome-report_2107",
+        "detail": "ad_09 (Monterrey): 338 confirmed net_fulfilled_featured_apple_unit."
+      },
+      {
+        "source_id": "secondary-report_1090",
+        "detail": "ad_09 (Monterrey): late_gift_fulfillment_rate=3.79% (40/1056)."
+      }
+    ],
+    "rationale": "Fund ad_11 in Twin Cities (scope_463) for $125 ($8.81/outcome, late_gift_fulfillment_rate=4.17%). Excluded ad_09 (Monterrey): Scope is marked ineligible (eligible=0). Decision would change if pending cohorts settle with late_gift_fulfillment_rate <= 6.0% and stronger max_confirmed_outcomes than current funded options."
+  }
+}

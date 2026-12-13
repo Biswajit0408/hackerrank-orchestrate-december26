@@ -1,0 +1,221 @@
+{
+  "case_id": "case_303",
+  "total_latency_ms": 5.45,
+  "events": [
+    {
+      "agent": "StrategyAgent",
+      "tool": "parse_request_to_spec",
+      "args": {
+        "case_id": "case_303",
+        "as_of": "2026-05-15"
+      },
+      "result_summary": {
+        "objective": "cost_per_outcome",
+        "min_outcomes": 0
+      },
+      "model": "local-evidence-fallback",
+      "latency_ms": 0.17
+    },
+    {
+      "agent": "DataIntelligenceAgent",
+      "tool": "run_data_intelligence",
+      "args": {
+        "campaign_id": "campaign_07",
+        "as_of": "2026-05-15"
+      },
+      "result_summary": {
+        "scopes": 2,
+        "deliveries": 3,
+        "evidence_count": 14
+      },
+      "model": null,
+      "latency_ms": 4.24
+    },
+    {
+      "agent": "CreativeVisionAgent",
+      "tool": "run_creative_vision",
+      "args": {
+        "ads": [
+          "ad_153",
+          "ad_33",
+          "ad_34"
+        ]
+      },
+      "result_summary": {
+        "recommendations": 0
+      },
+      "model": null,
+      "latency_ms": 0.48
+    },
+    {
+      "agent": "BudgetOptimizerAgent",
+      "tool": "run_budget_optimization",
+      "args": {
+        "revision": 0
+      },
+      "result_summary": {
+        "allocations": 1,
+        "unallocated": 0.0
+      },
+      "model": null,
+      "latency_ms": 0.12
+    },
+    {
+      "agent": "PerformanceScientistAgent",
+      "tool": "run_experiment_analysis",
+      "args": {
+        "deliveries": 3
+      },
+      "result_summary": {
+        "comparisons": 0
+      },
+      "model": null,
+      "latency_ms": 0.23
+    }
+  ],
+  "auditor_verdicts": [
+    {
+      "revision": 0,
+      "passed": true,
+      "issues": []
+    }
+  ],
+  "errors": [],
+  "final_output": {
+    "case_id": "case_303",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_1225"
+        },
+        "allocation_usd": 150.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_153",
+        "scope": {
+          "scope_id": "scope_1226"
+        },
+        "spend_usd": 603.47,
+        "qualifying_outcomes": 154,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.92,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 7.19,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_1225"
+        },
+        "spend_usd": 495.46,
+        "qualifying_outcomes": 112,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.42,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_1225"
+        },
+        "spend_usd": 495.46,
+        "qualifying_outcomes": 112,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.42,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 7.55,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "campaign_briefs/dailyobjects.md",
+        "detail": "Campaign brief for campaign_07 (DailyObjects · Sell the Stack Leatherette case)."
+      },
+      {
+        "source_id": "scope_1225",
+        "detail": "Mumbai (iPhone owners comparing case sizes for their model) is eligible with max_spend_usd=150.0."
+      },
+      {
+        "source_id": "scope_1226",
+        "detail": "Delhi NCR (iPhone owners comparing case sizes for their model) is ineligible with no scope cap."
+      },
+      {
+        "source_id": "delivery_2162",
+        "detail": "ad_153 in Delhi NCR spent $603.47 on 2025-12-06."
+      },
+      {
+        "source_id": "outcome-report_4542",
+        "detail": "ad_153 (Delhi NCR): 154 confirmed retained_eligible_stack_case_order."
+      },
+      {
+        "source_id": "secondary-report_2202",
+        "detail": "ad_153 (Delhi NCR): eligible_case_return_rate=7.19% (70/973)."
+      },
+      {
+        "source_id": "delivery_2160",
+        "detail": "ad_33 in Mumbai spent $495.46 on 2025-12-20."
+      },
+      {
+        "source_id": "outcome-report_4538",
+        "detail": "ad_33 (Mumbai): 112 confirmed retained_eligible_stack_case_order."
+      },
+      {
+        "source_id": "secondary-report_2200",
+        "detail": "ad_33 (Mumbai): eligible_case_return_rate=8.0% (28/350)."
+      },
+      {
+        "source_id": "ad-limit_668",
+        "detail": "ad_33 cap=$150.0 (effective 2026-05-14): Swipe inventory is signed for the full Stack Leatherette gallery. Start on the card showing several case colors and keep a later dark-red in-hand frame. A stand-alone tile cannot use this booking."
+      },
+      {
+        "source_id": "delivery_2161",
+        "detail": "ad_34 in Mumbai spent $495.46 on 2025-12-20."
+      },
+      {
+        "source_id": "outcome-report_4540",
+        "detail": "ad_34 (Mumbai): 112 confirmed retained_eligible_stack_case_order."
+      }
+    ],
+    "rationale": "Fund ad_33 in Mumbai (scope_1225) for $150 ($4.42/outcome, eligible_case_return_rate=8.0%). Excluded ad_153 (Delhi NCR): Scope is marked ineligible (eligible=0). Decision would change if pending cohorts settle with eligible_case_return_rate <= 10.0% and stronger cost_per_outcome than current funded options."
+  }
+}

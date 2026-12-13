@@ -1,0 +1,254 @@
+{
+  "case_id": "case_168",
+  "total_latency_ms": 10.79,
+  "events": [
+    {
+      "agent": "StrategyAgent",
+      "tool": "parse_request_to_spec",
+      "args": {
+        "case_id": "case_168",
+        "as_of": "2026-03-11"
+      },
+      "result_summary": {
+        "objective": "cost_per_outcome",
+        "min_outcomes": 0
+      },
+      "model": "local-evidence-fallback",
+      "latency_ms": 0.29
+    },
+    {
+      "agent": "DataIntelligenceAgent",
+      "tool": "run_data_intelligence",
+      "args": {
+        "campaign_id": "campaign_06",
+        "as_of": "2026-03-11"
+      },
+      "result_summary": {
+        "scopes": 2,
+        "deliveries": 3,
+        "evidence_count": 13
+      },
+      "model": null,
+      "latency_ms": 3.13
+    },
+    {
+      "agent": "CreativeVisionAgent",
+      "tool": "run_creative_vision",
+      "args": {
+        "ads": [
+          "ad_28",
+          "ad_29"
+        ]
+      },
+      "result_summary": {
+        "recommendations": 1
+      },
+      "model": null,
+      "latency_ms": 6.4
+    },
+    {
+      "agent": "BudgetOptimizerAgent",
+      "tool": "run_budget_optimization",
+      "args": {
+        "revision": 0
+      },
+      "result_summary": {
+        "allocations": 1,
+        "unallocated": 73.0
+      },
+      "model": null,
+      "latency_ms": 0.11
+    },
+    {
+      "agent": "PerformanceScientistAgent",
+      "tool": "run_experiment_analysis",
+      "args": {
+        "deliveries": 3
+      },
+      "result_summary": {
+        "comparisons": 1
+      },
+      "model": null,
+      "latency_ms": 0.68
+    }
+  ],
+  "auditor_verdicts": [
+    {
+      "revision": 0,
+      "passed": true,
+      "issues": []
+    }
+  ],
+  "errors": [],
+  "final_output": {
+    "case_id": "case_168",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_29",
+        "scope": {
+          "scope_id": "scope_404"
+        },
+        "allocation_usd": 72.0
+      }
+    ],
+    "unallocated_budget_usd": 73.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_405"
+        },
+        "spend_usd": 235.35,
+        "qualifying_outcomes": 10,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 23.54,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 8.22,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_404"
+        },
+        "spend_usd": 470.7,
+        "qualifying_outcomes": 0,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "unavailable"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 7.87,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_29",
+        "scope": {
+          "scope_id": "scope_404"
+        },
+        "spend_usd": 558.95,
+        "qualifying_outcomes": 60,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.32,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 7.55,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_28",
+        "element": "creative copy and primary visual",
+        "proposed_change": "Keep the core offer and CTA ('Shop Now') visible in the opening frame; test a clearer eligibility/qualification cue before the click.",
+        "reference": "ad_28",
+        "reason": "Grounded in local asset metadata and delivery performance."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "current rollout creative",
+          "proposed single-edit variant"
+        ],
+        "varied": [
+          "single isolated creative element"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "offer",
+          "CTA",
+          "destination",
+          "audience_language (en-US)"
+        ],
+        "finding": null,
+        "decision_rule": "Switch if the variant improves cost_per_outcome over control while keeping number_transfer_failure_rate <= 10.0% after both arms settle.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "campaign_briefs/att.md",
+        "detail": "Campaign brief for campaign_06 (AT&T · Switch the whole household)."
+      },
+      {
+        "source_id": "scope_404",
+        "detail": "Dallas–Fort Worth (Households that priced four lines on the plan calculator) is eligible with no scope cap."
+      },
+      {
+        "source_id": "scope_405",
+        "detail": "Houston (Households that priced four lines on the plan calculator) is ineligible with no scope cap."
+      },
+      {
+        "source_id": "delivery_931",
+        "detail": "ad_28 in Houston spent $235.35 on 2026-02-16."
+      },
+      {
+        "source_id": "outcome-report_1897",
+        "detail": "ad_28 (Houston): 10 confirmed four_distinct_lines_active_and_ports_complete."
+      },
+      {
+        "source_id": "secondary-report_1000",
+        "detail": "ad_28 (Houston): number_transfer_failure_rate=8.22% (12/146)."
+      },
+      {
+        "source_id": "delivery_929",
+        "detail": "ad_28 in Dallas–Fort Worth spent $470.70 on 2026-02-25."
+      },
+      {
+        "source_id": "outcome-report_1895",
+        "detail": "ad_28 (Dallas–Fort Worth): 0 confirmed four_distinct_lines_active_and_ports_complete."
+      },
+      {
+        "source_id": "secondary-report_998",
+        "detail": "ad_28 (Dallas–Fort Worth): number_transfer_failure_rate=7.87% (20/254)."
+      },
+      {
+        "source_id": "delivery_930",
+        "detail": "ad_29 in Dallas–Fort Worth spent $558.95 on 2026-02-25."
+      },
+      {
+        "source_id": "outcome-report_1893",
+        "detail": "ad_29 (Dallas–Fort Worth): 60 confirmed four_distinct_lines_active_and_ports_complete."
+      },
+      {
+        "source_id": "secondary-report_999",
+        "detail": "ad_29 (Dallas–Fort Worth): number_transfer_failure_rate=7.55% (24/318)."
+      }
+    ],
+    "rationale": "Fund ad_29 in Dallas–Fort Worth (scope_404) for $72 ($9.32/outcome, number_transfer_failure_rate=7.55%). Leave $73 unallocated due to scope/ad caps or pending/ineligible options. Excluded ad_28 (Houston): Scope is marked ineligible (eligible=0). Decision would change if pending cohorts settle with number_transfer_failure_rate <= 10.0% and stronger cost_per_outcome than current funded options."
+  }
+}

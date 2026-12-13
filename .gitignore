@@ -1,0 +1,31 @@
+# Submission archives & generated outputs (per AGENTS.md)
+*.zip
+output.csv
+log.txt
+agent-trace/
+submission-stage/
+code/traces/sample_predictions.csv
+
+# Sensitive data, credentials, and environment files
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*credentials*
+*secret*
+
+# Python caches & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+env/
+
+# IDE & OS artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

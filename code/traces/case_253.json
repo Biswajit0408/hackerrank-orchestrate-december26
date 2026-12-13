@@ -1,0 +1,185 @@
+{
+  "case_id": "case_253",
+  "total_latency_ms": 23.61,
+  "events": [
+    {
+      "agent": "StrategyAgent",
+      "tool": "parse_request_to_spec",
+      "args": {
+        "case_id": "case_253",
+        "as_of": "2026-12-16"
+      },
+      "result_summary": {
+        "objective": "cost_per_outcome",
+        "min_outcomes": 11
+      },
+      "model": "local-evidence-fallback",
+      "latency_ms": 0.18
+    },
+    {
+      "agent": "DataIntelligenceAgent",
+      "tool": "run_data_intelligence",
+      "args": {
+        "campaign_id": "campaign_15",
+        "as_of": "2026-12-16"
+      },
+      "result_summary": {
+        "scopes": 1,
+        "deliveries": 2,
+        "evidence_count": 9
+      },
+      "model": null,
+      "latency_ms": 3.44
+    },
+    {
+      "agent": "CreativeVisionAgent",
+      "tool": "run_creative_vision",
+      "args": {
+        "ads": [
+          "ad_67",
+          "ad_68"
+        ]
+      },
+      "result_summary": {
+        "recommendations": 0
+      },
+      "model": null,
+      "latency_ms": 19.37
+    },
+    {
+      "agent": "BudgetOptimizerAgent",
+      "tool": "run_budget_optimization",
+      "args": {
+        "revision": 0
+      },
+      "result_summary": {
+        "allocations": 1,
+        "unallocated": 0.0
+      },
+      "model": null,
+      "latency_ms": 0.11
+    },
+    {
+      "agent": "PerformanceScientistAgent",
+      "tool": "run_experiment_analysis",
+      "args": {
+        "deliveries": 2
+      },
+      "result_summary": {
+        "comparisons": 0
+      },
+      "model": null,
+      "latency_ms": 0.36
+    }
+  ],
+  "auditor_verdicts": [
+    {
+      "revision": 0,
+      "passed": true,
+      "issues": []
+    }
+  ],
+  "errors": [],
+  "final_output": {
+    "case_id": "case_253",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_453"
+        },
+        "allocation_usd": 145.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_453"
+        },
+        "spend_usd": 104.45,
+        "qualifying_outcomes": 22,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.75,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 6.25,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_68",
+        "scope": {
+          "scope_id": "scope_453"
+        },
+        "spend_usd": 104.45,
+        "qualifying_outcomes": 13,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.03,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 5.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "campaign_briefs/red-bull.md",
+        "detail": "Campaign brief for campaign_15 (Red Bull · Get Red Bull into the festive shop)."
+      },
+      {
+        "source_id": "scope_453",
+        "detail": "Greater London (Holiday hosts checking Red Bull multipack availability) is eligible with max_spend_usd=145.0."
+      },
+      {
+        "source_id": "delivery_1003",
+        "detail": "ad_67 in Greater London spent $104.45 on 2026-12-05."
+      },
+      {
+        "source_id": "outcome-report_2066",
+        "detail": "ad_67 (Greater London): 22 confirmed fulfilled_featured_multipack_order."
+      },
+      {
+        "source_id": "secondary-report_1072",
+        "detail": "ad_67 (Greater London): stock_related_cancellation_rate=6.25% (6/96)."
+      },
+      {
+        "source_id": "delivery_1004",
+        "detail": "ad_68 in Greater London spent $104.45 on 2026-12-05."
+      },
+      {
+        "source_id": "outcome-report_2064",
+        "detail": "ad_68 (Greater London): 13 confirmed fulfilled_featured_multipack_order."
+      },
+      {
+        "source_id": "secondary-report_1073",
+        "detail": "ad_68 (Greater London): stock_related_cancellation_rate=5.41% (4/74)."
+      },
+      {
+        "source_id": "ad-limit_96",
+        "detail": "ad_68 cap=$72.0 (effective 2026-12-15): Current approved ceiling for this delivery line."
+      }
+    ],
+    "rationale": "Fund ad_67 in Greater London (scope_453) for $145 ($4.75/outcome, stock_related_cancellation_rate=6.25%). Decision would change if pending cohorts settle with stock_related_cancellation_rate <= 8.0% and stronger cost_per_outcome than current funded options."
+  }
+}

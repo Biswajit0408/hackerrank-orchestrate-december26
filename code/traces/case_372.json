@@ -1,0 +1,289 @@
+{
+  "case_id": "case_372",
+  "total_latency_ms": 19.15,
+  "events": [
+    {
+      "agent": "StrategyAgent",
+      "tool": "parse_request_to_spec",
+      "args": {
+        "case_id": "case_372",
+        "as_of": "2026-07-17"
+      },
+      "result_summary": {
+        "objective": "cost_per_outcome",
+        "min_outcomes": 0
+      },
+      "model": "local-evidence-fallback",
+      "latency_ms": 0.14
+    },
+    {
+      "agent": "DataIntelligenceAgent",
+      "tool": "run_data_intelligence",
+      "args": {
+        "campaign_id": "campaign_25",
+        "as_of": "2026-07-17"
+      },
+      "result_summary": {
+        "scopes": 3,
+        "deliveries": 6,
+        "evidence_count": 22
+      },
+      "model": null,
+      "latency_ms": 3.53
+    },
+    {
+      "agent": "CreativeVisionAgent",
+      "tool": "run_creative_vision",
+      "args": {
+        "ads": [
+          "ad_117",
+          "ad_118"
+        ]
+      },
+      "result_summary": {
+        "recommendations": 0
+      },
+      "model": null,
+      "latency_ms": 14.67
+    },
+    {
+      "agent": "BudgetOptimizerAgent",
+      "tool": "run_budget_optimization",
+      "args": {
+        "revision": 0
+      },
+      "result_summary": {
+        "allocations": 1,
+        "unallocated": 0.0
+      },
+      "model": null,
+      "latency_ms": 0.18
+    },
+    {
+      "agent": "PerformanceScientistAgent",
+      "tool": "run_experiment_analysis",
+      "args": {
+        "deliveries": 6
+      },
+      "result_summary": {
+        "comparisons": 0
+      },
+      "model": null,
+      "latency_ms": 0.47
+    }
+  ],
+  "auditor_verdicts": [
+    {
+      "revision": 0,
+      "passed": true,
+      "issues": []
+    }
+  ],
+  "errors": [],
+  "final_output": {
+    "case_id": "case_372",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_118",
+        "scope": {
+          "scope_id": "scope_886"
+        },
+        "allocation_usd": 150.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_117",
+        "scope": {
+          "scope_id": "scope_885"
+        },
+        "spend_usd": 979.77,
+        "qualifying_outcomes": 165,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.94,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 7.62,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_118",
+        "scope": {
+          "scope_id": "scope_885"
+        },
+        "spend_usd": 979.77,
+        "qualifying_outcomes": 77,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 12.72,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 8.24,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_117",
+        "scope": {
+          "scope_id": "scope_886"
+        },
+        "spend_usd": 979.77,
+        "qualifying_outcomes": 66,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 14.84,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 8.11,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_118",
+        "scope": {
+          "scope_id": "scope_886"
+        },
+        "spend_usd": 979.77,
+        "qualifying_outcomes": 209,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.69,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 6.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_117",
+        "scope": {
+          "scope_id": "scope_887"
+        },
+        "spend_usd": 2612.61,
+        "qualifying_outcomes": 198,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 13.2,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 5.13,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_118",
+        "scope": {
+          "scope_id": "scope_887"
+        },
+        "spend_usd": 1850.64,
+        "qualifying_outcomes": 297,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.23,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 7.43,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "campaign_briefs/jbl.md",
+        "detail": "Campaign brief for campaign_25 (JBL · Sell Soundgear Clips for everyday plans)."
+      },
+      {
+        "source_id": "scope_885",
+        "detail": "California (JBL shoppers who opened the clips fit guide) is ineligible with no scope cap."
+      },
+      {
+        "source_id": "scope_886",
+        "detail": "California (JBL shoppers who opened the clips fit guide) is eligible with max_spend_usd=150.0."
+      },
+      {
+        "source_id": "scope_887",
+        "detail": "Florida (JBL shoppers who opened the clips fit guide) is ineligible with no scope cap."
+      },
+      {
+        "source_id": "delivery_1670",
+        "detail": "ad_117 in California spent $979.77 on 2026-02-12."
+      },
+      {
+        "source_id": "outcome-report_3511",
+        "detail": "ad_117 (California): 165 confirmed retained_eligible_soundgear_clips_order."
+      },
+      {
+        "source_id": "secondary-report_1739",
+        "detail": "ad_117 (California): eligible_soundgear_clips_return_rate=7.62% (56/735)."
+      },
+      {
+        "source_id": "delivery_1671",
+        "detail": "ad_118 in California spent $979.77 on 2026-02-12."
+      },
+      {
+        "source_id": "outcome-report_3513",
+        "detail": "ad_118 (California): 77 confirmed retained_eligible_soundgear_clips_order."
+      },
+      {
+        "source_id": "secondary-report_1740",
+        "detail": "ad_118 (California): eligible_soundgear_clips_return_rate=8.24% (63/765)."
+      },
+      {
+        "source_id": "delivery_1672",
+        "detail": "ad_117 in California spent $979.77 on 2026-02-12."
+      },
+      {
+        "source_id": "outcome-report_3515",
+        "detail": "ad_117 (California): 66 confirmed retained_eligible_soundgear_clips_order."
+      }
+    ],
+    "rationale": "Fund ad_118 in California (scope_886) for $150 ($4.69/outcome, eligible_soundgear_clips_return_rate=6.0%). Excluded ad_117 (California): Scope is marked ineligible (eligible=0). Decision would change if pending cohorts settle with eligible_soundgear_clips_return_rate <= 10.0% and stronger cost_per_outcome than current funded options."
+  }
+}

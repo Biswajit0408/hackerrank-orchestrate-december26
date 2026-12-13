@@ -1,0 +1,193 @@
+{
+  "case_id": "case_385",
+  "total_latency_ms": 3.54,
+  "events": [
+    {
+      "agent": "StrategyAgent",
+      "tool": "parse_request_to_spec",
+      "args": {
+        "case_id": "case_385",
+        "as_of": "2026-10-15"
+      },
+      "result_summary": {
+        "objective": "cost_per_outcome",
+        "min_outcomes": 0
+      },
+      "model": "local-evidence-fallback",
+      "latency_ms": 0.26
+    },
+    {
+      "agent": "DataIntelligenceAgent",
+      "tool": "run_data_intelligence",
+      "args": {
+        "campaign_id": "campaign_21",
+        "as_of": "2026-10-15"
+      },
+      "result_summary": {
+        "scopes": 2,
+        "deliveries": 2,
+        "evidence_count": 11
+      },
+      "model": null,
+      "latency_ms": 2.56
+    },
+    {
+      "agent": "CreativeVisionAgent",
+      "tool": "run_creative_vision",
+      "args": {
+        "ads": [
+          "ad_97",
+          "ad_98"
+        ]
+      },
+      "result_summary": {
+        "recommendations": 0
+      },
+      "model": null,
+      "latency_ms": 0.3
+    },
+    {
+      "agent": "BudgetOptimizerAgent",
+      "tool": "run_budget_optimization",
+      "args": {
+        "revision": 0
+      },
+      "result_summary": {
+        "allocations": 1,
+        "unallocated": 65.0
+      },
+      "model": null,
+      "latency_ms": 0.1
+    },
+    {
+      "agent": "PerformanceScientistAgent",
+      "tool": "run_experiment_analysis",
+      "args": {
+        "deliveries": 2
+      },
+      "result_summary": {
+        "comparisons": 0
+      },
+      "model": null,
+      "latency_ms": 0.21
+    }
+  ],
+  "auditor_verdicts": [
+    {
+      "revision": 0,
+      "passed": true,
+      "issues": []
+    }
+  ],
+  "errors": [],
+  "final_output": {
+    "case_id": "case_385",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_98",
+        "scope": {
+          "scope_id": "scope_891"
+        },
+        "allocation_usd": 65.0
+      }
+    ],
+    "unallocated_budget_usd": 65.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_97",
+        "scope": {
+          "scope_id": "scope_890"
+        },
+        "spend_usd": 1435.56,
+        "qualifying_outcomes": 252,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.7,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 6.12,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_98",
+        "scope": {
+          "scope_id": "scope_891"
+        },
+        "spend_usd": 1435.56,
+        "qualifying_outcomes": 180,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.98,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 6.45,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "campaign_briefs/puma.md",
+        "detail": "Campaign brief for campaign_21 (PUMA · Turn early-access interest into a first PUMA app order)."
+      },
+      {
+        "source_id": "scope_890",
+        "detail": "Colorado (New PUMA app users who saved an item from the drop) is eligible with no scope cap."
+      },
+      {
+        "source_id": "scope_891",
+        "detail": "Texas (New PUMA app users who saved an item from the drop) is eligible with max_spend_usd=115.0."
+      },
+      {
+        "source_id": "delivery_1679",
+        "detail": "ad_97 in Colorado spent $1435.56 on 2026-07-22."
+      },
+      {
+        "source_id": "outcome-report_3530",
+        "detail": "ad_97 (Colorado): 252 confirmed fulfilled_first_app_order_from_new_install."
+      },
+      {
+        "source_id": "secondary-report_1748",
+        "detail": "ad_97 (Colorado): seven_day_uninstall_rate=6.12% (36/588)."
+      },
+      {
+        "source_id": "ad-limit_315",
+        "detail": "ad_97 cap=$0.0 (effective 2026-10-14): Updated operations approval for eligible first-order stock while drop is live. Availability is local and cannot be transferred."
+      },
+      {
+        "source_id": "delivery_1680",
+        "detail": "ad_98 in Texas spent $1435.56 on 2026-07-22."
+      },
+      {
+        "source_id": "outcome-report_3532",
+        "detail": "ad_98 (Texas): 180 confirmed fulfilled_first_app_order_from_new_install."
+      },
+      {
+        "source_id": "secondary-report_1749",
+        "detail": "ad_98 (Texas): seven_day_uninstall_rate=6.45% (48/744)."
+      },
+      {
+        "source_id": "ad-limit_317",
+        "detail": "ad_98 cap=$65.0 (effective 2026-10-14): Approved local backup capacity."
+      }
+    ],
+    "rationale": "Fund ad_98 in Texas (scope_891) for $65 ($7.98/outcome, seven_day_uninstall_rate=6.45%). Leave $65 unallocated due to scope/ad caps or pending/ineligible options. Excluded ad_97 (Colorado): Ad limit blocks spend ($0): Updated operations approval for eligible first-order stock while drop is live. Availability is local and cannot be transferred. Decision would change if pending cohorts settle with seven_day_uninstall_rate <= 10.0% and stronger cost_per_outcome than current funded options."
+  }
+}

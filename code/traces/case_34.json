@@ -1,0 +1,175 @@
+{
+  "case_id": "case_34",
+  "total_latency_ms": 10.31,
+  "events": [
+    {
+      "agent": "StrategyAgent",
+      "tool": "parse_request_to_spec",
+      "args": {
+        "case_id": "case_34",
+        "as_of": "2026-06-15"
+      },
+      "result_summary": {
+        "objective": "cost_per_outcome",
+        "min_outcomes": 0
+      },
+      "model": "local-evidence-fallback",
+      "latency_ms": 0.2
+    },
+    {
+      "agent": "DataIntelligenceAgent",
+      "tool": "run_data_intelligence",
+      "args": {
+        "campaign_id": "campaign_03",
+        "as_of": "2026-06-15"
+      },
+      "result_summary": {
+        "scopes": 1,
+        "deliveries": 1,
+        "evidence_count": 5
+      },
+      "model": null,
+      "latency_ms": 1.88
+    },
+    {
+      "agent": "CreativeVisionAgent",
+      "tool": "run_creative_vision",
+      "args": {
+        "ads": [
+          "ad_13"
+        ]
+      },
+      "result_summary": {
+        "recommendations": 1
+      },
+      "model": null,
+      "latency_ms": 7.72
+    },
+    {
+      "agent": "BudgetOptimizerAgent",
+      "tool": "run_budget_optimization",
+      "args": {
+        "revision": 0
+      },
+      "result_summary": {
+        "allocations": 0,
+        "unallocated": 0.0
+      },
+      "model": null,
+      "latency_ms": 0.06
+    },
+    {
+      "agent": "PerformanceScientistAgent",
+      "tool": "run_experiment_analysis",
+      "args": {
+        "deliveries": 1
+      },
+      "result_summary": {
+        "comparisons": 1
+      },
+      "model": null,
+      "latency_ms": 0.36
+    }
+  ],
+  "auditor_verdicts": [
+    {
+      "revision": 0,
+      "passed": true,
+      "issues": []
+    }
+  ],
+  "errors": [],
+  "final_output": {
+    "case_id": "case_34",
+    "allocations_json": [],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_125"
+        },
+        "spend_usd": 54.0,
+        "qualifying_outcomes": 9,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_13",
+        "element": "video opening",
+        "proposed_change": "Move the high-engagement segment (00:04–00:07, 29 CTA clicks) to the opening hook (00:00–00:03).",
+        "reference": "00:04–00:07",
+        "reason": "Segment 00:04–00:07 generated 29 CTA clicks vs 7 in the opening 00:00–00:03."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "current rollout creative",
+          "proposed single-edit variant"
+        ],
+        "varied": [
+          "single isolated creative element"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "offer",
+          "CTA",
+          "destination",
+          "audience_language (en-US)"
+        ],
+        "finding": null,
+        "decision_rule": "Switch if the variant improves cost_per_outcome over control while keeping seven_day_uninstall_rate <= 10.0% after both arms settle.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "campaign_briefs/starbucks.md",
+        "detail": "Campaign brief for campaign_03 (Starbucks · From ad click to first app order)."
+      },
+      {
+        "source_id": "scope_125",
+        "detail": "Seattle (new eligible iPhone customers) is eligible with max_spend_usd=0.0."
+      },
+      {
+        "source_id": "delivery_520",
+        "detail": "ad_13 in Seattle spent $54.00 on 2026-06-05."
+      },
+      {
+        "source_id": "outcome-report_1040",
+        "detail": "ad_13 (Seattle): 9 confirmed first_fulfilled_attributed_app_order."
+      },
+      {
+        "source_id": "secondary-report_581",
+        "detail": "ad_13 (Seattle): seven_day_uninstall_rate=7.14% (3/42)."
+      },
+      {
+        "source_id": "video-segment_473",
+        "detail": "Segment 00:04–00:07 had 29 CTA clicks (549 -> 301 playbacks)."
+      }
+    ],
+    "rationale": "Allocate $0 and leave $0 unallocated because no eligible guardrail-passing options.. Excluded ad_13 (Seattle): Scope max_spend_usd is 0. Decision would change if pending cohorts settle with seven_day_uninstall_rate <= 10.0% and stronger cost_per_outcome than current funded options."
+  }
+}

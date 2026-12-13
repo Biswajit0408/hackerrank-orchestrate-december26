@@ -1,0 +1,228 @@
+{
+  "case_id": "case_231",
+  "total_latency_ms": 4.22,
+  "events": [
+    {
+      "agent": "StrategyAgent",
+      "tool": "parse_request_to_spec",
+      "args": {
+        "case_id": "case_231",
+        "as_of": "2026-02-22"
+      },
+      "result_summary": {
+        "objective": "cost_per_outcome",
+        "min_outcomes": 0
+      },
+      "model": "local-evidence-fallback",
+      "latency_ms": 0.16
+    },
+    {
+      "agent": "DataIntelligenceAgent",
+      "tool": "run_data_intelligence",
+      "args": {
+        "campaign_id": "campaign_05",
+        "as_of": "2026-02-22"
+      },
+      "result_summary": {
+        "scopes": 2,
+        "deliveries": 3,
+        "evidence_count": 12
+      },
+      "model": null,
+      "latency_ms": 3.02
+    },
+    {
+      "agent": "CreativeVisionAgent",
+      "tool": "run_creative_vision",
+      "args": {
+        "ads": [
+          "ad_24",
+          "ad_25"
+        ]
+      },
+      "result_summary": {
+        "recommendations": 1
+      },
+      "model": null,
+      "latency_ms": 0.43
+    },
+    {
+      "agent": "BudgetOptimizerAgent",
+      "tool": "run_budget_optimization",
+      "args": {
+        "revision": 0
+      },
+      "result_summary": {
+        "allocations": 1,
+        "unallocated": 0.0
+      },
+      "model": null,
+      "latency_ms": 0.1
+    },
+    {
+      "agent": "PerformanceScientistAgent",
+      "tool": "run_experiment_analysis",
+      "args": {
+        "deliveries": 3
+      },
+      "result_summary": {
+        "comparisons": 0
+      },
+      "model": null,
+      "latency_ms": 0.36
+    }
+  ],
+  "auditor_verdicts": [
+    {
+      "revision": 0,
+      "passed": true,
+      "issues": []
+    }
+  ],
+  "errors": [],
+  "final_output": {
+    "case_id": "case_231",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_25",
+        "scope": {
+          "scope_id": "scope_438"
+        },
+        "allocation_usd": 140.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_24",
+        "scope": {
+          "scope_id": "scope_439"
+        },
+        "spend_usd": 313.98,
+        "qualifying_outcomes": 81,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.88,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 7.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_24",
+        "scope": {
+          "scope_id": "scope_438"
+        },
+        "spend_usd": 251.19,
+        "qualifying_outcomes": 63,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.99,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 9.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_25",
+        "scope": {
+          "scope_id": "scope_438"
+        },
+        "spend_usd": 251.19,
+        "qualifying_outcomes": 48,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.23,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 6.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_24",
+        "element": "creative copy and primary visual",
+        "proposed_change": "Keep the core offer and CTA ('Download') visible in the opening frame; test a clearer eligibility/qualification cue before the click.",
+        "reference": "ad_24",
+        "reason": "Grounded in local asset metadata and delivery performance."
+      }
+    ],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "campaign_briefs/postman.md",
+        "detail": "Campaign brief for campaign_05 (Postman · Get more platform engineering guide downloads)."
+      },
+      {
+        "source_id": "scope_438",
+        "detail": "United States (API owners who visited the governance guide page) is eligible with no scope cap."
+      },
+      {
+        "source_id": "scope_439",
+        "detail": "Canada (API owners who visited the governance guide page) is ineligible with no scope cap."
+      },
+      {
+        "source_id": "delivery_982",
+        "detail": "ad_24 in Canada spent $313.98 on 2025-08-18."
+      },
+      {
+        "source_id": "outcome-report_2014",
+        "detail": "ad_24 (Canada): 81 confirmed unique_confirmed_intended_guide_download."
+      },
+      {
+        "source_id": "secondary-report_1051",
+        "detail": "ad_24 (Canada): failed_guide_delivery_rate=7.0% (21/300)."
+      },
+      {
+        "source_id": "delivery_980",
+        "detail": "ad_24 in United States spent $251.19 on 2025-08-30."
+      },
+      {
+        "source_id": "outcome-report_2010",
+        "detail": "ad_24 (United States): 63 confirmed unique_confirmed_intended_guide_download."
+      },
+      {
+        "source_id": "secondary-report_1049",
+        "detail": "ad_24 (United States): failed_guide_delivery_rate=9.0% (18/200)."
+      },
+      {
+        "source_id": "delivery_981",
+        "detail": "ad_25 in United States spent $251.19 on 2025-08-30."
+      },
+      {
+        "source_id": "outcome-report_2012",
+        "detail": "ad_25 (United States): 48 confirmed unique_confirmed_intended_guide_download."
+      },
+      {
+        "source_id": "secondary-report_1050",
+        "detail": "ad_25 (United States): failed_guide_delivery_rate=6.0% (12/200)."
+      }
+    ],
+    "rationale": "Fund ad_25 in United States (scope_438) for $140 ($5.23/outcome, failed_guide_delivery_rate=6.0%). Excluded ad_24 (Canada): Scope is marked ineligible (eligible=0). Decision would change if pending cohorts settle with failed_guide_delivery_rate <= 8.0% and stronger cost_per_outcome than current funded options."
+  }
+}

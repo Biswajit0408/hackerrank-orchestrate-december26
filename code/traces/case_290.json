@@ -1,0 +1,193 @@
+{
+  "case_id": "case_290",
+  "total_latency_ms": 15.94,
+  "events": [
+    {
+      "agent": "StrategyAgent",
+      "tool": "parse_request_to_spec",
+      "args": {
+        "case_id": "case_290",
+        "as_of": "2026-05-06"
+      },
+      "result_summary": {
+        "objective": "cost_per_outcome",
+        "min_outcomes": 0
+      },
+      "model": "local-evidence-fallback",
+      "latency_ms": 0.16
+    },
+    {
+      "agent": "DataIntelligenceAgent",
+      "tool": "run_data_intelligence",
+      "args": {
+        "campaign_id": "campaign_27",
+        "as_of": "2026-05-06"
+      },
+      "result_summary": {
+        "scopes": 2,
+        "deliveries": 2,
+        "evidence_count": 11
+      },
+      "model": null,
+      "latency_ms": 3.25
+    },
+    {
+      "agent": "CreativeVisionAgent",
+      "tool": "run_creative_vision",
+      "args": {
+        "ads": [
+          "ad_127",
+          "ad_128"
+        ]
+      },
+      "result_summary": {
+        "recommendations": 0
+      },
+      "model": null,
+      "latency_ms": 11.89
+    },
+    {
+      "agent": "BudgetOptimizerAgent",
+      "tool": "run_budget_optimization",
+      "args": {
+        "revision": 0
+      },
+      "result_summary": {
+        "allocations": 1,
+        "unallocated": 80.0
+      },
+      "model": null,
+      "latency_ms": 0.1
+    },
+    {
+      "agent": "PerformanceScientistAgent",
+      "tool": "run_experiment_analysis",
+      "args": {
+        "deliveries": 2
+      },
+      "result_summary": {
+        "comparisons": 0
+      },
+      "model": null,
+      "latency_ms": 0.37
+    }
+  ],
+  "auditor_verdicts": [
+    {
+      "revision": 0,
+      "passed": true,
+      "issues": []
+    }
+  ],
+  "errors": [],
+  "final_output": {
+    "case_id": "case_290",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_128",
+        "scope": {
+          "scope_id": "scope_825"
+        },
+        "allocation_usd": 80.0
+      }
+    ],
+    "unallocated_budget_usd": 80.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_824"
+        },
+        "spend_usd": 1167.48,
+        "qualifying_outcomes": 216,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.41,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 6.38,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_128",
+        "scope": {
+          "scope_id": "scope_825"
+        },
+        "spend_usd": 1167.48,
+        "qualifying_outcomes": 162,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.21,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 7.59,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "campaign_briefs/hersheys.md",
+        "detail": "Campaign brief for campaign_27 (Hershey’s · Sell the new HERSHEY’S Creme Bars)."
+      },
+      {
+        "source_id": "scope_824",
+        "detail": "Northeast (Shoppers browsing both featured Creme Bar flavors) is eligible with max_spend_usd=160.0."
+      },
+      {
+        "source_id": "scope_825",
+        "detail": "Midwest (Shoppers browsing both featured Creme Bar flavors) is eligible with max_spend_usd=160.0."
+      },
+      {
+        "source_id": "delivery_1582",
+        "detail": "ad_127 in Northeast spent $1167.48 on 2026-04-20."
+      },
+      {
+        "source_id": "outcome-report_3329",
+        "detail": "ad_127 (Northeast): 216 confirmed retained_order_with_featured_creme_bar."
+      },
+      {
+        "source_id": "secondary-report_1651",
+        "detail": "ad_127 (Northeast): featured_bar_substitution_rate=6.38% (27/423)."
+      },
+      {
+        "source_id": "ad-limit_253",
+        "detail": "ad_127 cap=$0.0 (effective 2026-05-05): Updated operations approval for participating retailer stock for featured flavors. Availability is local and cannot be transferred."
+      },
+      {
+        "source_id": "delivery_1583",
+        "detail": "ad_128 in Midwest spent $1167.48 on 2026-04-20."
+      },
+      {
+        "source_id": "outcome-report_3331",
+        "detail": "ad_128 (Midwest): 162 confirmed retained_order_with_featured_creme_bar."
+      },
+      {
+        "source_id": "secondary-report_1652",
+        "detail": "ad_128 (Midwest): featured_bar_substitution_rate=7.59% (88/1160)."
+      },
+      {
+        "source_id": "ad-limit_255",
+        "detail": "ad_128 cap=$80.0 (effective 2026-05-05): Approved local backup capacity."
+      }
+    ],
+    "rationale": "Fund ad_128 in Midwest (scope_825) for $80 ($7.21/outcome, featured_bar_substitution_rate=7.59%). Leave $80 unallocated due to scope/ad caps or pending/ineligible options. Excluded ad_127 (Northeast): Ad limit blocks spend ($0): Updated operations approval for participating retailer stock for featured flavors. Availability is local and cannot be transferred. Decision would change if pending cohorts settle with featured_bar_substitution_rate <= 10.0% and stronger cost_per_outcome than current funded options."
+  }
+}

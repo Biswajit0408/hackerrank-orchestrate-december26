@@ -1,0 +1,275 @@
+{
+  "case_id": "case_196",
+  "total_latency_ms": 28.56,
+  "events": [
+    {
+      "agent": "StrategyAgent",
+      "tool": "parse_request_to_spec",
+      "args": {
+        "case_id": "case_196",
+        "as_of": "2026-07-04"
+      },
+      "result_summary": {
+        "objective": "cost_per_outcome",
+        "min_outcomes": 0
+      },
+      "model": "local-evidence-fallback",
+      "latency_ms": 0.17
+    },
+    {
+      "agent": "DataIntelligenceAgent",
+      "tool": "run_data_intelligence",
+      "args": {
+        "campaign_id": "campaign_18",
+        "as_of": "2026-07-04"
+      },
+      "result_summary": {
+        "scopes": 2,
+        "deliveries": 3,
+        "evidence_count": 12
+      },
+      "model": null,
+      "latency_ms": 3.13
+    },
+    {
+      "agent": "CreativeVisionAgent",
+      "tool": "run_creative_vision",
+      "args": {
+        "ads": [
+          "ad_170",
+          "ad_81",
+          "ad_82"
+        ]
+      },
+      "result_summary": {
+        "recommendations": 1
+      },
+      "model": null,
+      "latency_ms": 23.55
+    },
+    {
+      "agent": "BudgetOptimizerAgent",
+      "tool": "run_budget_optimization",
+      "args": {
+        "revision": 0
+      },
+      "result_summary": {
+        "allocations": 1,
+        "unallocated": 0.0
+      },
+      "model": null,
+      "latency_ms": 0.1
+    },
+    {
+      "agent": "PerformanceScientistAgent",
+      "tool": "run_experiment_analysis",
+      "args": {
+        "deliveries": 3
+      },
+      "result_summary": {
+        "comparisons": 2
+      },
+      "model": null,
+      "latency_ms": 1.5
+    }
+  ],
+  "auditor_verdicts": [
+    {
+      "revision": 0,
+      "passed": true,
+      "issues": []
+    }
+  ],
+  "errors": [],
+  "final_output": {
+    "case_id": "case_196",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_170",
+        "scope": {
+          "scope_id": "scope_198"
+        },
+        "allocation_usd": 160.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_81",
+        "scope": {
+          "scope_id": "scope_198"
+        },
+        "spend_usd": 673.5,
+        "qualifying_outcomes": 78,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.63,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 8.85,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_170",
+        "scope": {
+          "scope_id": "scope_198"
+        },
+        "spend_usd": 673.5,
+        "qualifying_outcomes": 132,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.1,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 9.09,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_82",
+        "scope": {
+          "scope_id": "scope_199"
+        },
+        "spend_usd": 572.52,
+        "qualifying_outcomes": 162,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.53,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 9.17,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_170",
+        "element": "creative copy and primary visual",
+        "proposed_change": "Keep the core offer and CTA ('Shop Now') visible in the opening frame; test a clearer eligibility/qualification cue before the click.",
+        "reference": "ad_170",
+        "reason": "Grounded in local asset metadata and delivery performance."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_196",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "This is the Amazon treatment in Atlanta. The caption opens with “Check grocery delivery for your ZIP code before building a basket.” The button reads “Shop Now”. Added an opening l"
+        ],
+        "held_fixed": [
+          "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The Amazon control ran on Ins"
+        ],
+        "finding": "arm_01 (ad_81, delivery_631): 78 outcomes, $8.63/outcome, substitution_rate=8.85% (PASS) | arm_02 (ad_170, delivery_632): 132 outcomes, $5.10/outcome, substitution_rate=9.09% (PASS)",
+        "decision_rule": null,
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "current rollout creative",
+          "proposed single-edit variant"
+        ],
+        "varied": [
+          "single isolated creative element"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "offer",
+          "CTA",
+          "destination",
+          "audience_language (en-US)"
+        ],
+        "finding": null,
+        "decision_rule": "Switch if the variant improves cost_per_outcome over control while keeping substitution_rate <= 10.0% after both arms settle.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "campaign_briefs/amazon.md",
+        "detail": "Campaign brief for campaign_18 (Amazon · Win the first Amazon Grocery basket)."
+      },
+      {
+        "source_id": "scope_198",
+        "detail": "Atlanta (New Amazon Grocery customers checking ZIP-code delivery) is eligible with max_spend_usd=160.0."
+      },
+      {
+        "source_id": "scope_199",
+        "detail": "Chicago (New Amazon Grocery customers checking ZIP-code delivery) is ineligible with no scope cap."
+      },
+      {
+        "source_id": "delivery_631",
+        "detail": "ad_81 in Atlanta spent $673.50 on 2026-06-19."
+      },
+      {
+        "source_id": "outcome-report_1318",
+        "detail": "ad_81 (Atlanta): 78 confirmed fulfilled_eligible_first_grocery_order."
+      },
+      {
+        "source_id": "secondary-report_724",
+        "detail": "ad_81 (Atlanta): substitution_rate=8.85% (60/678)."
+      },
+      {
+        "source_id": "delivery_632",
+        "detail": "ad_170 in Atlanta spent $673.50 on 2026-06-19."
+      },
+      {
+        "source_id": "outcome-report_1320",
+        "detail": "ad_170 (Atlanta): 132 confirmed fulfilled_eligible_first_grocery_order."
+      },
+      {
+        "source_id": "secondary-report_725",
+        "detail": "ad_170 (Atlanta): substitution_rate=9.09% (48/528)."
+      },
+      {
+        "source_id": "delivery_633",
+        "detail": "ad_82 in Chicago spent $572.52 on 2026-06-19."
+      },
+      {
+        "source_id": "outcome-report_1322",
+        "detail": "ad_82 (Chicago): 162 confirmed fulfilled_eligible_first_grocery_order."
+      },
+      {
+        "source_id": "secondary-report_726",
+        "detail": "ad_82 (Chicago): substitution_rate=9.17% (66/720)."
+      }
+    ],
+    "rationale": "Fund ad_170 in Atlanta (scope_198) for $160 ($5.10/outcome, substitution_rate=9.09%). Excluded ad_82 (Chicago): Scope is marked ineligible (eligible=0). Decision would change if pending cohorts settle with substitution_rate <= 10.0% and stronger cost_per_outcome than current funded options."
+  }
+}

@@ -1,0 +1,220 @@
+{
+  "case_id": "case_155",
+  "total_latency_ms": 12.44,
+  "events": [
+    {
+      "agent": "StrategyAgent",
+      "tool": "parse_request_to_spec",
+      "args": {
+        "case_id": "case_155",
+        "as_of": "2026-06-19"
+      },
+      "result_summary": {
+        "objective": "net_value",
+        "min_outcomes": 0
+      },
+      "model": "local-evidence-fallback",
+      "latency_ms": 0.18
+    },
+    {
+      "agent": "DataIntelligenceAgent",
+      "tool": "run_data_intelligence",
+      "args": {
+        "campaign_id": "campaign_26",
+        "as_of": "2026-06-19"
+      },
+      "result_summary": {
+        "scopes": 2,
+        "deliveries": 3,
+        "evidence_count": 12
+      },
+      "model": null,
+      "latency_ms": 3.84
+    },
+    {
+      "agent": "CreativeVisionAgent",
+      "tool": "run_creative_vision",
+      "args": {
+        "ads": [
+          "ad_123",
+          "ad_124"
+        ]
+      },
+      "result_summary": {
+        "recommendations": 0
+      },
+      "model": null,
+      "latency_ms": 7.61
+    },
+    {
+      "agent": "BudgetOptimizerAgent",
+      "tool": "run_budget_optimization",
+      "args": {
+        "revision": 0
+      },
+      "result_summary": {
+        "allocations": 1,
+        "unallocated": 0.0
+      },
+      "model": null,
+      "latency_ms": 0.14
+    },
+    {
+      "agent": "PerformanceScientistAgent",
+      "tool": "run_experiment_analysis",
+      "args": {
+        "deliveries": 3
+      },
+      "result_summary": {
+        "comparisons": 0
+      },
+      "model": null,
+      "latency_ms": 0.48
+    }
+  ],
+  "auditor_verdicts": [
+    {
+      "revision": 0,
+      "passed": true,
+      "issues": []
+    }
+  ],
+  "errors": [],
+  "final_output": {
+    "case_id": "case_155",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_398"
+        },
+        "allocation_usd": 155.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_398"
+        },
+        "spend_usd": 856.88,
+        "qualifying_outcomes": 160,
+        "primary": {
+          "name": "net_value",
+          "value": 1021.0,
+          "unit": "USD",
+          "status": "projected"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 5.74,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_398"
+        },
+        "spend_usd": 856.88,
+        "qualifying_outcomes": 112,
+        "primary": {
+          "name": "net_value",
+          "value": 685.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 6.32,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_399"
+        },
+        "spend_usd": 856.88,
+        "qualifying_outcomes": 200,
+        "primary": {
+          "name": "net_value",
+          "value": 1357.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 5.47,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "campaign_briefs/bose.md",
+        "detail": "Campaign brief for campaign_26 (Bose · Sell the Bose Coastal Collection before it sells out)."
+      },
+      {
+        "source_id": "scope_398",
+        "detail": "New York (Audio shoppers comparing available Coastal Collection colors) is eligible with max_spend_usd=155.0."
+      },
+      {
+        "source_id": "scope_399",
+        "detail": "Osaka (Audio shoppers comparing available Coastal Collection colors) is ineligible with no scope cap."
+      },
+      {
+        "source_id": "delivery_920",
+        "detail": "ad_123 in New York spent $856.88 on 2026-06-05."
+      },
+      {
+        "source_id": "outcome-report_1872",
+        "detail": "ad_123 (New York): 160 confirmed retained_eligible_coastal_collection_order."
+      },
+      {
+        "source_id": "secondary-report_989",
+        "detail": "ad_123 (New York): coastal_collection_return_rate=5.74% (28/488)."
+      },
+      {
+        "source_id": "delivery_921",
+        "detail": "ad_124 in New York spent $856.88 on 2026-06-05."
+      },
+      {
+        "source_id": "outcome-report_1874",
+        "detail": "ad_124 (New York): 112 confirmed retained_eligible_coastal_collection_order."
+      },
+      {
+        "source_id": "secondary-report_990",
+        "detail": "ad_124 (New York): coastal_collection_return_rate=6.32% (12/190)."
+      },
+      {
+        "source_id": "delivery_922",
+        "detail": "ad_123 in Osaka spent $856.88 on 2026-06-05."
+      },
+      {
+        "source_id": "outcome-report_1877",
+        "detail": "ad_123 (Osaka): 200 confirmed retained_eligible_coastal_collection_order."
+      },
+      {
+        "source_id": "secondary-report_991",
+        "detail": "ad_123 (Osaka): coastal_collection_return_rate=5.47% (21/384)."
+      }
+    ],
+    "rationale": "Fund ad_123 in New York (scope_398) for $155 ($5.36/outcome, coastal_collection_return_rate=5.74%). Excluded ad_123 (Osaka): Scope is marked ineligible (eligible=0). Decision would change if pending cohorts settle with coastal_collection_return_rate <= 8.0% and stronger net_value than current funded options."
+  }
+}

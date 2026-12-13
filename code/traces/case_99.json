@@ -1,0 +1,251 @@
+{
+  "case_id": "case_99",
+  "total_latency_ms": 20.1,
+  "events": [
+    {
+      "agent": "StrategyAgent",
+      "tool": "parse_request_to_spec",
+      "args": {
+        "case_id": "case_99",
+        "as_of": "2026-12-20"
+      },
+      "result_summary": {
+        "objective": "cost_per_outcome",
+        "min_outcomes": 0
+      },
+      "model": "local-evidence-fallback",
+      "latency_ms": 0.13
+    },
+    {
+      "agent": "DataIntelligenceAgent",
+      "tool": "run_data_intelligence",
+      "args": {
+        "campaign_id": "campaign_15",
+        "as_of": "2026-12-20"
+      },
+      "result_summary": {
+        "scopes": 3,
+        "deliveries": 4,
+        "evidence_count": 14
+      },
+      "model": null,
+      "latency_ms": 3.51
+    },
+    {
+      "agent": "CreativeVisionAgent",
+      "tool": "run_creative_vision",
+      "args": {
+        "ads": [
+          "ad_67",
+          "ad_68"
+        ]
+      },
+      "result_summary": {
+        "recommendations": 1
+      },
+      "model": null,
+      "latency_ms": 15.86
+    },
+    {
+      "agent": "BudgetOptimizerAgent",
+      "tool": "run_budget_optimization",
+      "args": {
+        "revision": 0
+      },
+      "result_summary": {
+        "allocations": 1,
+        "unallocated": 0.0
+      },
+      "model": null,
+      "latency_ms": 0.11
+    },
+    {
+      "agent": "PerformanceScientistAgent",
+      "tool": "run_experiment_analysis",
+      "args": {
+        "deliveries": 4
+      },
+      "result_summary": {
+        "comparisons": 0
+      },
+      "model": null,
+      "latency_ms": 0.37
+    }
+  ],
+  "auditor_verdicts": [
+    {
+      "revision": 0,
+      "passed": true,
+      "issues": []
+    }
+  ],
+  "errors": [],
+  "final_output": {
+    "case_id": "case_99",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_1111"
+        },
+        "allocation_usd": 145.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_68",
+        "scope": {
+          "scope_id": "scope_1112"
+        },
+        "spend_usd": 1656.62,
+        "qualifying_outcomes": 392,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.23,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 5.38,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_1110"
+        },
+        "spend_usd": 1328.46,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "unavailable"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": null,
+          "unit": "percent",
+          "status": "unavailable",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": null
+        }
+      },
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_1111"
+        },
+        "spend_usd": 1406.72,
+        "qualifying_outcomes": 252,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.58,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 4.44,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_68",
+        "scope": {
+          "scope_id": "scope_1111"
+        },
+        "spend_usd": 1406.72,
+        "qualifying_outcomes": 196,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.18,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 6.38,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_67",
+        "element": "opening hook and value proposition",
+        "proposed_change": "Test adapting the peer creative cue from Red Bull (ad_67: \"Getting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.\") for this campaign's audience.",
+        "reference": "ad_67 (Red Bull)",
+        "reason": "Inspired by reference extract delivery_2004."
+      }
+    ],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "campaign_briefs/red-bull.md",
+        "detail": "Campaign brief for campaign_15 (Red Bull · Get Red Bull into the festive shop)."
+      },
+      {
+        "source_id": "scope_1110",
+        "detail": "Greater London (Hosts checking multipack stock at participating retailers) is ineligible with no scope cap."
+      },
+      {
+        "source_id": "scope_1111",
+        "detail": "Greater London (Hosts checking multipack stock at participating retailers) is eligible with max_spend_usd=145.0."
+      },
+      {
+        "source_id": "scope_1112",
+        "detail": "West Midlands (Hosts checking multipack stock at participating retailers) is ineligible with no scope cap."
+      },
+      {
+        "source_id": "delivery_2003",
+        "detail": "ad_68 in West Midlands spent $1656.62 on 2026-11-11."
+      },
+      {
+        "source_id": "outcome-report_4208",
+        "detail": "ad_68 (West Midlands): 392 confirmed fulfilled_featured_multipack_order."
+      },
+      {
+        "source_id": "secondary-report_2067",
+        "detail": "ad_68 (West Midlands): stock_related_cancellation_rate=5.38% (60/1116)."
+      },
+      {
+        "source_id": "delivery_2004",
+        "detail": "ad_67 in Greater London spent $1328.46 on 2026-11-18."
+      },
+      {
+        "source_id": "delivery_2001",
+        "detail": "ad_67 in Greater London spent $1406.72 on 2026-12-09."
+      },
+      {
+        "source_id": "outcome-report_4204",
+        "detail": "ad_67 (Greater London): 252 confirmed fulfilled_featured_multipack_order."
+      },
+      {
+        "source_id": "secondary-report_2065",
+        "detail": "ad_67 (Greater London): stock_related_cancellation_rate=4.44% (28/630)."
+      },
+      {
+        "source_id": "delivery_2002",
+        "detail": "ad_68 in Greater London spent $1406.72 on 2026-12-09."
+      }
+    ],
+    "rationale": "Fund ad_67 in Greater London (scope_1111) for $145 ($5.58/outcome, stock_related_cancellation_rate=4.44%). Excluded ad_68 (West Midlands): Scope is marked ineligible (eligible=0). Decision would change if pending cohorts settle with stock_related_cancellation_rate <= 8.0% and stronger cost_per_outcome than current funded options."
+  }
+}

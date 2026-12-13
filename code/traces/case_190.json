@@ -1,0 +1,277 @@
+{
+  "case_id": "case_190",
+  "total_latency_ms": 4.66,
+  "events": [
+    {
+      "agent": "StrategyAgent",
+      "tool": "parse_request_to_spec",
+      "args": {
+        "case_id": "case_190",
+        "as_of": "2026-07-26"
+      },
+      "result_summary": {
+        "objective": "cost_per_outcome",
+        "min_outcomes": 0
+      },
+      "model": "local-evidence-fallback",
+      "latency_ms": 0.19
+    },
+    {
+      "agent": "DataIntelligenceAgent",
+      "tool": "run_data_intelligence",
+      "args": {
+        "campaign_id": "campaign_22",
+        "as_of": "2026-07-26"
+      },
+      "result_summary": {
+        "scopes": 3,
+        "deliveries": 4,
+        "evidence_count": 14
+      },
+      "model": null,
+      "latency_ms": 3.67
+    },
+    {
+      "agent": "CreativeVisionAgent",
+      "tool": "run_creative_vision",
+      "args": {
+        "ads": [
+          "ad_101",
+          "ad_102"
+        ]
+      },
+      "result_summary": {
+        "recommendations": 1
+      },
+      "model": null,
+      "latency_ms": 0.35
+    },
+    {
+      "agent": "BudgetOptimizerAgent",
+      "tool": "run_budget_optimization",
+      "args": {
+        "revision": 0
+      },
+      "result_summary": {
+        "allocations": 1,
+        "unallocated": 0.0
+      },
+      "model": null,
+      "latency_ms": 0.1
+    },
+    {
+      "agent": "PerformanceScientistAgent",
+      "tool": "run_experiment_analysis",
+      "args": {
+        "deliveries": 4
+      },
+      "result_summary": {
+        "comparisons": 1
+      },
+      "model": null,
+      "latency_ms": 0.25
+    }
+  ],
+  "auditor_verdicts": [
+    {
+      "revision": 0,
+      "passed": true,
+      "issues": []
+    }
+  ],
+  "errors": [],
+  "final_output": {
+    "case_id": "case_190",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_1159"
+        },
+        "allocation_usd": 135.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_1160"
+        },
+        "spend_usd": 774.72,
+        "qualifying_outcomes": 232,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.34,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 5.05,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_1158"
+        },
+        "spend_usd": 621.28,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "unavailable"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": null,
+          "unit": "percent",
+          "status": "unavailable",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": null
+        }
+      },
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_1159"
+        },
+        "spend_usd": 657.76,
+        "qualifying_outcomes": 152,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.33,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 4.35,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_1159"
+        },
+        "spend_usd": 657.76,
+        "qualifying_outcomes": 120,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.48,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 5.56,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_101",
+        "element": "opening hook and value proposition",
+        "proposed_change": "Test adapting the peer creative cue from CHAGEE (ad_102: \"Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.\") for this campaign's audience.",
+        "reference": "ad_102 (CHAGEE)",
+        "reason": "Inspired by reference extract delivery_2071."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "current rollout creative",
+          "proposed single-edit variant"
+        ],
+        "varied": [
+          "single isolated creative element"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "offer",
+          "CTA",
+          "destination",
+          "audience_language (en-US)"
+        ],
+        "finding": null,
+        "decision_rule": "Switch if the variant improves cost_per_outcome over control while keeping paid_pickup_cancellation_rate <= 8.0% after both arms settle.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "campaign_briefs/chagee.md",
+        "detail": "Campaign brief for campaign_22 (CHAGEE · Sell the new tiramisu teas)."
+      },
+      {
+        "source_id": "scope_1158",
+        "detail": "Los Angeles (Customers choosing between the oolong and matcha pickup drinks) is ineligible with no scope cap."
+      },
+      {
+        "source_id": "scope_1159",
+        "detail": "Los Angeles (Customers choosing between the oolong and matcha pickup drinks) is eligible with max_spend_usd=135.0."
+      },
+      {
+        "source_id": "scope_1160",
+        "detail": "Orange County (Customers choosing between the oolong and matcha pickup drinks) is ineligible with no scope cap."
+      },
+      {
+        "source_id": "delivery_2070",
+        "detail": "ad_101 in Orange County spent $774.72 on 2026-06-17."
+      },
+      {
+        "source_id": "outcome-report_4350",
+        "detail": "ad_101 (Orange County): 232 confirmed fulfilled_paid_featured_tiramisu_drink_order."
+      },
+      {
+        "source_id": "secondary-report_2124",
+        "detail": "ad_101 (Orange County): paid_pickup_cancellation_rate=5.05% (25/495)."
+      },
+      {
+        "source_id": "delivery_2071",
+        "detail": "ad_102 in Los Angeles spent $621.28 on 2026-06-24."
+      },
+      {
+        "source_id": "delivery_2068",
+        "detail": "ad_102 in Los Angeles spent $657.76 on 2026-07-15."
+      },
+      {
+        "source_id": "outcome-report_4346",
+        "detail": "ad_102 (Los Angeles): 152 confirmed fulfilled_paid_featured_tiramisu_drink_order."
+      },
+      {
+        "source_id": "secondary-report_2122",
+        "detail": "ad_102 (Los Angeles): paid_pickup_cancellation_rate=4.35% (10/230)."
+      },
+      {
+        "source_id": "delivery_2069",
+        "detail": "ad_101 in Los Angeles spent $657.76 on 2026-07-15."
+      }
+    ],
+    "rationale": "Fund ad_102 in Los Angeles (scope_1159) for $135 ($4.33/outcome, paid_pickup_cancellation_rate=4.35%). Excluded ad_101 (Orange County): Scope is marked ineligible (eligible=0). Decision would change if pending cohorts settle with paid_pickup_cancellation_rate <= 8.0% and stronger cost_per_outcome than current funded options."
+  }
+}

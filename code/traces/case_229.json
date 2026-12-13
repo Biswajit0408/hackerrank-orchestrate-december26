@@ -1,0 +1,254 @@
+{
+  "case_id": "case_229",
+  "total_latency_ms": 22.84,
+  "events": [
+    {
+      "agent": "StrategyAgent",
+      "tool": "parse_request_to_spec",
+      "args": {
+        "case_id": "case_229",
+        "as_of": "2026-12-13"
+      },
+      "result_summary": {
+        "objective": "cost_per_outcome",
+        "min_outcomes": 0
+      },
+      "model": "local-evidence-fallback",
+      "latency_ms": 0.21
+    },
+    {
+      "agent": "DataIntelligenceAgent",
+      "tool": "run_data_intelligence",
+      "args": {
+        "campaign_id": "campaign_04",
+        "as_of": "2026-12-13"
+      },
+      "result_summary": {
+        "scopes": 2,
+        "deliveries": 3,
+        "evidence_count": 13
+      },
+      "model": null,
+      "latency_ms": 5.11
+    },
+    {
+      "agent": "CreativeVisionAgent",
+      "tool": "run_creative_vision",
+      "args": {
+        "ads": [
+          "ad_21",
+          "ad_23"
+        ]
+      },
+      "result_summary": {
+        "recommendations": 1
+      },
+      "model": null,
+      "latency_ms": 16.66
+    },
+    {
+      "agent": "BudgetOptimizerAgent",
+      "tool": "run_budget_optimization",
+      "args": {
+        "revision": 0
+      },
+      "result_summary": {
+        "allocations": 1,
+        "unallocated": 0.0
+      },
+      "model": null,
+      "latency_ms": 0.11
+    },
+    {
+      "agent": "PerformanceScientistAgent",
+      "tool": "run_experiment_analysis",
+      "args": {
+        "deliveries": 3
+      },
+      "result_summary": {
+        "comparisons": 1
+      },
+      "model": null,
+      "latency_ms": 0.58
+    }
+  ],
+  "auditor_verdicts": [
+    {
+      "revision": 0,
+      "passed": true,
+      "issues": []
+    }
+  ],
+  "errors": [],
+  "final_output": {
+    "case_id": "case_229",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_1177"
+        },
+        "allocation_usd": 135.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_1178"
+        },
+        "spend_usd": 1190.97,
+        "qualifying_outcomes": 216,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.51,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 5.26,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_1177"
+        },
+        "spend_usd": 1011.24,
+        "qualifying_outcomes": 126,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.03,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 4.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_1177"
+        },
+        "spend_usd": 1011.24,
+        "qualifying_outcomes": 90,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 11.24,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 5.77,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_21",
+        "element": "opening hook and value proposition",
+        "proposed_change": "Test adapting the peer creative cue from Lindt (ad_20: \"🎁🍫 Find something they'll love this Christmas. Wrapped, ready and delivered straight to their door. Gifts they'll actually love Beautifully \") for this campaign's audience.",
+        "reference": "ad_20 (Lindt)",
+        "reason": "Inspired by reference extract delivery_2096."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "current rollout creative",
+          "proposed single-edit variant"
+        ],
+        "varied": [
+          "single isolated creative element"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "offer",
+          "CTA",
+          "destination",
+          "audience_language (en-GB)"
+        ],
+        "finding": null,
+        "decision_rule": "Switch if the variant improves cost_per_outcome over control while keeping rejected_eligible_area_claim_rate <= 8.0% after both arms settle.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "campaign_briefs/cadbury.md",
+        "detail": "Campaign brief for campaign_04 (Cadbury · Secret Santa Postal Service)."
+      },
+      {
+        "source_id": "scope_1177",
+        "detail": "Greater London (Christmas gift shoppers checking how to claim a bar) is eligible with max_spend_usd=135.0."
+      },
+      {
+        "source_id": "scope_1178",
+        "detail": "West Midlands (Christmas gift shoppers checking how to claim a bar) is ineligible with no scope cap."
+      },
+      {
+        "source_id": "delivery_2095",
+        "detail": "ad_23 in West Midlands spent $1190.97 on 2026-11-04."
+      },
+      {
+        "source_id": "outcome-report_4401",
+        "detail": "ad_23 (West Midlands): 216 confirmed confirmed_eligible_gift_claim."
+      },
+      {
+        "source_id": "secondary-report_2145",
+        "detail": "ad_23 (West Midlands): rejected_eligible_area_claim_rate=5.26% (54/1026)."
+      },
+      {
+        "source_id": "delivery_2093",
+        "detail": "ad_21 in Greater London spent $1011.24 on 2026-12-02."
+      },
+      {
+        "source_id": "outcome-report_4397",
+        "detail": "ad_21 (Greater London): 126 confirmed confirmed_eligible_gift_claim."
+      },
+      {
+        "source_id": "secondary-report_2143",
+        "detail": "ad_21 (Greater London): rejected_eligible_area_claim_rate=4.0% (16/400)."
+      },
+      {
+        "source_id": "delivery_2094",
+        "detail": "ad_23 in Greater London spent $1011.24 on 2026-12-02."
+      },
+      {
+        "source_id": "outcome-report_4399",
+        "detail": "ad_23 (Greater London): 90 confirmed confirmed_eligible_gift_claim."
+      },
+      {
+        "source_id": "secondary-report_2144",
+        "detail": "ad_23 (Greater London): rejected_eligible_area_claim_rate=5.77% (27/468)."
+      }
+    ],
+    "rationale": "Fund ad_21 in Greater London (scope_1177) for $135 ($8.03/outcome, rejected_eligible_area_claim_rate=4.0%). Excluded ad_23 (West Midlands): Scope is marked ineligible (eligible=0). Decision would change if pending cohorts settle with rejected_eligible_area_claim_rate <= 8.0% and stronger cost_per_outcome than current funded options."
+  }
+}

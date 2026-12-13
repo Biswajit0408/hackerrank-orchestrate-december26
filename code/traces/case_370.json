@@ -1,0 +1,193 @@
+{
+  "case_id": "case_370",
+  "total_latency_ms": 15.07,
+  "events": [
+    {
+      "agent": "StrategyAgent",
+      "tool": "parse_request_to_spec",
+      "args": {
+        "case_id": "case_370",
+        "as_of": "2026-03-25"
+      },
+      "result_summary": {
+        "objective": "cost_per_outcome",
+        "min_outcomes": 0
+      },
+      "model": "local-evidence-fallback",
+      "latency_ms": 0.16
+    },
+    {
+      "agent": "DataIntelligenceAgent",
+      "tool": "run_data_intelligence",
+      "args": {
+        "campaign_id": "campaign_09",
+        "as_of": "2026-03-25"
+      },
+      "result_summary": {
+        "scopes": 2,
+        "deliveries": 2,
+        "evidence_count": 11
+      },
+      "model": null,
+      "latency_ms": 2.38
+    },
+    {
+      "agent": "CreativeVisionAgent",
+      "tool": "run_creative_vision",
+      "args": {
+        "ads": [
+          "ad_41",
+          "ad_42"
+        ]
+      },
+      "result_summary": {
+        "recommendations": 0
+      },
+      "model": null,
+      "latency_ms": 11.78
+    },
+    {
+      "agent": "BudgetOptimizerAgent",
+      "tool": "run_budget_optimization",
+      "args": {
+        "revision": 0
+      },
+      "result_summary": {
+        "allocations": 1,
+        "unallocated": 80.0
+      },
+      "model": null,
+      "latency_ms": 0.14
+    },
+    {
+      "agent": "PerformanceScientistAgent",
+      "tool": "run_experiment_analysis",
+      "args": {
+        "deliveries": 2
+      },
+      "result_summary": {
+        "comparisons": 0
+      },
+      "model": null,
+      "latency_ms": 0.45
+    }
+  ],
+  "auditor_verdicts": [
+    {
+      "revision": 0,
+      "passed": true,
+      "issues": []
+    }
+  ],
+  "errors": [],
+  "final_output": {
+    "case_id": "case_370",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_884"
+        },
+        "allocation_usd": 80.0
+      }
+    ],
+    "unallocated_budget_usd": 80.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_883"
+        },
+        "spend_usd": 679.84,
+        "qualifying_outcomes": 168,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.05,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 7.94,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_884"
+        },
+        "spend_usd": 679.84,
+        "qualifying_outcomes": 120,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.67,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 4.88,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "campaign_briefs/samsung.md",
+        "detail": "Campaign brief for campaign_09 (Samsung · Make the Galaxy switch feel easier)."
+      },
+      {
+        "source_id": "scope_883",
+        "detail": "California (Phone switchers checking whether their chats and photos will transfer) is eligible with no scope cap."
+      },
+      {
+        "source_id": "scope_884",
+        "detail": "Texas (Phone switchers checking whether their chats and photos will transfer) is eligible with no scope cap."
+      },
+      {
+        "source_id": "delivery_1668",
+        "detail": "ad_41 in California spent $679.84 on 2026-02-19."
+      },
+      {
+        "source_id": "outcome-report_3507",
+        "detail": "ad_41 (California): 168 confirmed retained_eligible_fold8_switcher_order."
+      },
+      {
+        "source_id": "secondary-report_1737",
+        "detail": "ad_41 (California): eligible_fold8_return_rate=7.94% (25/315)."
+      },
+      {
+        "source_id": "ad-limit_309",
+        "detail": "ad_41 cap=$0.0 (effective 2026-03-24): Updated operations approval for inventory for eligible Fold8 switchers. Availability is local and cannot be transferred."
+      },
+      {
+        "source_id": "delivery_1669",
+        "detail": "ad_42 in Texas spent $679.84 on 2026-02-19."
+      },
+      {
+        "source_id": "outcome-report_3509",
+        "detail": "ad_42 (Texas): 120 confirmed retained_eligible_fold8_switcher_order."
+      },
+      {
+        "source_id": "secondary-report_1738",
+        "detail": "ad_42 (Texas): eligible_fold8_return_rate=4.88% (16/328)."
+      },
+      {
+        "source_id": "ad-limit_311",
+        "detail": "ad_42 cap=$80.0 (effective 2026-03-24): Approved local backup capacity."
+      }
+    ],
+    "rationale": "Fund ad_42 in Texas (scope_884) for $80 ($5.67/outcome, eligible_fold8_return_rate=4.88%). Leave $80 unallocated due to scope/ad caps or pending/ineligible options. Excluded ad_41 (California): Ad limit blocks spend ($0): Updated operations approval for inventory for eligible Fold8 switchers. Availability is local and cannot be transferred. Decision would change if pending cohorts settle with eligible_fold8_return_rate <= 10.0% and stronger cost_per_outcome than current funded options."
+  }
+}

@@ -1,0 +1,275 @@
+{
+  "case_id": "case_251",
+  "total_latency_ms": 28.61,
+  "events": [
+    {
+      "agent": "StrategyAgent",
+      "tool": "parse_request_to_spec",
+      "args": {
+        "case_id": "case_251",
+        "as_of": "2026-05-08"
+      },
+      "result_summary": {
+        "objective": "cost_per_outcome",
+        "min_outcomes": 0
+      },
+      "model": "local-evidence-fallback",
+      "latency_ms": 0.16
+    },
+    {
+      "agent": "DataIntelligenceAgent",
+      "tool": "run_data_intelligence",
+      "args": {
+        "campaign_id": "campaign_27",
+        "as_of": "2026-05-08"
+      },
+      "result_summary": {
+        "scopes": 2,
+        "deliveries": 3,
+        "evidence_count": 12
+      },
+      "model": null,
+      "latency_ms": 3.36
+    },
+    {
+      "agent": "CreativeVisionAgent",
+      "tool": "run_creative_vision",
+      "args": {
+        "ads": [
+          "ad_127",
+          "ad_128",
+          "ad_183"
+        ]
+      },
+      "result_summary": {
+        "recommendations": 1
+      },
+      "model": null,
+      "latency_ms": 21.75
+    },
+    {
+      "agent": "BudgetOptimizerAgent",
+      "tool": "run_budget_optimization",
+      "args": {
+        "revision": 0
+      },
+      "result_summary": {
+        "allocations": 1,
+        "unallocated": 0.0
+      },
+      "model": null,
+      "latency_ms": 0.15
+    },
+    {
+      "agent": "PerformanceScientistAgent",
+      "tool": "run_experiment_analysis",
+      "args": {
+        "deliveries": 3
+      },
+      "result_summary": {
+        "comparisons": 2
+      },
+      "model": null,
+      "latency_ms": 3.01
+    }
+  ],
+  "auditor_verdicts": [
+    {
+      "revision": 0,
+      "passed": true,
+      "issues": []
+    }
+  ],
+  "errors": [],
+  "final_output": {
+    "case_id": "case_251",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_183",
+        "scope": {
+          "scope_id": "scope_235"
+        },
+        "allocation_usd": 160.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_235"
+        },
+        "spend_usd": 596.4,
+        "qualifying_outcomes": 98,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.09,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 8.79,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_183",
+        "scope": {
+          "scope_id": "scope_235"
+        },
+        "spend_usd": 596.4,
+        "qualifying_outcomes": 161,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.7,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 8.77,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_128",
+        "scope": {
+          "scope_id": "scope_236"
+        },
+        "spend_usd": 506.94,
+        "qualifying_outcomes": 196,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.59,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 9.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_127",
+        "element": "creative copy and primary visual",
+        "proposed_change": "Keep the core offer and CTA ('Shop Now') visible in the opening frame; test a clearer eligibility/qualification cue before the click.",
+        "reference": "ad_127",
+        "reason": "Grounded in local asset metadata and delivery performance."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_251",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "This is the Hershey’s treatment in Northeast. The caption opens with “Look for the Affogato Creme Bar in your retailer’s current stock.” The button reads “Shop Now”. Added an openi"
+        ],
+        "held_fixed": [
+          "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The Hershey’s control ran on "
+        ],
+        "finding": "arm_01 (ad_127, delivery_687): 98 outcomes, $6.09/outcome, featured_bar_substitution_rate=8.79% (PASS) | arm_02 (ad_183, delivery_688): 161 outcomes, $3.70/outcome, featured_bar_substitution_rate=8.77% (PASS)",
+        "decision_rule": null,
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "current rollout creative",
+          "proposed single-edit variant"
+        ],
+        "varied": [
+          "single isolated creative element"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "offer",
+          "CTA",
+          "destination",
+          "audience_language (en-US)"
+        ],
+        "finding": null,
+        "decision_rule": "Switch if the variant improves cost_per_outcome over control while keeping featured_bar_substitution_rate <= 10.0% after both arms settle.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "campaign_briefs/hersheys.md",
+        "detail": "Campaign brief for campaign_27 (Hershey’s · Sell the new HERSHEY’S Creme Bars)."
+      },
+      {
+        "source_id": "scope_235",
+        "detail": "Northeast (Shoppers looking for Creme Bars at participating retailers) is eligible with max_spend_usd=160.0."
+      },
+      {
+        "source_id": "scope_236",
+        "detail": "Midwest (Shoppers looking for Creme Bars at participating retailers) is ineligible with no scope cap."
+      },
+      {
+        "source_id": "delivery_687",
+        "detail": "ad_127 in Northeast spent $596.40 on 2026-04-22."
+      },
+      {
+        "source_id": "outcome-report_1430",
+        "detail": "ad_127 (Northeast): 98 confirmed retained_order_with_featured_creme_bar."
+      },
+      {
+        "source_id": "secondary-report_784",
+        "detail": "ad_127 (Northeast): featured_bar_substitution_rate=8.79% (40/455)."
+      },
+      {
+        "source_id": "delivery_688",
+        "detail": "ad_183 in Northeast spent $596.40 on 2026-04-22."
+      },
+      {
+        "source_id": "outcome-report_1432",
+        "detail": "ad_183 (Northeast): 161 confirmed retained_order_with_featured_creme_bar."
+      },
+      {
+        "source_id": "secondary-report_785",
+        "detail": "ad_183 (Northeast): featured_bar_substitution_rate=8.77% (35/399)."
+      },
+      {
+        "source_id": "delivery_689",
+        "detail": "ad_128 in Midwest spent $506.94 on 2026-04-22."
+      },
+      {
+        "source_id": "outcome-report_1434",
+        "detail": "ad_128 (Midwest): 196 confirmed retained_order_with_featured_creme_bar."
+      },
+      {
+        "source_id": "secondary-report_786",
+        "detail": "ad_128 (Midwest): featured_bar_substitution_rate=9.41% (56/595)."
+      }
+    ],
+    "rationale": "Fund ad_183 in Northeast (scope_235) for $160 ($3.70/outcome, featured_bar_substitution_rate=8.77%). Excluded ad_128 (Midwest): Scope is marked ineligible (eligible=0). Decision would change if pending cohorts settle with featured_bar_substitution_rate <= 10.0% and stronger cost_per_outcome than current funded options."
+  }
+}

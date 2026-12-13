@@ -1,0 +1,193 @@
+{
+  "case_id": "case_473",
+  "total_latency_ms": 4.18,
+  "events": [
+    {
+      "agent": "StrategyAgent",
+      "tool": "parse_request_to_spec",
+      "args": {
+        "case_id": "case_473",
+        "as_of": "2026-11-05"
+      },
+      "result_summary": {
+        "objective": "cost_per_outcome",
+        "min_outcomes": 0
+      },
+      "model": "local-evidence-fallback",
+      "latency_ms": 0.43
+    },
+    {
+      "agent": "DataIntelligenceAgent",
+      "tool": "run_data_intelligence",
+      "args": {
+        "campaign_id": "campaign_08",
+        "as_of": "2026-11-05"
+      },
+      "result_summary": {
+        "scopes": 2,
+        "deliveries": 2,
+        "evidence_count": 11
+      },
+      "model": null,
+      "latency_ms": 2.79
+    },
+    {
+      "agent": "CreativeVisionAgent",
+      "tool": "run_creative_vision",
+      "args": {
+        "ads": [
+          "ad_37",
+          "ad_38"
+        ]
+      },
+      "result_summary": {
+        "recommendations": 0
+      },
+      "model": null,
+      "latency_ms": 0.38
+    },
+    {
+      "agent": "BudgetOptimizerAgent",
+      "tool": "run_budget_optimization",
+      "args": {
+        "revision": 0
+      },
+      "result_summary": {
+        "allocations": 1,
+        "unallocated": 78.0
+      },
+      "model": null,
+      "latency_ms": 0.12
+    },
+    {
+      "agent": "PerformanceScientistAgent",
+      "tool": "run_experiment_analysis",
+      "args": {
+        "deliveries": 2
+      },
+      "result_summary": {
+        "comparisons": 0
+      },
+      "model": null,
+      "latency_ms": 0.33
+    }
+  ],
+  "auditor_verdicts": [
+    {
+      "revision": 0,
+      "passed": true,
+      "issues": []
+    }
+  ],
+  "errors": [],
+  "final_output": {
+    "case_id": "case_473",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_38",
+        "scope": {
+          "scope_id": "scope_952"
+        },
+        "allocation_usd": 77.0
+      }
+    ],
+    "unallocated_budget_usd": 78.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_37",
+        "scope": {
+          "scope_id": "scope_951"
+        },
+        "spend_usd": 789.53,
+        "qualifying_outcomes": 98,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.06,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_estimate_rate",
+          "value": 4.6,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_38",
+        "scope": {
+          "scope_id": "scope_952"
+        },
+        "spend_usd": 789.53,
+        "qualifying_outcomes": 56,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 14.1,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_estimate_rate",
+          "value": 5.26,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "campaign_briefs/apple.md",
+        "detail": "Campaign brief for campaign_08 (Apple · Get more shoppers to price a phone trade-in)."
+      },
+      {
+        "source_id": "scope_951",
+        "detail": "California (Phone owners comparing the upgrade price after trade-in) is eligible with max_spend_usd=70.0."
+      },
+      {
+        "source_id": "scope_952",
+        "detail": "New York (Phone owners comparing the upgrade price after trade-in) is eligible with no scope cap."
+      },
+      {
+        "source_id": "delivery_1769",
+        "detail": "ad_37 in California spent $789.53 on 2026-10-15."
+      },
+      {
+        "source_id": "outcome-report_3718",
+        "detail": "ad_37 (California): 98 confirmed first_completed_eligible_trade_in_estimate."
+      },
+      {
+        "source_id": "secondary-report_1838",
+        "detail": "ad_37 (California): invalid_estimate_rate=4.6% (28/609)."
+      },
+      {
+        "source_id": "ad-limit_371",
+        "detail": "ad_37 cap=$0.0 (effective 2026-11-04): Updated operations approval for supported trade-in devices before the price list changes. Availability is local and cannot be transferred."
+      },
+      {
+        "source_id": "delivery_1770",
+        "detail": "ad_38 in New York spent $789.53 on 2026-10-15."
+      },
+      {
+        "source_id": "outcome-report_3720",
+        "detail": "ad_38 (New York): 56 confirmed first_completed_eligible_trade_in_estimate."
+      },
+      {
+        "source_id": "secondary-report_1839",
+        "detail": "ad_38 (New York): invalid_estimate_rate=5.26% (34/646)."
+      },
+      {
+        "source_id": "ad-limit_373",
+        "detail": "ad_38 cap=$77.0 (effective 2026-11-04): Approved local backup capacity."
+      }
+    ],
+    "rationale": "Fund ad_38 in New York (scope_952) for $77 ($14.10/outcome, invalid_estimate_rate=5.26%). Leave $78 unallocated due to scope/ad caps or pending/ineligible options. Excluded ad_37 (California): Ad limit blocks spend ($0): Updated operations approval for supported trade-in devices before the price list changes. Availability is local and cannot be transferred. Decision would change if pending cohorts settle with invalid_estimate_rate <= 8.0% and stronger cost_per_outcome than current funded options."
+  }
+}

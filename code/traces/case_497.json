@@ -1,0 +1,228 @@
+{
+  "case_id": "case_497",
+  "total_latency_ms": 14.58,
+  "events": [
+    {
+      "agent": "StrategyAgent",
+      "tool": "parse_request_to_spec",
+      "args": {
+        "case_id": "case_497",
+        "as_of": "2026-02-08"
+      },
+      "result_summary": {
+        "objective": "cost_per_outcome",
+        "min_outcomes": 0
+      },
+      "model": "local-evidence-fallback",
+      "latency_ms": 0.16
+    },
+    {
+      "agent": "DataIntelligenceAgent",
+      "tool": "run_data_intelligence",
+      "args": {
+        "campaign_id": "campaign_24",
+        "as_of": "2026-02-08"
+      },
+      "result_summary": {
+        "scopes": 2,
+        "deliveries": 3,
+        "evidence_count": 12
+      },
+      "model": null,
+      "latency_ms": 2.88
+    },
+    {
+      "agent": "CreativeVisionAgent",
+      "tool": "run_creative_vision",
+      "args": {
+        "ads": [
+          "ad_113",
+          "ad_114"
+        ]
+      },
+      "result_summary": {
+        "recommendations": 1
+      },
+      "model": null,
+      "latency_ms": 10.79
+    },
+    {
+      "agent": "BudgetOptimizerAgent",
+      "tool": "run_budget_optimization",
+      "args": {
+        "revision": 0
+      },
+      "result_summary": {
+        "allocations": 1,
+        "unallocated": 0.0
+      },
+      "model": null,
+      "latency_ms": 0.13
+    },
+    {
+      "agent": "PerformanceScientistAgent",
+      "tool": "run_experiment_analysis",
+      "args": {
+        "deliveries": 3
+      },
+      "result_summary": {
+        "comparisons": 0
+      },
+      "model": null,
+      "latency_ms": 0.45
+    }
+  ],
+  "auditor_verdicts": [
+    {
+      "revision": 0,
+      "passed": true,
+      "issues": []
+    }
+  ],
+  "errors": [],
+  "final_output": {
+    "case_id": "case_497",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_113",
+        "scope": {
+          "scope_id": "scope_581"
+        },
+        "allocation_usd": 145.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_113",
+        "scope": {
+          "scope_id": "scope_582"
+        },
+        "spend_usd": 850.56,
+        "qualifying_outcomes": 200,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.25,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 9.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_113",
+        "scope": {
+          "scope_id": "scope_581"
+        },
+        "spend_usd": 680.48,
+        "qualifying_outcomes": 152,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.48,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 10.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_114",
+        "scope": {
+          "scope_id": "scope_581"
+        },
+        "spend_usd": 680.48,
+        "qualifying_outcomes": 112,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.08,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_113",
+        "element": "creative copy and primary visual",
+        "proposed_change": "Keep the core offer and CTA ('None') visible in the opening frame; test a clearer eligibility/qualification cue before the click.",
+        "reference": "ad_113",
+        "reason": "Grounded in local asset metadata and delivery performance."
+      }
+    ],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "campaign_briefs/lovable.md",
+        "detail": "Campaign brief for campaign_24 (Lovable · Get first-time builders to publish a working project)."
+      },
+      {
+        "source_id": "scope_581",
+        "detail": "Northeast (New Lovable users with a draft they have yet to publish) is eligible with no scope cap."
+      },
+      {
+        "source_id": "scope_582",
+        "detail": "West Coast (New Lovable users with a draft they have yet to publish) is ineligible with no scope cap."
+      },
+      {
+        "source_id": "delivery_1200",
+        "detail": "ad_113 in West Coast spent $850.56 on 2025-09-13."
+      },
+      {
+        "source_id": "outcome-report_2510",
+        "detail": "ad_113 (West Coast): 200 confirmed verified_first_published_working_project."
+      },
+      {
+        "source_id": "secondary-report_1269",
+        "detail": "ad_113 (West Coast): post_publish_verification_failure_rate=9.0% (54/600)."
+      },
+      {
+        "source_id": "delivery_1198",
+        "detail": "ad_113 in Northeast spent $680.48 on 2025-09-25."
+      },
+      {
+        "source_id": "outcome-report_2506",
+        "detail": "ad_113 (Northeast): 152 confirmed verified_first_published_working_project."
+      },
+      {
+        "source_id": "secondary-report_1267",
+        "detail": "ad_113 (Northeast): post_publish_verification_failure_rate=10.0% (80/800)."
+      },
+      {
+        "source_id": "delivery_1199",
+        "detail": "ad_114 in Northeast spent $680.48 on 2025-09-25."
+      },
+      {
+        "source_id": "outcome-report_2508",
+        "detail": "ad_114 (Northeast): 112 confirmed verified_first_published_working_project."
+      },
+      {
+        "source_id": "secondary-report_1268",
+        "detail": "ad_114 (Northeast): post_publish_verification_failure_rate=8.0% (40/500)."
+      }
+    ],
+    "rationale": "Fund ad_113 in Northeast (scope_581) for $145 ($4.48/outcome, post_publish_verification_failure_rate=10.0%). Excluded ad_113 (West Coast): Scope is marked ineligible (eligible=0). Decision would change if pending cohorts settle with post_publish_verification_failure_rate <= 10.0% and stronger cost_per_outcome than current funded options."
+  }
+}

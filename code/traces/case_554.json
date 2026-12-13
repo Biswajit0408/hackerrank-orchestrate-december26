@@ -1,0 +1,220 @@
+{
+  "case_id": "case_554",
+  "total_latency_ms": 17.13,
+  "events": [
+    {
+      "agent": "StrategyAgent",
+      "tool": "parse_request_to_spec",
+      "args": {
+        "case_id": "case_554",
+        "as_of": "2026-02-06"
+      },
+      "result_summary": {
+        "objective": "cost_per_outcome",
+        "min_outcomes": 0
+      },
+      "model": "local-evidence-fallback",
+      "latency_ms": 0.15
+    },
+    {
+      "agent": "DataIntelligenceAgent",
+      "tool": "run_data_intelligence",
+      "args": {
+        "campaign_id": "campaign_24",
+        "as_of": "2026-02-06"
+      },
+      "result_summary": {
+        "scopes": 2,
+        "deliveries": 3,
+        "evidence_count": 12
+      },
+      "model": null,
+      "latency_ms": 3.16
+    },
+    {
+      "agent": "CreativeVisionAgent",
+      "tool": "run_creative_vision",
+      "args": {
+        "ads": [
+          "ad_113",
+          "ad_114"
+        ]
+      },
+      "result_summary": {
+        "recommendations": 0
+      },
+      "model": null,
+      "latency_ms": 13.05
+    },
+    {
+      "agent": "BudgetOptimizerAgent",
+      "tool": "run_budget_optimization",
+      "args": {
+        "revision": 0
+      },
+      "result_summary": {
+        "allocations": 1,
+        "unallocated": 0.0
+      },
+      "model": null,
+      "latency_ms": 0.15
+    },
+    {
+      "agent": "PerformanceScientistAgent",
+      "tool": "run_experiment_analysis",
+      "args": {
+        "deliveries": 3
+      },
+      "result_summary": {
+        "comparisons": 0
+      },
+      "model": null,
+      "latency_ms": 0.44
+    }
+  ],
+  "auditor_verdicts": [
+    {
+      "revision": 0,
+      "passed": true,
+      "issues": []
+    }
+  ],
+  "errors": [],
+  "final_output": {
+    "case_id": "case_554",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_114",
+        "scope": {
+          "scope_id": "scope_617"
+        },
+        "allocation_usd": 145.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_113",
+        "scope": {
+          "scope_id": "scope_617"
+        },
+        "spend_usd": 689.76,
+        "qualifying_outcomes": 96,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.18,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 7.29,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_114",
+        "scope": {
+          "scope_id": "scope_617"
+        },
+        "spend_usd": 689.76,
+        "qualifying_outcomes": 144,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.79,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 7.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_113",
+        "scope": {
+          "scope_id": "scope_618"
+        },
+        "spend_usd": 689.76,
+        "qualifying_outcomes": 276,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.5,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 7.58,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "campaign_briefs/lovable.md",
+        "detail": "Campaign brief for campaign_24 (Lovable · Get first-time builders to publish a working project)."
+      },
+      {
+        "source_id": "scope_617",
+        "detail": "Northeast (New Lovable users with a draft they have yet to publish) is eligible with no scope cap."
+      },
+      {
+        "source_id": "scope_618",
+        "detail": "Singapore (New Lovable users with a draft they have yet to publish) is ineligible with no scope cap."
+      },
+      {
+        "source_id": "delivery_1254",
+        "detail": "ad_113 in Northeast spent $689.76 on 2025-05-31."
+      },
+      {
+        "source_id": "outcome-report_2633",
+        "detail": "ad_113 (Northeast): 96 confirmed verified_first_published_working_project."
+      },
+      {
+        "source_id": "secondary-report_1323",
+        "detail": "ad_113 (Northeast): post_publish_verification_failure_rate=7.29% (63/864)."
+      },
+      {
+        "source_id": "delivery_1255",
+        "detail": "ad_114 in Northeast spent $689.76 on 2025-05-31."
+      },
+      {
+        "source_id": "outcome-report_2632",
+        "detail": "ad_114 (Northeast): 144 confirmed verified_first_published_working_project."
+      },
+      {
+        "source_id": "secondary-report_1324",
+        "detail": "ad_114 (Northeast): post_publish_verification_failure_rate=7.0% (84/1200)."
+      },
+      {
+        "source_id": "delivery_1256",
+        "detail": "ad_113 in Singapore spent $689.76 on 2025-05-31."
+      },
+      {
+        "source_id": "outcome-report_2635",
+        "detail": "ad_113 (Singapore): 276 confirmed verified_first_published_working_project."
+      },
+      {
+        "source_id": "secondary-report_1325",
+        "detail": "ad_113 (Singapore): post_publish_verification_failure_rate=7.58% (120/1584)."
+      }
+    ],
+    "rationale": "Fund ad_114 in Northeast (scope_617) for $145 ($4.79/outcome, post_publish_verification_failure_rate=7.0%). Excluded ad_113 (Singapore): Scope is marked ineligible (eligible=0). Decision would change if pending cohorts settle with post_publish_verification_failure_rate <= 10.0% and stronger cost_per_outcome than current funded options."
+  }
+}

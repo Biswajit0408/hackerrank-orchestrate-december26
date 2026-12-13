@@ -1,0 +1,234 @@
+{
+  "case_id": "case_82",
+  "total_latency_ms": 16.95,
+  "events": [
+    {
+      "agent": "StrategyAgent",
+      "tool": "parse_request_to_spec",
+      "args": {
+        "case_id": "case_82",
+        "as_of": "2026-10-06"
+      },
+      "result_summary": {
+        "objective": "cost_per_outcome",
+        "min_outcomes": 0
+      },
+      "model": "local-evidence-fallback",
+      "latency_ms": 0.56
+    },
+    {
+      "agent": "DataIntelligenceAgent",
+      "tool": "run_data_intelligence",
+      "args": {
+        "campaign_id": "campaign_29",
+        "as_of": "2026-10-06"
+      },
+      "result_summary": {
+        "scopes": 2,
+        "deliveries": 2,
+        "evidence_count": 11
+      },
+      "model": null,
+      "latency_ms": 2.33
+    },
+    {
+      "agent": "CreativeVisionAgent",
+      "tool": "run_creative_vision",
+      "args": {
+        "ads": [
+          "ad_135",
+          "ad_136"
+        ]
+      },
+      "result_summary": {
+        "recommendations": 1
+      },
+      "model": null,
+      "latency_ms": 13.47
+    },
+    {
+      "agent": "BudgetOptimizerAgent",
+      "tool": "run_budget_optimization",
+      "args": {
+        "revision": 0
+      },
+      "result_summary": {
+        "allocations": 2,
+        "unallocated": 15.0
+      },
+      "model": null,
+      "latency_ms": 0.11
+    },
+    {
+      "agent": "PerformanceScientistAgent",
+      "tool": "run_experiment_analysis",
+      "args": {
+        "deliveries": 2
+      },
+      "result_summary": {
+        "comparisons": 1
+      },
+      "model": null,
+      "latency_ms": 0.36
+    }
+  ],
+  "auditor_verdicts": [
+    {
+      "revision": 0,
+      "passed": true,
+      "issues": []
+    }
+  ],
+  "errors": [],
+  "final_output": {
+    "case_id": "case_82",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_135",
+        "scope": {
+          "scope_id": "scope_1381"
+        },
+        "allocation_usd": 72.0
+      },
+      {
+        "ad_variant_id": "ad_136",
+        "scope": {
+          "scope_id": "scope_1382"
+        },
+        "allocation_usd": 38.0
+      }
+    ],
+    "unallocated_budget_usd": 15.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_135",
+        "scope": {
+          "scope_id": "scope_1381"
+        },
+        "spend_usd": 407.45,
+        "qualifying_outcomes": 80,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.09,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 9.09,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_136",
+        "scope": {
+          "scope_id": "scope_1382"
+        },
+        "spend_usd": 407.45,
+        "qualifying_outcomes": 50,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.15,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 10.47,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_135",
+        "element": "creative copy and primary visual",
+        "proposed_change": "Keep the core offer and CTA ('Open the starter exercise') visible in the opening frame; test a clearer eligibility/qualification cue before the click.",
+        "reference": "ad_135",
+        "reason": "Grounded in local asset metadata and delivery performance."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "current rollout creative",
+          "proposed single-edit variant"
+        ],
+        "varied": [
+          "should the ad show a passing test result before the demo preview?"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "offer",
+          "CTA",
+          "destination",
+          "audience_language (en-US)"
+        ],
+        "finding": null,
+        "decision_rule": "Switch if the variant improves cost_per_outcome over control while keeping first_exercise_test_failure_rate <= 12.0% after both arms settle.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "campaign_briefs/cursor.md",
+        "detail": "Campaign brief for campaign_29 (Cursor · Get developers to review their first Cursor agent change)."
+      },
+      {
+        "source_id": "scope_1381",
+        "detail": "Northeast (Developers setting up the assigned Cursor starter repo) is eligible with max_spend_usd=125.0."
+      },
+      {
+        "source_id": "scope_1382",
+        "detail": "West Coast (Developers setting up the assigned Cursor starter repo) is eligible with max_spend_usd=125.0."
+      },
+      {
+        "source_id": "delivery_2376",
+        "detail": "ad_135 in Northeast spent $407.45 on 2026-09-09."
+      },
+      {
+        "source_id": "outcome-report_4988",
+        "detail": "ad_135 (Northeast): 80 confirmed first_submitted_review_of_passing_agent_change."
+      },
+      {
+        "source_id": "secondary-report_2387",
+        "detail": "ad_135 (Northeast): first_exercise_test_failure_rate=9.09% (60/660)."
+      },
+      {
+        "source_id": "ad-limit_490",
+        "detail": "ad_135 cap=$72.0 (effective 2026-10-05): Current signed spend clearance for this placement."
+      },
+      {
+        "source_id": "delivery_2377",
+        "detail": "ad_136 in West Coast spent $407.45 on 2026-09-09."
+      },
+      {
+        "source_id": "outcome-report_4990",
+        "detail": "ad_136 (West Coast): 50 confirmed first_submitted_review_of_passing_agent_change."
+      },
+      {
+        "source_id": "secondary-report_2388",
+        "detail": "ad_136 (West Coast): first_exercise_test_failure_rate=10.47% (36/344)."
+      },
+      {
+        "source_id": "ad-limit_491",
+        "detail": "ad_136 cap=$53.0 (effective 2026-10-05): Current signed spend clearance for this placement."
+      }
+    ],
+    "rationale": "Fund ad_135 in Northeast (scope_1381) for $72 ($5.09/outcome, first_exercise_test_failure_rate=9.09%); Fund ad_136 in West Coast (scope_1382) for $38 ($8.15/outcome, first_exercise_test_failure_rate=10.47%). Leave $15 unallocated due to scope/ad caps or pending/ineligible options. Decision would change if pending cohorts settle with first_exercise_test_failure_rate <= 12.0% and stronger cost_per_outcome than current funded options."
+  }
+}

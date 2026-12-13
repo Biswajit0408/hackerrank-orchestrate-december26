@@ -1,0 +1,251 @@
+{
+  "case_id": "case_274",
+  "total_latency_ms": 4.4,
+  "events": [
+    {
+      "agent": "StrategyAgent",
+      "tool": "parse_request_to_spec",
+      "args": {
+        "case_id": "case_274",
+        "as_of": "2026-01-31"
+      },
+      "result_summary": {
+        "objective": "cost_per_outcome",
+        "min_outcomes": 0
+      },
+      "model": "local-evidence-fallback",
+      "latency_ms": 0.16
+    },
+    {
+      "agent": "DataIntelligenceAgent",
+      "tool": "run_data_intelligence",
+      "args": {
+        "campaign_id": "campaign_01",
+        "as_of": "2026-01-31"
+      },
+      "result_summary": {
+        "scopes": 3,
+        "deliveries": 4,
+        "evidence_count": 14
+      },
+      "model": null,
+      "latency_ms": 3.45
+    },
+    {
+      "agent": "CreativeVisionAgent",
+      "tool": "run_creative_vision",
+      "args": {
+        "ads": [
+          "ad_01",
+          "ad_05"
+        ]
+      },
+      "result_summary": {
+        "recommendations": 1
+      },
+      "model": null,
+      "latency_ms": 0.35
+    },
+    {
+      "agent": "BudgetOptimizerAgent",
+      "tool": "run_budget_optimization",
+      "args": {
+        "revision": 0
+      },
+      "result_summary": {
+        "allocations": 1,
+        "unallocated": 0.0
+      },
+      "model": null,
+      "latency_ms": 0.1
+    },
+    {
+      "agent": "PerformanceScientistAgent",
+      "tool": "run_experiment_analysis",
+      "args": {
+        "deliveries": 4
+      },
+      "result_summary": {
+        "comparisons": 0
+      },
+      "model": null,
+      "latency_ms": 0.23
+    }
+  ],
+  "auditor_verdicts": [
+    {
+      "revision": 0,
+      "passed": true,
+      "issues": []
+    }
+  ],
+  "errors": [],
+  "final_output": {
+    "case_id": "case_274",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_01",
+        "scope": {
+          "scope_id": "scope_1202"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_05",
+        "scope": {
+          "scope_id": "scope_1203"
+        },
+        "spend_usd": 593.75,
+        "qualifying_outcomes": 130,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.57,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "value": 9.45,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_01",
+        "scope": {
+          "scope_id": "scope_1201"
+        },
+        "spend_usd": 476.15,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "unavailable"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "value": null,
+          "unit": "percent",
+          "status": "unavailable",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": null
+        }
+      },
+      {
+        "ad_variant_id": "ad_01",
+        "scope": {
+          "scope_id": "scope_1202"
+        },
+        "spend_usd": 504.15,
+        "qualifying_outcomes": 80,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.3,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "value": 9.09,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_05",
+        "scope": {
+          "scope_id": "scope_1202"
+        },
+        "spend_usd": 504.15,
+        "qualifying_outcomes": 60,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.4,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "value": 9.23,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_01",
+        "element": "opening hook and value proposition",
+        "proposed_change": "Test adapting the peer creative cue from IKEA (ad_01: \"Own an eligible IKEA dresser and need a replacement wall anchor? Check your model and request the free anchoring kit.\") for this campaign's audience.",
+        "reference": "ad_01 (IKEA)",
+        "reason": "Inspired by reference extract delivery_2132."
+      }
+    ],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "campaign_briefs/ikea.md",
+        "detail": "Campaign brief for campaign_01 (IKEA · Get the free wall-anchoring kit)."
+      },
+      {
+        "source_id": "scope_1201",
+        "detail": "New York City (Households replacing missing IKEA wall anchors) is ineligible with no scope cap."
+      },
+      {
+        "source_id": "scope_1202",
+        "detail": "New York City (Households replacing missing IKEA wall anchors) is eligible with max_spend_usd=120.0."
+      },
+      {
+        "source_id": "scope_1203",
+        "detail": "Chicago (Households replacing missing IKEA wall anchors) is ineligible with no scope cap."
+      },
+      {
+        "source_id": "delivery_2131",
+        "detail": "ad_05 in Chicago spent $593.75 on 2025-12-23."
+      },
+      {
+        "source_id": "outcome-report_4476",
+        "detail": "ad_05 (Chicago): 130 confirmed confirmed_eligible_kit_request."
+      },
+      {
+        "source_id": "secondary-report_2178",
+        "detail": "ad_05 (Chicago): kit_eligibility_rejection_rate=9.45% (60/635)."
+      },
+      {
+        "source_id": "delivery_2132",
+        "detail": "ad_01 in New York City spent $476.15 on 2025-12-30."
+      },
+      {
+        "source_id": "delivery_2129",
+        "detail": "ad_01 in New York City spent $504.15 on 2026-01-20."
+      },
+      {
+        "source_id": "outcome-report_4472",
+        "detail": "ad_01 (New York City): 80 confirmed confirmed_eligible_kit_request."
+      },
+      {
+        "source_id": "secondary-report_2176",
+        "detail": "ad_01 (New York City): kit_eligibility_rejection_rate=9.09% (20/220)."
+      },
+      {
+        "source_id": "delivery_2130",
+        "detail": "ad_05 in New York City spent $504.15 on 2026-01-20."
+      }
+    ],
+    "rationale": "Fund ad_01 in New York City (scope_1202) for $120 ($6.30/outcome, kit_eligibility_rejection_rate=9.09%). Excluded ad_05 (Chicago): Scope is marked ineligible (eligible=0). Decision would change if pending cohorts settle with kit_eligibility_rejection_rate <= 12.0% and stronger cost_per_outcome than current funded options."
+  }
+}

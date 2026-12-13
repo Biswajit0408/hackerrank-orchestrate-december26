@@ -1,0 +1,212 @@
+{
+  "case_id": "case_59",
+  "total_latency_ms": 5.14,
+  "events": [
+    {
+      "agent": "StrategyAgent",
+      "tool": "parse_request_to_spec",
+      "args": {
+        "case_id": "case_59",
+        "as_of": "2026-07-24"
+      },
+      "result_summary": {
+        "objective": "net_value",
+        "min_outcomes": 0
+      },
+      "model": "local-evidence-fallback",
+      "latency_ms": 0.38
+    },
+    {
+      "agent": "DataIntelligenceAgent",
+      "tool": "run_data_intelligence",
+      "args": {
+        "campaign_id": "campaign_22",
+        "as_of": "2026-07-24"
+      },
+      "result_summary": {
+        "scopes": 2,
+        "deliveries": 3,
+        "evidence_count": 14
+      },
+      "model": null,
+      "latency_ms": 2.95
+    },
+    {
+      "agent": "CreativeVisionAgent",
+      "tool": "run_creative_vision",
+      "args": {
+        "ads": [
+          "ad_101",
+          "ad_102"
+        ]
+      },
+      "result_summary": {
+        "recommendations": 0
+      },
+      "model": null,
+      "latency_ms": 1.31
+    },
+    {
+      "agent": "BudgetOptimizerAgent",
+      "tool": "run_budget_optimization",
+      "args": {
+        "revision": 0
+      },
+      "result_summary": {
+        "allocations": 0,
+        "unallocated": 135.0
+      },
+      "model": null,
+      "latency_ms": 0.1
+    },
+    {
+      "agent": "PerformanceScientistAgent",
+      "tool": "run_experiment_analysis",
+      "args": {
+        "deliveries": 3
+      },
+      "result_summary": {
+        "comparisons": 0
+      },
+      "model": null,
+      "latency_ms": 0.28
+    }
+  ],
+  "auditor_verdicts": [
+    {
+      "revision": 0,
+      "passed": true,
+      "issues": []
+    }
+  ],
+  "errors": [],
+  "final_output": {
+    "case_id": "case_59",
+    "allocations_json": [],
+    "unallocated_budget_usd": 135.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_340"
+        },
+        "spend_usd": 1024.2,
+        "qualifying_outcomes": 220,
+        "primary": {
+          "name": "net_value",
+          "value": -150.4,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 5.88,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_340"
+        },
+        "spend_usd": 1024.2,
+        "qualifying_outcomes": 160,
+        "primary": {
+          "name": "net_value",
+          "value": -146.55,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 6.19,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_341"
+        },
+        "spend_usd": 1024.2,
+        "qualifying_outcomes": 270,
+        "primary": {
+          "name": "net_value",
+          "value": -154.25,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 5.38,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "campaign_briefs/chagee.md",
+        "detail": "Campaign brief for campaign_22 (CHAGEE · Sell the new tiramisu teas)."
+      },
+      {
+        "source_id": "scope_340",
+        "detail": "Los Angeles (Customers choosing between the oolong and matcha pickup drinks) is eligible with max_spend_usd=135.0."
+      },
+      {
+        "source_id": "scope_341",
+        "detail": "Ho Chi Minh City (Customers choosing between the oolong and matcha pickup drinks) is ineligible with no scope cap."
+      },
+      {
+        "source_id": "delivery_831",
+        "detail": "ad_102 in Los Angeles spent $1024.20 on 2026-07-10."
+      },
+      {
+        "source_id": "outcome-report_1666",
+        "detail": "ad_102 (Los Angeles): 220 confirmed fulfilled_paid_featured_tiramisu_drink_order."
+      },
+      {
+        "source_id": "secondary-report_900",
+        "detail": "ad_102 (Los Angeles): paid_pickup_cancellation_rate=5.88% (47/799)."
+      },
+      {
+        "source_id": "ad-limit_739",
+        "detail": "ad_102 cap=$135.0 (effective 2026-07-23): Signed account finance terms for this full $135 booking. Contribution is $6.30 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only."
+      },
+      {
+        "source_id": "delivery_832",
+        "detail": "ad_101 in Los Angeles spent $1024.20 on 2026-07-10."
+      },
+      {
+        "source_id": "outcome-report_1668",
+        "detail": "ad_101 (Los Angeles): 160 confirmed fulfilled_paid_featured_tiramisu_drink_order."
+      },
+      {
+        "source_id": "secondary-report_901",
+        "detail": "ad_101 (Los Angeles): paid_pickup_cancellation_rate=6.19% (60/970)."
+      },
+      {
+        "source_id": "ad-limit_737",
+        "detail": "ad_101 cap=$135.0 (effective 2026-07-23): Signed account finance terms for this full $135 booking. Contribution is $9.20 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only."
+      },
+      {
+        "source_id": "delivery_833",
+        "detail": "ad_102 in Ho Chi Minh City spent $1024.20 on 2026-07-10."
+      }
+    ],
+    "rationale": "Allocate $0 and leave $135 unallocated because all eligible options have non-positive net value.. Excluded ad_102 (Ho Chi Minh City): Scope is marked ineligible (eligible=0). Decision would change if pending cohorts settle with paid_pickup_cancellation_rate <= 8.0% and stronger net_value than current funded options."
+  }
+}
